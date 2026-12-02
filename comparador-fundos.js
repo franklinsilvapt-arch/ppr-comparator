@@ -236,7 +236,7 @@
     + '<div class="lpc-swipe-hint" aria-hidden="true">' + SVG.swipe + 'Desliza para ver todos os fundos</div>'
     + '<p class="lpc-risk-footnote" id="lfc-compare-note"></p></div>'
     + '</div>'
-    + '<div class="lpc-card lfc-list-card"><div class="lfc-list-head"><div class="lpc-section-title" id="lfc-list-title">Todos os fundos</div>'
+    + '<div class="lpc-card lfc-list-card" id="lfc-list-card" style="display:none"><div class="lfc-list-head"><div class="lpc-section-title" id="lfc-list-title">Todos os fundos</div>'
     + '<span class="lpc-counter" id="lfc-list-count"></span></div>'
     + '<div class="lfc-filters">'
     + '<input type="search" class="lfc-input" id="lfc-q" placeholder="Pesquisar fundo ou gestora" aria-label="Pesquisar fundo ou gestora" autocomplete="off">'
@@ -564,13 +564,16 @@
     var show = state.committed && pairs().length > 0;
     el('lfc-empty-state').style.display = show ? 'none' : '';
     el('lfc-results').style.display = show ? '' : 'none';
+    // a lista completa só aparece depois do primeiro "Calcular" (e mantém-se enquanto o utilizador ajusta a seleção)
+    if (show) state.revealed = true;
+    el('lfc-list-card').style.display = (state.revealed && DATA) ? '' : 'none';
     placeBanner(show);
     if (show) { renderCompare(); renderChart(); }
     renderList(); renderFooter();
   }
   function setType(t) {
     if (!TYPE_NAMES[t] || t === state.type) return;
-    state.type = t; state.selected = [null, null, null]; state.committed = false;
+    state.type = t; state.selected = [null, null, null]; state.committed = false; state.revealed = false;
     state.q = ''; state.manager = ''; state.ftype = ''; state.risk = ''; state.sort = 'name'; state.dir = 1; state.shown = PAGE; state.open = {};
     el('lfc-q').value = ''; el('lfc-sort-m').value = 'name:1';
     root.querySelectorAll('#lfc-type-tabs .lpc-tab').forEach(function (b) { b.classList.toggle('is-active', b.dataset.type === t); });
@@ -684,9 +687,18 @@
   }
   renderFilters(); renderAll();
   var bust = Math.floor(Date.now() / 3600000);
-  function getJson(url) {
-    return fetch(url + (url.indexOf('?') !== -1 ? '&' : '?') + 'v=' + bust)
-      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+  // 3 tentativas: duas no GitHub Pages e a última numa cópia no jsDelivr (falhas de rede pontuais)
+  var MIRROR = 'https://cdn.jsdelivr.net/gh/franklinsilvapt-arch/ppr-comparator@main/';
+  function getJson(url, attempt) {
+    attempt = attempt || 0;
+    var u = url, m = /github\.io\/ppr-comparator\/(.+)$/.exec(url);
+    if (attempt === 2 && m) u = MIRROR + m[1];
+    return fetch(u + (u.indexOf('?') !== -1 ? '&' : '?') + 'v=' + bust + (attempt ? '-' + attempt : ''))
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .catch(function (e) {
+        if (attempt >= 2) throw e;
+        return new Promise(function (res) { setTimeout(res, attempt ? 1500 : 600); }).then(function () { return getJson(url, attempt + 1); });
+      });
   }
   Promise.all([getJson(DATA_URL), getJson(DIF_DATA_URL).catch(function () { return null; })])
     .then(function (res) {
