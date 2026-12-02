@@ -228,6 +228,465 @@
    "min": 500,
    "unit": "USD",
    "fonte": "DIF"
+  },
+  "1628": {
+   "resgate": "Anual (30 de junho), com pré-aviso de 6 meses e só 12 meses após a subscrição",
+   "fonte": "Documento único do fundo"
+  }
+ },
+ "_nota_by_fund": "by_fund: valores por NUM_FUN, iguais para todas as categorias do fundo. prazo = período de detenção recomendado no DIF; resgate = dias de pré-aviso ou de pagamento do resgate indicados no DIF. Um valor em funds (por categoria) tem prioridade.",
+ "by_fund": {
+  "11": {
+   "prazo": "1 ano"
+  },
+  "23": {
+   "prazo": "5 anos"
+  },
+  "27": {
+   "prazo": "180 dias",
+   "resgate": "3 dias úteis"
+  },
+  "49": {
+   "prazo": "3 anos",
+   "resgate": "4 dias úteis"
+  },
+  "99": {
+   "prazo": "4 anos"
+  },
+  "109": {
+   "prazo": "3 anos",
+   "resgate": "4 dias úteis"
+  },
+  "120": {
+   "prazo": "5 anos"
+  },
+  "124": {
+   "resgate": "4 dias úteis"
+  },
+  "125": {
+   "prazo": "6 meses",
+   "resgate": "2 dias úteis"
+  },
+  "149": {
+   "prazo": "5 anos"
+  },
+  "153": {
+   "resgate": "2 dias úteis"
+  },
+  "163": {
+   "prazo": "5 anos"
+  },
+  "174": {
+   "prazo": "3 anos"
+  },
+  "194": {
+   "prazo": "5 anos"
+  },
+  "197": {
+   "prazo": "2 anos"
+  },
+  "205": {
+   "prazo": "5 anos"
+  },
+  "242": {
+   "prazo": "5 anos"
+  },
+  "249": {
+   "prazo": "2,5 anos",
+   "resgate": "6 dias úteis"
+  },
+  "250": {
+   "prazo": "4 anos",
+   "resgate": "6 dias úteis"
+  },
+  "251": {
+   "prazo": "5,5 anos",
+   "resgate": "6 dias úteis"
+  },
+  "276": {
+   "prazo": "3 anos"
+  },
+  "306": {
+   "prazo": "5 anos"
+  },
+  "311": {
+   "prazo": "3 anos"
+  },
+  "313": {
+   "prazo": "6 meses",
+   "resgate": "4 dias úteis"
+  },
+  "319": {
+   "prazo": "5 anos"
+  },
+  "363": {
+   "prazo": "5 anos"
+  },
+  "374": {
+   "prazo": "5 anos"
+  },
+  "383": {
+   "prazo": "5 anos"
+  },
+  "404": {
+   "prazo": "3 anos"
+  },
+  "410": {
+   "prazo": "2 anos"
+  },
+  "414": {
+   "prazo": "5 anos"
+  },
+  "436": {
+   "prazo": "2 anos",
+   "resgate": "4 dias úteis"
+  },
+  "465": {
+   "prazo": "3 anos"
+  },
+  "482": {
+   "prazo": "3 anos",
+   "resgate": "5 dias úteis"
+  },
+  "497": {
+   "prazo": "3 anos",
+   "resgate": "6 dias úteis"
+  },
+  "500": {
+   "prazo": "5 anos"
+  },
+  "516": {
+   "prazo": "3 anos",
+   "resgate": "5 dias úteis"
+  },
+  "533": {
+   "prazo": "3 anos"
+  },
+  "548": {
+   "prazo": "4 anos"
+  },
+  "574": {
+   "prazo": "5 anos",
+   "resgate": "4 dias úteis"
+  },
+  "583": {
+   "prazo": "5 anos",
+   "resgate": "6 dias úteis"
+  },
+  "584": {
+   "prazo": "3 anos",
+   "resgate": "6 dias úteis"
+  },
+  "585": {
+   "prazo": "2 anos",
+   "resgate": "6 dias úteis"
+  },
+  "589": {
+   "prazo": "5 anos"
+  },
+  "602": {
+   "prazo": "5 anos"
+  },
+  "647": {
+   "prazo": "2 anos",
+   "resgate": "3 dias úteis"
+  },
+  "714": {
+   "prazo": "3 anos",
+   "resgate": "4 dias úteis"
+  },
+  "739": {
+   "prazo": "3 anos"
+  },
+  "745": {
+   "prazo": "18 meses",
+   "resgate": "4 dias úteis"
+  },
+  "750": {
+   "prazo": "5 anos"
+  },
+  "766": {
+   "prazo": "5 anos",
+   "resgate": "4 dias úteis"
+  },
+  "789": {
+   "prazo": "3 anos"
+  },
+  "857": {
+   "prazo": "5 anos",
+   "resgate": "6 dias úteis"
+  },
+  "1000": {
+   "prazo": "5 anos",
+   "resgate": "4 dias úteis"
+  },
+  "1001": {
+   "prazo": "5 anos",
+   "resgate": "4 dias úteis"
+  },
+  "1002": {
+   "prazo": "5 anos",
+   "resgate": "4 dias úteis"
+  },
+  "1020": {
+   "prazo": "18 meses",
+   "resgate": "4 dias úteis"
+  },
+  "1021": {
+   "resgate": "2 dias úteis"
+  },
+  "1028": {
+   "prazo": "5 anos"
+  },
+  "1116": {
+   "prazo": "2 anos"
+  },
+  "1131": {
+   "prazo": "90 dias",
+   "resgate": "1 dia útil"
+  },
+  "1203": {
+   "prazo": "3 anos"
+  },
+  "1221": {
+   "prazo": "5 anos"
+  },
+  "1231": {
+   "prazo": "90 dias",
+   "resgate": "1 dia útil"
+  },
+  "1247": {
+   "prazo": "90 dias",
+   "resgate": "1 dia útil"
+  },
+  "1275": {
+   "prazo": "3 meses",
+   "resgate": "3 dias úteis"
+  },
+  "1319": {
+   "prazo": "6 meses",
+   "resgate": "4 dias úteis"
+  },
+  "1326": {
+   "prazo": "5 anos"
+  },
+  "1336": {
+   "prazo": "1 ano"
+  },
+  "1340": {
+   "prazo": "3 anos",
+   "resgate": "3 dias úteis"
+  },
+  "1384": {
+   "prazo": "2 anos",
+   "resgate": "3 dias úteis"
+  },
+  "1398": {
+   "prazo": "1 ano",
+   "resgate": "4 dias úteis"
+  },
+  "1411": {
+   "prazo": "5 anos"
+  },
+  "1421": {
+   "prazo": "3 anos"
+  },
+  "1422": {
+   "prazo": "3 anos"
+  },
+  "1423": {
+   "prazo": "3 anos"
+  },
+  "1424": {
+   "prazo": "3 anos"
+  },
+  "1425": {
+   "prazo": "3 anos"
+  },
+  "1426": {
+   "prazo": "3 anos"
+  },
+  "1447": {
+   "prazo": "5 anos"
+  },
+  "1448": {
+   "prazo": "5 anos"
+  },
+  "1449": {
+   "prazo": "5 anos"
+  },
+  "1457": {
+   "prazo": "90 dias",
+   "resgate": "3 dias úteis"
+  },
+  "1540": {
+   "prazo": "3 anos",
+   "resgate": "5 dias úteis"
+  },
+  "1546": {
+   "prazo": "5 anos"
+  },
+  "1575": {
+   "prazo": "3 anos"
+  },
+  "1576": {
+   "prazo": "4 anos"
+  },
+  "1578": {
+   "prazo": "2 anos"
+  },
+  "1625": {
+   "prazo": "3 anos"
+  },
+  "1638": {
+   "prazo": "90 dias",
+   "resgate": "1 dia útil"
+  },
+  "1643": {
+   "prazo": "3 anos"
+  },
+  "1644": {
+   "prazo": "3 anos"
+  },
+  "1719": {
+   "prazo": "3 anos"
+  },
+  "1727": {
+   "prazo": "5 anos"
+  },
+  "1731": {
+   "prazo": "3 anos"
+  },
+  "1737": {
+   "prazo": "5 anos"
+  },
+  "1771": {
+   "prazo": "5 anos"
+  },
+  "1801": {
+   "prazo": "5 anos"
+  },
+  "1802": {
+   "prazo": "3 anos"
+  },
+  "1803": {
+   "prazo": "5 anos"
+  },
+  "1804": {
+   "prazo": "5 anos"
+  },
+  "1805": {
+   "prazo": "5 anos"
+  },
+  "1818": {
+   "prazo": "5 anos",
+   "resgate": "5 dias úteis"
+  },
+  "1885": {
+   "prazo": "6 meses"
+  },
+  "1893": {
+   "prazo": "3,5 anos",
+   "resgate": "5 dias úteis"
+  },
+  "1974": {
+   "prazo": "2 anos"
+  },
+  "1985": {
+   "prazo": "5 anos",
+   "resgate": "6 dias úteis"
+  },
+  "2055": {
+   "prazo": "2 anos",
+   "resgate": "3 dias úteis"
+  },
+  "2074": {
+   "prazo": "3 anos"
+  },
+  "2080": {
+   "prazo": "3,25 anos"
+  },
+  "2092": {
+   "prazo": "3 anos"
+  },
+  "2120": {
+   "prazo": "2 anos"
+  },
+  "2131": {
+   "prazo": "2 anos"
+  },
+  "2218": {
+   "prazo": "5 anos"
+  },
+  "2219": {
+   "prazo": "5 anos"
+  },
+  "2238": {
+   "prazo": "2 anos"
+  },
+  "2245": {
+   "prazo": "2 anos"
+  },
+  "2273": {
+   "prazo": "5 anos"
+  },
+  "2274": {
+   "prazo": "3 anos"
+  },
+  "2294": {
+   "prazo": "2 anos"
+  },
+  "2295": {
+   "prazo": "2 anos"
+  },
+  "2300": {
+   "prazo": "5 anos"
+  },
+  "2311": {
+   "prazo": "6 meses"
+  },
+  "2316": {
+   "prazo": "5 anos",
+   "resgate": "6 dias úteis"
+  },
+  "2317": {
+   "prazo": "3 anos"
+  },
+  "2338": {
+   "prazo": "7 anos"
+  },
+  "2343": {
+   "prazo": "3 anos"
+  },
+  "2345": {
+   "prazo": "5 anos",
+   "resgate": "4 dias úteis"
+  },
+  "2346": {
+   "prazo": "5 anos",
+   "resgate": "6 dias úteis"
+  },
+  "2366": {
+   "prazo": "3 anos",
+   "resgate": "3 dias úteis"
+  },
+  "2468": {
+   "prazo": "5 anos"
+  },
+  "2470": {
+   "prazo": "5 anos",
+   "resgate": "3 dias úteis"
+  },
+  "2499": {
+   "prazo": "2 meses",
+   "resgate": "5 dias úteis"
+  },
+  "2504": {
+   "prazo": "3 anos"
+  },
+  "2584": {
+   "prazo": "4 anos",
+   "resgate": "3 dias úteis"
   }
  }
 }
