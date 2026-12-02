@@ -89,11 +89,21 @@ for ids in dups.values():
 
 # Valores lidos à mão (data/dif/manual.json) têm prioridade sobre a extração.
 manual_path = ROOT / "data/dif/manual.json"
-manual = json.loads(manual_path.read_text(encoding="utf-8"))["funds"] if manual_path.exists() else {}
+manual_all = json.loads(manual_path.read_text(encoding="utf-8")) if manual_path.exists() else {}
+manual = manual_all.get("funds", {})
+# Valores por fundo (NUM_FUN), iguais para todas as categorias.
+by_fund = manual_all.get("by_fund", {})
+for t, block in data["types"].items():
+    for f in block["funds"]:
+        rec = by_fund.get(str(f["num_fun"]))
+        if rec and f["id"] in out:
+            for k in ("prazo", "resgate"):
+                if k in rec:
+                    out[f["id"]][k] = rec[k]
 for i, rec in manual.items():
     if i not in out:
         continue
-    for k in ("min", "unit", "isin", "resgate", "reserved", "closed"):
+    for k in ("min", "unit", "isin", "resgate", "prazo", "reserved", "closed"):
         if k in rec:
             if k == "min" and out[i]["min"] is None:
                 stats["min"] += 1

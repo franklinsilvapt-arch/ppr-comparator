@@ -50,7 +50,8 @@
   var TIP_DIF = 'Documento de Informação Fundamental: resumo oficial do fundo, com objetivos, riscos, cenários de desempenho e custos. O link abre o DIF mais recente no site da CMVM.';
   var TIP_MIN = 'Montante mínimo da primeira subscrição desta categoria, lido no DIF do fundo. Quando não aparece, o DIF não o indica: confirma no prospeto ou junto do banco que vende o fundo.';
   var TIP_ISIN = 'Código internacional que identifica esta categoria do fundo. Útil para o procurares num banco ou numa corretora.';
-  var TIP_RESGATE = 'Prazo para receberes o dinheiro depois de pedires o resgate, segundo o DIF do fundo. Nos fundos imobiliários o prazo é longo porque os imóveis demoram a vender.';
+  var TIP_RESGATE = 'Tempo entre o pedido de resgate e o pagamento, segundo os documentos do fundo. Nos fundos imobiliários o prazo é longo porque os imóveis demoram a vender.';
+  var TIP_PRAZO = 'Período mínimo de detenção recomendado no DIF do fundo. Podes resgatar antes, mas o fundo foi pensado para este horizonte.';
   var MONTHS = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
 
   var DATA = null, LOAD_ERROR = null, chart = null;
@@ -412,6 +413,9 @@
       { label: 'Subscrição mínima', tip: TIP_MIN, f: function (f) { return minText(f) || NA; } },
       { label: 'Classe de risco', tip: TIP_RISK, f: function (f) { return riskPill(f.risk); } }
     ];
+    if (ps.some(function (p) { return p.fund.prazo; })) {
+      rows.push({ label: 'Prazo recomendado', tip: TIP_PRAZO, f: function (f) { return f.prazo ? esc(f.prazo) : NA; } });
+    }
     if (ps.some(function (p) { return p.fund.resgate; })) {
       rows.push({ label: 'Prazo de resgate', tip: TIP_RESGATE, f: function (f) { return f.resgate ? esc(f.resgate) : NA; } });
     }
@@ -688,7 +692,7 @@
         (d.types[t].funds || []).forEach(function (f) {
           var x = extra[f.id] || {};
           f.isin = x.isin || null; f.min = x.min == null ? null : x.min; f.unit = x.unit || null;
-          f.resgate = x.resgate || null; f.reserved = !!x.reserved; f.closed = !!x.closed;
+          f.resgate = x.resgate || null; f.prazo = x.prazo || null; f.reserved = !!x.reserved; f.closed = !!x.closed;
         });
       });
       DATA = d; buildGroups();
