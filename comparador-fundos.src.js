@@ -10,6 +10,7 @@
 
   var DATA_URL = window.LF_FUNDOS_DATA_URL
     || 'https://franklinsilvapt-arch.github.io/ppr-comparator/data/fundos.json';
+  var DIF_DATA_URL = window.LF_FUNDOS_DIF_URL || DATA_URL.replace(/fundos\.json(\?.*)?$/, 'fundos-dif.json');
   var CMVM_URL = 'https://investidor.cmvm.pt/PInvestidor/Comparator';
   var DIF_URL = 'https://investidor.cmvm.pt/PInvestidor/PDF_fundo?Input=';
   var SERIES_COLORS = ['#FD8D2B', '#2970FF', '#875BF7'];
@@ -40,6 +41,8 @@
   var TIP_TEC = 'Taxa de Encargos Correntes: percentagem do valor do fundo cobrada por ano em comissões de gestão, de depósito e outros custos recorrentes. Já está descontada nas rentabilidades apresentadas.';
   var TIP_RISK = 'Indicador de risco do fundo, de 1 (menor risco e menor retorno potencial) a 7 (maior risco e maior retorno potencial), calculado segundo as regras europeias.';
   var TIP_DIF = 'Documento de Informação Fundamental: resumo oficial do fundo, com objetivos, riscos, cenários de desempenho e custos. O link abre o DIF mais recente no site da CMVM.';
+  var TIP_MIN = 'Montante mínimo da primeira subscrição desta categoria, lido no DIF do fundo. Quando não aparece, o DIF não o indica: confirma no prospeto ou junto da entidade comercializadora.';
+  var TIP_ISIN = 'Código internacional que identifica esta categoria do fundo. Útil para o procurares num banco ou numa corretora.';
   var TIP_MEDIAN = 'Valor do meio de todos os fundos deste tipo no comparador da CMVM: metade dos fundos está acima e metade está abaixo.';
 
   var DATA = null, LOAD_ERROR = null, chart = null;
@@ -73,6 +76,14 @@
     if (!f.dif || !/^[0-9A-Fa-f]+$/.test(f.dif)) return NA;
     return '<a class="lfc-dif" href="' + DIF_URL + f.dif + '" target="_blank" rel="noopener noreferrer">' + text + '</a>';
   }
+  function fmtInt(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+  function minText(f) {
+    if (f.min == null) return '';
+    if (f.unit === 'UP') return fmtInt(f.min) + (f.min === 1 ? ' unidade' : ' unidades');
+    if (f.unit === 'USD') return fmtInt(f.min) + ' USD';
+    return fmtInt(f.min) + '€';
+  }
+  function isInst(f) { return f.min != null && f.unit !== 'UP' && f.min >= 50000; }
   function riskPill(rc) {
     if (!rc) return NA;
     var bars = '';
@@ -124,7 +135,7 @@
       });
       list.forEach(function (g) {
         g.cats.sort(function (a, b) {
-          return (histLen(b) - histLen(a)) || ((b.tec == null ? -1 : b.tec) - (a.tec == null ? -1 : a.tec)) || a.name.localeCompare(b.name, 'pt');
+          return (isInst(a) - isInst(b)) || (histLen(b) - histLen(a)) || ((b.tec == null ? -1 : b.tec) - (a.tec == null ? -1 : a.tec)) || a.name.localeCompare(b.name, 'pt');
         });
         g.rep = g.cats[0];
         // nome do fundo: parte comum quando todas as categorias a partilham
@@ -355,6 +366,8 @@
       { label: 'Tipo de fundo', f: function (f) { return esc(typeLabel(f.type)) || NA; }, m: NA },
       { label: 'Classe de risco', tip: TIP_RISK, f: function (f) { return riskPill(f.risk); }, m: riskPill(m.risk) },
       { label: 'TEC (custo anual)', tip: TIP_TEC, f: function (f) { return plainPct(f.tec); }, m: plainPct(m.tec) },
+      { label: 'Subscrição mínima', tip: TIP_MIN, f: function (f) { return minText(f) || NA; }, m: NA },
+      { label: 'ISIN', tip: TIP_ISIN, f: function (f) { return f.isin ? esc(f.isin) : NA; }, m: NA },
       { label: 'Documento (DIF)', tip: TIP_DIF, f: function (f) { return difLink(f, 'Abrir DIF'); }, m: NA }
     ].concat(HORIZONS.map(function (h) {
       return { label: h.long, tip: h.tip, f: function (f) { return pct(f[h.key]); }, m: pct(m[h.key]) };
@@ -422,10 +435,11 @@
   }
   function rowHtml(f, g, isSub, ids, full) {
     var on = ids.indexOf(f.id) !== -1, extra = g.cats.length - 1, open = !!state.open[g.key];
-    var sub = [shortManager(f.manager), typeLabel(f.type), f._cat].filter(Boolean).map(esc).join(' · ');
+    var mt = minText(f) ? 'mín. ' + minText(f) : '';
+    var sub = [shortManager(f.manager), typeLabel(f.type), f._cat, mt].filter(Boolean).map(esc).join(' · ');
     var dif = difLink(f, 'DIF');
     var name = isSub
-      ? '<span class="lfc-fund-name">' + esc(f._cat || f.name) + '</span>'
+      ? '<span class="lfc-fund-name">' + esc(f._cat || f.name) + '</span>' + (mt ? '<span class="lfc-fund-sub">' + esc(mt) + '</span>' : '')
       : '<span class="lfc-fund-name">' + esc(g.name) + '</span><span class="lfc-fund-sub">' + sub
         + (dif !== NA ? ' · ' + dif : '') + '</span>'
         + (extra > 0 ? '<button type="button" class="lfc-cats" data-group="' + esc(g.key) + '" aria-expanded="' + open + '">'
@@ -594,10 +608,20 @@
   }
   renderFilters(); renderAll();
   var bust = Math.floor(Date.now() / 3600000);
-  fetch(DATA_URL + (DATA_URL.indexOf('?') !== -1 ? '&' : '?') + 'v=' + bust)
-    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-    .then(function (d) {
+  function getJson(url) {
+    return fetch(url + (url.indexOf('?') !== -1 ? '&' : '?') + 'v=' + bust)
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+  }
+  Promise.all([getJson(DATA_URL), getJson(DIF_DATA_URL).catch(function () { return null; })])
+    .then(function (res) {
+      var d = res[0], extra = (res[1] && res[1].funds) || {};
       if (!d || !d.types || !d.types.fim) throw new Error('formato inesperado');
+      Object.keys(d.types).forEach(function (t) {
+        (d.types[t].funds || []).forEach(function (f) {
+          var x = extra[f.id] || {};
+          f.isin = x.isin || null; f.min = x.min == null ? null : x.min; f.unit = x.unit || null;
+        });
+      });
       DATA = d; buildGroups();
       root.querySelector('[data-type="fii"]').style.display = (d.types.fii && d.types.fii.funds && d.types.fii.funds.length) ? '' : 'none';
       applyUrlParams(); renderFilters(); renderAll();

@@ -1,0 +1,247 @@
+fii:1221	Fundiestamo - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	FUNDO DE INVESTIMENTO IMOBILIÁRIO ABERTO IMOPOUPANÇA - Categoria A
+fii:1221	Fundiestamo - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	FUNDO DE INVESTIMENTO IMOBILIÁRIO ABERTO IMOPOUPANÇA - Categoria B
+fii:1221	Fundiestamo - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	FUNDO DE INVESTIMENTO IMOBILIÁRIO ABERTO IMOPOUPANÇA - Categoria C
+fii:1221	Fundiestamo - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	FUNDO DE INVESTIMENTO IMOBILIÁRIO ABERTO IMOPOUPANÇA - Categoria D
+fii:1625	Square Asset Management - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	PROPERTY CORE REAL ESTATE FUND - FUNDO DE INVESTIMENTO IMOBILIÁRIO ABERTO - Categoria A
+fii:306	BPI Gestão de Ativos - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	BPI IMOFOMENTO - FUNDO DE INVESTIMENTO IMOBILIÁRIO ABERTO - Categoria A
+fii:306	BPI Gestão de Ativos - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	BPI IMOFOMENTO - FUNDO DE INVESTIMENTO IMOBILIÁRIO ABERTO - Categoria B
+fii:311	Fidelidade - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	FUNDO DE INVESTIMENTO IMOBILIÁRIO ABERTO IMOFID - Categoria B
+fii:363	Interfundos - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	AF PORTFÓLIO IMOBILIÁRIO - FUNDO DE INVESTIMENTO IMOBILIÁRIO ABERTO
+fii:404	Montepio Gestão de Activos - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	VALOR PRIME FUNDO DE INVESTIMENTO IMOBILIÁRIO ABERTO
+fii:548	Fundiestamo - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	FUNDO DE INVESTIMENTO IMOBILIÁRIO ABERTO IMONEGÓCIOS
+fii:789	Square Asset Management - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	CA PATRIMÓNIO CRESCENTE - FUNDO DE INVESTIMENTO IMOBILIÁRIO ABERTO - Categoria A
+fii:789	Square Asset Management - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	CA PATRIMÓNIO CRESCENTE - FUNDO DE INVESTIMENTO IMOBILIÁRIO ABERTO - Categoria B
+fim:1000	Montepio Gestão de Activos - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	Montepio Euro Energy - Fundo de Investimento Mobiliário Aberto de Acções
+fim:1001	Montepio Gestão de Activos - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	Montepio Euro Financial Services - Fundo de Investimento Mobiliário Aberto de Acções
+fim:1002	Montepio Gestão de Activos - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	Montepio Euro Healthcare - Fundo de Investimento Mobiliário Aberto de Acções - Categoria A
+fim:1028	GNB - Gestão de Ativos, Sociedade Gestora de Organismos de Investimento Coletivo S.A.	GNB Momentum - Fundo de Investimento Mobiliário Aberto de Ações
+fim:1116	GNB - Gestão de Ativos, Sociedade Gestora de Organismos de Investimento Coletivo S.A.	GNB Rendimento Plus - Fundo de Investimento Mobiliário Aberto de Obrigações
+fim:1195	Caixa Gestão de Ativos, SGOIC, S.A.	Caixa Oportunidades Fundo de Investimento Alternativo Mobiliário Aberto
+fim:124	Montepio Gestão de Activos - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	Montepio Obrigações - Fundo de Investimento Mobiliário Aberto de Obrigações
+fim:125	Montepio Gestão de Activos - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	Montepio Tesouraria - Fundo de Investimento Mobiliário Aberto - Categoria A
+fim:125	Montepio Gestão de Activos - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	Montepio Tesouraria - Fundo de Investimento Mobiliário Aberto - Categoria I
+fim:1275	Heed Capital SGOIC, S.A.	ABANCA Tesouraria - Fundo de Investimento Mobiliário Aberto - Categoria B
+fim:1326	Bluecrow - Sociedade de Capital de Risco, S.A.	BLUECROW GLOBAL DISCOVERY FUND - FUNDO DE INVESTIMENTO MOBILIÁRIO ALTERNATIVO ABERTO FLEXÍVEL - Categoria A
+fim:1326	Bluecrow - Sociedade de Capital de Risco, S.A.	BLUECROW GLOBAL DISCOVERY FUND - FUNDO DE INVESTIMENTO MOBILIÁRIO ALTERNATIVO ABERTO FLEXÍVEL - Categoria R
+fim:1336	GNB - Gestão de Ativos, Sociedade Gestora de Organismos de Investimento Coletivo S.A.	GNB CAPITAL - Fundo de Investimento Mobiliário Aberto de Obrigações
+fim:1340	Heed Capital SGOIC, S.A.	ABANCA-Brasil - Fundo de Investimento Mobiliário Aberto
+fim:1447	BPI Gestão de Ativos - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	BPI Moderado Fundo de Investimento Aberto Flexível - Categoria M
+fim:1448	BPI Gestão de Ativos - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	BPI Dinâmico Fundo de Investimento Aberto Flexível - Categoria M
+fim:1448	BPI Gestão de Ativos - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	BPI Dinâmico Fundo de Investimento Aberto Flexível - Categoria R
+fim:1449	BPI Gestão de Ativos - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	BPI Agressivo Fundo de Investimento Aberto Flexível - Categoria M
+fim:1449	BPI Gestão de Ativos - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	BPI Agressivo Fundo de Investimento Aberto Flexível - Categoria R
+fim:1575	GNB - Gestão de Ativos, Sociedade Gestora de Organismos de Investimento Coletivo S.A.	GNB EQUILIBRADO - Fundo de Investimento Mobiliário Aberto
+fim:1576	GNB - Gestão de Ativos, Sociedade Gestora de Organismos de Investimento Coletivo S.A.	GNB DINÂMICO - Fundo de Investimento Mobiliário Aberto
+fim:1578	GNB - Gestão de Ativos, Sociedade Gestora de Organismos de Investimento Coletivo S.A.	GNB CONSERVADOR - Fundo de Investimento Mobiliário Aberto
+fim:163	BPI Gestão de Ativos - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	BPI América, Fundo de Investimento Aberto de Ações - Categoria M
+fim:163	BPI Gestão de Ativos - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	BPI América, Fundo de Investimento Aberto de Ações - Categoria R
+fim:1638	IM Gestão de Ativos - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	IMGA Money Market USD - Fundo de Investimento Mobiliário Aberto do Mercado Monetário - Categoria A
+fim:1638	IM Gestão de Ativos - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	IMGA Money Market USD - Fundo de Investimento Mobiliário Aberto do Mercado Monetário - Categoria R
+fim:1643	BIZ Capital - SGOIC, S.A.	BIZ Europa Bear Fundo de Investimento Alternativo Aberto - Categoria A
+fim:1643	BIZ Capital - SGOIC, S.A.	BIZ Europa Bear Fundo de Investimento Alternativo Aberto - Categoria B
+fim:1644	BIZ Capital - SGOIC, S.A.	BIZ Europa Bull Fundo de Investimento Alternativo Aberto - Categoria A
+fim:1644	BIZ Capital - SGOIC, S.A.	BIZ Europa Bull Fundo de Investimento Alternativo Aberto - Categoria B
+fim:1719	Sixty Degrees - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	SIXTY DEGREES FLEXIBLE ALLOCATION, Fundo de Investimento Mobiliário Aberto Flexível - Categoria D
+fim:1719	Sixty Degrees - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	SIXTY DEGREES FLEXIBLE ALLOCATION, Fundo de Investimento Mobiliário Aberto Flexível - Categoria I
+fim:1719	Sixty Degrees - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	SIXTY DEGREES FLEXIBLE ALLOCATION, Fundo de Investimento Mobiliário Aberto Flexível - Categoria P
+fim:1719	Sixty Degrees - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	SIXTY DEGREES FLEXIBLE ALLOCATION, Fundo de Investimento Mobiliário Aberto Flexível - Categoria R
+fim:1727	Optimize Investment Partners - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	Optimize Disruption Fund - Fundo de Investimento Alternativo Mobiliário Aberto - Categoria I
+fim:1727	Optimize Investment Partners - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	Optimize Disruption Fund - Fundo de Investimento Alternativo Mobiliário Aberto - Categoria S
+fim:1731	Sixty Degrees - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	SIXTY DEGREES AÇÕES PORTUGAL, Fundo de Investimento Mobiliário Aberto de Ações - Categoria C
+fim:1731	Sixty Degrees - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	SIXTY DEGREES AÇÕES PORTUGAL, Fundo de Investimento Mobiliário Aberto de Ações - Categoria I
+fim:1731	Sixty Degrees - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	SIXTY DEGREES AÇÕES PORTUGAL, Fundo de Investimento Mobiliário Aberto de Ações - Categoria R
+fim:1731	Sixty Degrees - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	SIXTY DEGREES AÇÕES PORTUGAL, Fundo de Investimento Mobiliário Aberto de Ações - Categoria T
+fim:1737	Optimize Investment Partners - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	Optimize LFO Rise US Equities - Fundo de Investimento Aberto de Ações - Categoria D
+fim:1737	Optimize Investment Partners - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	Optimize LFO Rise US Equities - Fundo de Investimento Aberto de Ações - Categoria I
+fim:1737	Optimize Investment Partners - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	Optimize LFO Rise US Equities - Fundo de Investimento Aberto de Ações - Categoria S
+fim:174	BPI Gestão de Ativos - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	BPI Obrigações Mundiais, Fundo de Investimento Aberto de Obrigações - Categoria M
+fim:174	BPI Gestão de Ativos - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	BPI Obrigações Mundiais, Fundo de Investimento Aberto de Obrigações - Categoria R
+fim:1771	Optimize Investment Partners - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	Optimize Portugal 80
+fim:1771	Optimize Investment Partners - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	Optimize Portugal Corporate Bond
+fim:1801	BPI Gestão de Ativos - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	BPI Impacto Clima - Ações, Fundo de Investimento Aberto de Ações - Categoria M
+fim:1802	BPI Gestão de Ativos - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	BPI Impacto Clima - Obrigações, Fundo de Investimento Aberto de Obrigações - Categoria M
+fim:1802	BPI Gestão de Ativos - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	BPI Impacto Clima - Obrigações, Fundo de Investimento Aberto de Obrigações - Categoria R
+fim:1818	Montepio Gestão de Activos - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	Montepio Ações EUA - Fundo de Investimento Mobiliário Aberto de Ações - Categoria A
+fim:1818	Montepio Gestão de Activos - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	Montepio Ações EUA - Fundo de Investimento Mobiliário Aberto de Ações - Categoria B
+fim:1885	BPI Gestão de Ativos - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	BPI Monetário, Fundo de Investimento Aberto do Mercado Monetário - Categoria M
+fim:1892	Oxy Capital - SGOIC, S.A.	OXY CAPITAL LIQUID OPPORTUNITIES B - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO FLEXÍVEL - Categoria AA
+fim:1892	Oxy Capital - SGOIC, S.A.	OXY CAPITAL LIQUID OPPORTUNITIES B - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO FLEXÍVEL - Categoria BA
+fim:1892	Oxy Capital - SGOIC, S.A.	OXY CAPITAL LIQUID OPPORTUNITIES B - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO FLEXÍVEL - Categoria BB
+fim:1892	Oxy Capital - SGOIC, S.A.	OXY CAPITAL LIQUID OPPORTUNITIES B - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO FLEXÍVEL - Categoria BC
+fim:1892	Oxy Capital - SGOIC, S.A.	OXY CAPITAL LIQUID OPPORTUNITIES B - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO FLEXÍVEL - Categoria BD
+fim:1892	Oxy Capital - SGOIC, S.A.	OXY CAPITAL LIQUID OPPORTUNITIES B - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO FLEXÍVEL - Categoria BE
+fim:1892	Oxy Capital - SGOIC, S.A.	OXY CAPITAL LIQUID OPPORTUNITIES B - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO FLEXÍVEL - Categoria BF
+fim:1892	Oxy Capital - SGOIC, S.A.	OXY CAPITAL LIQUID OPPORTUNITIES B - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO FLEXÍVEL - Categoria BG
+fim:1892	Oxy Capital - SGOIC, S.A.	OXY CAPITAL LIQUID OPPORTUNITIES B - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO FLEXÍVEL - Categoria BH
+fim:1892	Oxy Capital - SGOIC, S.A.	OXY CAPITAL LIQUID OPPORTUNITIES B - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO FLEXÍVEL - Categoria BI
+fim:1892	Oxy Capital - SGOIC, S.A.	OXY CAPITAL LIQUID OPPORTUNITIES B - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO FLEXÍVEL - Categoria BJ
+fim:1892	Oxy Capital - SGOIC, S.A.	OXY CAPITAL LIQUID OPPORTUNITIES B - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO FLEXÍVEL - Categoria BK
+fim:1892	Oxy Capital - SGOIC, S.A.	OXY CAPITAL LIQUID OPPORTUNITIES B - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO FLEXÍVEL - Categoria BL
+fim:1892	Oxy Capital - SGOIC, S.A.	OXY CAPITAL LIQUID OPPORTUNITIES B - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO FLEXÍVEL - Categoria CA
+fim:1892	Oxy Capital - SGOIC, S.A.	OXY CAPITAL LIQUID OPPORTUNITIES B - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO FLEXÍVEL - Categoria DA
+fim:1892	Oxy Capital - SGOIC, S.A.	OXY CAPITAL LIQUID OPPORTUNITIES B - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO FLEXÍVEL - Categoria DB
+fim:1892	Oxy Capital - SGOIC, S.A.	OXY CAPITAL LIQUID OPPORTUNITIES B - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO FLEXÍVEL - Categoria DC
+fim:1892	Oxy Capital - SGOIC, S.A.	OXY CAPITAL LIQUID OPPORTUNITIES B - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO FLEXÍVEL - Categoria DD
+fim:1892	Oxy Capital - SGOIC, S.A.	OXY CAPITAL LIQUID OPPORTUNITIES B - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO FLEXÍVEL - Categoria DE
+fim:1892	Oxy Capital - SGOIC, S.A.	OXY CAPITAL LIQUID OPPORTUNITIES B - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO FLEXÍVEL - Categoria DF
+fim:1892	Oxy Capital - SGOIC, S.A.	OXY CAPITAL LIQUID OPPORTUNITIES B - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO FLEXÍVEL - Categoria DG
+fim:1892	Oxy Capital - SGOIC, S.A.	OXY CAPITAL LIQUID OPPORTUNITIES B - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO FLEXÍVEL - Categoria DH
+fim:1892	Oxy Capital - SGOIC, S.A.	OXY CAPITAL LIQUID OPPORTUNITIES B - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO FLEXÍVEL - Categoria DI
+fim:1892	Oxy Capital - SGOIC, S.A.	OXY CAPITAL LIQUID OPPORTUNITIES B - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO FLEXÍVEL - Categoria DJ
+fim:1892	Oxy Capital - SGOIC, S.A.	OXY CAPITAL LIQUID OPPORTUNITIES B - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO FLEXÍVEL - Categoria DK
+fim:1892	Oxy Capital - SGOIC, S.A.	OXY CAPITAL LIQUID OPPORTUNITIES B - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO FLEXÍVEL - Categoria DL
+fim:1892	Oxy Capital - SGOIC, S.A.	OXY CAPITAL LIQUID OPPORTUNITIES B - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO FLEXÍVEL - Categoria EA
+fim:1892	Oxy Capital - SGOIC, S.A.	OXY CAPITAL LIQUID OPPORTUNITIES B - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO FLEXÍVEL - Categoria FA
+fim:1892	Oxy Capital - SGOIC, S.A.	OXY CAPITAL LIQUID OPPORTUNITIES B - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO FLEXÍVEL - Categoria FB
+fim:1892	Oxy Capital - SGOIC, S.A.	OXY CAPITAL LIQUID OPPORTUNITIES B - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO FLEXÍVEL - Categoria FC
+fim:1892	Oxy Capital - SGOIC, S.A.	OXY CAPITAL LIQUID OPPORTUNITIES B - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO FLEXÍVEL - Categoria FD
+fim:1892	Oxy Capital - SGOIC, S.A.	OXY CAPITAL LIQUID OPPORTUNITIES B - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO FLEXÍVEL - Categoria FE
+fim:1892	Oxy Capital - SGOIC, S.A.	OXY CAPITAL LIQUID OPPORTUNITIES B - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO FLEXÍVEL - Categoria FF
+fim:1892	Oxy Capital - SGOIC, S.A.	OXY CAPITAL LIQUID OPPORTUNITIES B - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO FLEXÍVEL - Categoria FG
+fim:1892	Oxy Capital - SGOIC, S.A.	OXY CAPITAL LIQUID OPPORTUNITIES B - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO FLEXÍVEL - Categoria FH
+fim:1892	Oxy Capital - SGOIC, S.A.	OXY CAPITAL LIQUID OPPORTUNITIES B - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO FLEXÍVEL - Categoria FI
+fim:1892	Oxy Capital - SGOIC, S.A.	OXY CAPITAL LIQUID OPPORTUNITIES B - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO FLEXÍVEL - Categoria HA
+fim:1893	IM Gestão de Ativos - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	IMGA FINANCIAL BONDS 3,5Y - Fundo de Investimento Mobiliário Aberto de Obrigações - Categoria A
+fim:194	GNB - Gestão de Ativos, Sociedade Gestora de Organismos de Investimento Coletivo S.A.	GNB Mercados Emergentes - Fundo de Investimento Mobiliário Aberto de Ações
+fim:197	GNB - Gestão de Ativos, Sociedade Gestora de Organismos de Investimento Coletivo S.A.	GNB Obrigações Europa - Fundo de Investimento Mobiliário Aberto de Obrigações
+fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria A
+fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria B
+fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria BA
+fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria BB
+fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria BC
+fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria BD
+fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria BE
+fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria C
+fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria CA
+fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria CB
+fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria CC
+fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria CD
+fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria CE
+fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria CF
+fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria CG
+fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria CH
+fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria CI
+fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria CJ
+fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria CK
+fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria CL
+fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria CM
+fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria CN
+fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria CO
+fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria CP
+fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria CQ
+fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria CR
+fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria CS
+fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria CT
+fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria CU
+fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria CV
+fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria CW
+fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria CX
+fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria CY
+fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria CZ
+fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria D
+fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria DA
+fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria DB
+fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria DC
+fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria DD
+fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria DE
+fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria DF
+fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria DG
+fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria DH
+fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria DI
+fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria DJ
+fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria DK
+fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria DL
+fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria DM
+fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria DN
+fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria DO
+fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria DP
+fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria DQ
+fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria DR
+fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria DS
+fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria DT
+fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria DU
+fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria DV
+fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria DW
+fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria DX
+fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria DY
+fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria DZ
+fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria UA
+fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria UB
+fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria UC
+fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria XA
+fim:2055	Santander Asset Management - SGOIC, S.A.	Santander Obrigações 2027 - Fundo de Investimento Mobiliário Aberto de Obrigações - Categoria D
+fim:2080	GNB - Gestão de Ativos, Sociedade Gestora de Organismos de Investimento Coletivo S.A.	GNB OBRIGAÇÕES 2027 - Fundo de Investimento Mobiliário Aberto de Obrigações
+fim:2092	Bluecrow - Sociedade de Capital de Risco, S.A.	BlueCrow Global Listed Property Fund - Fundo de Investimento Alternativo Mobiliário Aberto Flexível - Categoria A
+fim:2092	Bluecrow - Sociedade de Capital de Risco, S.A.	BlueCrow Global Listed Property Fund - Fundo de Investimento Alternativo Mobiliário Aberto Flexível - Categoria R
+fim:2107	Caixa Gestão de Ativos, SGOIC, S.A.	CAIXA INVESTIMENTO VALORES CATÓLICOS - Fundo de Investimento Mobiliário Aberto - Categoria B
+fim:2108	3 Comma Capital SCR, S.A.	3CC Portugal Golden Income Fund, Fundo de Investimento Alternativo Aberto - Categoria A
+fim:2108	3 Comma Capital SCR, S.A.	3CC Portugal Golden Income Fund, Fundo de Investimento Alternativo Aberto - Categoria AS
+fim:2108	3 Comma Capital SCR, S.A.	3CC Portugal Golden Income Fund, Fundo de Investimento Alternativo Aberto - Categoria B
+fim:2108	3 Comma Capital SCR, S.A.	3CC Portugal Golden Income Fund, Fundo de Investimento Alternativo Aberto - Categoria D
+fim:2108	3 Comma Capital SCR, S.A.	3CC Portugal Golden Income Fund, Fundo de Investimento Alternativo Aberto - Categoria DS
+fim:2108	3 Comma Capital SCR, S.A.	3CC Portugal Golden Income Fund, Fundo de Investimento Alternativo Aberto - Categoria Z
+fim:2111	Nevada Investments SGOIC S.A.	Nevada - Fundo de Investimento Alternativo Flexível Aberto - Categoria A
+fim:2131	GNB - Gestão de Ativos, Sociedade Gestora de Organismos de Investimento Coletivo S.A.	GNB Obrigações Dezembro 2026 - Fundo de Investimento Mobiliário Aberto de Obrigações
+fim:2218	Bluecrow - Sociedade de Capital de Risco, S.A.	Bluecrow Portugal Short Term Fund - Fundo de Investimento Alternativo Mobiliário Aberto Flexível - Categoria A
+fim:2218	Bluecrow - Sociedade de Capital de Risco, S.A.	Bluecrow Portugal Short Term Fund - Fundo de Investimento Alternativo Mobiliário Aberto Flexível - Categoria B
+fim:2219	Bluecrow - Sociedade de Capital de Risco, S.A.	Bluecrow Portugal Select Fund - Fundo de Investimento Alternativo Mobiliário Aberto Flexível - Categoria A
+fim:2219	Bluecrow - Sociedade de Capital de Risco, S.A.	Bluecrow Portugal Select Fund - Fundo de Investimento Alternativo Mobiliário Aberto Flexível - Categoria B
+fim:2238	GNB - Gestão de Ativos, Sociedade Gestora de Organismos de Investimento Coletivo S.A.	GNB Obrigações 25-27 - Fundo de Investimento Mobiliário Aberto de Obrigações
+fim:2245	GNB - Gestão de Ativos, Sociedade Gestora de Organismos de Investimento Coletivo S.A.	GNB Obrigações USD 2027 - Fundo de Investimento Mobiliário Aberto de Obrigações
+fim:2249	3 Comma Capital SCR, S.A.	3CC Atlantic Bond Fund, Fundo de Investimento Alternativo Aberto de Obrigações - Categoria B
+fim:2249	3 Comma Capital SCR, S.A.	3CC Atlantic Bond Fund, Fundo de Investimento Alternativo Aberto de Obrigações - Categoria CD
+fim:2249	3 Comma Capital SCR, S.A.	3CC Atlantic Bond Fund, Fundo de Investimento Alternativo Aberto de Obrigações - Categoria D
+fim:2249	3 Comma Capital SCR, S.A.	3CC Atlantic Bond Fund, Fundo de Investimento Alternativo Aberto de Obrigações - Categoria EA
+fim:2249	3 Comma Capital SCR, S.A.	3CC Atlantic Bond Fund, Fundo de Investimento Alternativo Aberto de Obrigações - Categoria ED
+fim:2249	3 Comma Capital SCR, S.A.	3CC Atlantic Bond Fund, Fundo de Investimento Alternativo Aberto de Obrigações - Categoria Z
+fim:2273	ActiveCap - Capital Partners SCR, S.A.	ActiveCap Corporate Bond, Fundo de Investimento Alternativo Mobiliário Aberto de Obrigações - Categoria A
+fim:2273	ActiveCap - Capital Partners SCR, S.A.	ActiveCap Corporate Bond, Fundo de Investimento Alternativo Mobiliário Aberto de Obrigações - Categoria B
+fim:2273	ActiveCap - Capital Partners SCR, S.A.	ActiveCap Corporate Bond, Fundo de Investimento Alternativo Mobiliário Aberto de Obrigações - Categoria C
+fim:2274	GNB - Gestão de Ativos, Sociedade Gestora de Organismos de Investimento Coletivo S.A.	GNB Obrigações 26-29 - Fundo de Investimento Mobiliário Aberto de Obrigações
+fim:2294	GNB - Gestão de Ativos, Sociedade Gestora de Organismos de Investimento Coletivo S.A.	GNB Obrigações 25-28 - Fundo de Investimento Mobiliário Aberto de Obrigações
+fim:2338	Haitong Global Asset Management, SGOIC S.A.	Haitong Aggressive Fund - Subfundo de Investimento Mobiliário Aberto em Ações - Categoria A
+fim:2338	Haitong Global Asset Management, SGOIC S.A.	Haitong Aggressive Fund - Subfundo de Investimento Mobiliário Aberto em Ações - Categoria B
+fim:2338	Haitong Global Asset Management, SGOIC S.A.	Haitong Aggressive Fund - Subfundo de Investimento Mobiliário Aberto em Ações - Categoria C
+fim:2338	Haitong Global Asset Management, SGOIC S.A.	Haitong Flexible Fund - Subfundo de Investimento Mobiliário Aberto Flexível - Categoria A
+fim:2338	Haitong Global Asset Management, SGOIC S.A.	Haitong Flexible Fund - Subfundo de Investimento Mobiliário Aberto Flexível - Categoria B
+fim:2338	Haitong Global Asset Management, SGOIC S.A.	Haitong Flexible Fund - Subfundo de Investimento Mobiliário Aberto Flexível - Categoria C
+fim:2357	Magnify Capital Partners - Sociedade de Capital de Risco, S.A.	Subfundo VALORIS Moderated Portfolio - Debt
+fim:2397	Nevada Investments SGOIC S.A.	Portugal Prime Ventures - Fundo de Investimento Alternativo Fllexível Aberto
+fim:2398	Oxy Capital - SGOIC, S.A.	OXY CAPITAL MAGELLAN Q4-2025 - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria BA
+fim:2398	Oxy Capital - SGOIC, S.A.	OXY CAPITAL MAGELLAN Q4-2025 - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria CA
+fim:2398	Oxy Capital - SGOIC, S.A.	OXY CAPITAL MAGELLAN Q4-2025 - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria CB
+fim:2398	Oxy Capital - SGOIC, S.A.	OXY CAPITAL MAGELLAN Q4-2025 - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria CC
+fim:2398	Oxy Capital - SGOIC, S.A.	OXY CAPITAL MAGELLAN Q4-2025 - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria CD
+fim:2398	Oxy Capital - SGOIC, S.A.	OXY CAPITAL MAGELLAN Q4-2025 - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria CE
+fim:2398	Oxy Capital - SGOIC, S.A.	OXY CAPITAL MAGELLAN Q4-2025 - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria CF
+fim:2398	Oxy Capital - SGOIC, S.A.	OXY CAPITAL MAGELLAN Q4-2025 - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria CG
+fim:2398	Oxy Capital - SGOIC, S.A.	OXY CAPITAL MAGELLAN Q4-2025 - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria CH
+fim:2398	Oxy Capital - SGOIC, S.A.	OXY CAPITAL MAGELLAN Q4-2025 - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria CI
+fim:2398	Oxy Capital - SGOIC, S.A.	OXY CAPITAL MAGELLAN Q4-2025 - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria CJ
+fim:2449	Lagaretta Capital, SGOIC, S.A.	ARITOTAL PORTUGAL OPPORTUNITIES FUND - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria C
+fim:245	Caixa Gestão de Ativos, SGOIC, S.A.	CAIXA SELEÇÃO GLOBAL MODERADO - Fundo de Investimento Mobiliário Aberto
+fim:2468	Invest Gestão de Activos - Sociedade Gestora de Organismos de Investimento Colectivo, S.A.	DECO PROTESTE CARTEIRA GLOBAL - Fundo de Investimento Mobiliário Aberto
+fim:2499	IM Gestão de Ativos - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	IMGA Obrigações Corporate 2028 - 2,30% - Fundo de Investimento Mobiliário Aberto de Obrigações - Categoria C
+fim:2499	IM Gestão de Ativos - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	IMGA Obrigações Corporate 2028 - 2,30% - Fundo de Investimento Mobiliário Aberto de Obrigações - Categoria R
+fim:2504	Optimize Investment Partners - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	Optimize Balanced Fund OICVM - Fundo de Investimento Mobiliário Aberto
+fim:2526	Oxy Capital - SGOIC, S.A.	OXY CAPITAL MAGELLAN Q3-2026 - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria CA
+fim:2526	Oxy Capital - SGOIC, S.A.	OXY CAPITAL MAGELLAN Q3-2026 - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria CB
+fim:2527	Oxy Capital - SGOIC, S.A.	OXY CAPITAL MAGELLAN, FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria CA
+fim:2527	Oxy Capital - SGOIC, S.A.	OXY CAPITAL MAGELLAN, FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria CB
+fim:2552	Sixty Degrees - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	SIXTY DEGREES MONEY MARKET, Fundo de Investimento Aberto do Mercado Monetário - Categoria I
+fim:2552	Sixty Degrees - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	SIXTY DEGREES MONEY MARKET, Fundo de Investimento Aberto do Mercado Monetário - Categoria R
+fim:276	BPI Gestão de Ativos - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	BPI Curto Prazo Fundo de Investimento Mobiliário Aberto - Categoria M
+fim:276	BPI Gestão de Ativos - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	BPI Curto Prazo Fundo de Investimento Mobiliário Aberto - Categoria R
+fim:410	GNB - Gestão de Ativos, Sociedade Gestora de Organismos de Investimento Coletivo S.A.	GNB CAPITAL PLUS - Fundo de Investimento Mobiliário Aberto de Obrigações
+fim:414	GNB - Gestão de Ativos, Sociedade Gestora de Organismos de Investimento Coletivo S.A.	GNB Portugal Ações - Fundo de Investimento Mobiliário Aberto de Ações
+fim:436	Montepio Gestão de Activos - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	Montepio Taxa Fixa - Fundo de Investimento Mobiliário Aberto de Obrigações
+fim:500	Invest Gestão de Activos - Sociedade Gestora de Organismos de Investimento Colectivo, S.A.	INVEST IBÉRIA - FUNDO DE INVESTIMENTO MOBILIÁRIO ABERTO DE ACÇÕES
+fim:574	Montepio Gestão de Activos - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	Montepio Ações Europa - Fundo de Investimento Mobiliário Aberto de Ações - Categoria A
+fim:583	Montepio Gestão de Activos - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	Montepio Multi Gestão Dinâmica - Fundo de Investimento Mobiliário Aberto de Acções - Categoria A
+fim:584	Montepio Gestão de Activos - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	Montepio Multi Gestão Equilibrada - Fundo de Investimento Mobiliário Aberto - Categoria A
+fim:585	Montepio Gestão de Activos - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	Montepio Multi Gestão Prudente - Fundo de Investimento Mobiliário Aberto - Categoria A
+fim:739	GNB - Gestão de Ativos, Sociedade Gestora de Organismos de Investimento Coletivo S.A.	GNB Estratégia Rendimento - Fundo de Investimento Mobiliário Aberto Flexível
+fim:766	Montepio Gestão de Activos - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	Montepio Euro Utilities - Fundo de Investimento Mobiliário de Acções
+fim:805	Caixa Gestão de Ativos, SGOIC, S.A.	Fundo de Investimento Alternativo Aberto Caixa Imobiliário Internacional
+fim:809	Caixa Gestão de Ativos, SGOIC, S.A.	Caixa Seleção Energia Fundo de Investimento Alternativo Mobiliário Aberto
+fim:857	Montepio Gestão de Activos - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	Montepio Multi Gestão Mercados Emergentes - Fundo de Investimento Mobiliário Aberto de Acções
