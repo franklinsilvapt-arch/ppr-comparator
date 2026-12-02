@@ -266,6 +266,61 @@
   },
   "1622": {
    "isin": "PTYSAZHE0016"
+  },
+  "1717": {
+   "min": 10,
+   "unit": "EUR",
+   "fonte": "Documento único (prospeto): https://www.bancomontepio.pt/content/dam/montepio/partilhado/documentos/pt_PT/pdf-pmc/FUPC6303.pdf"
+  },
+  "1718": {
+   "min": 5000000,
+   "unit": "EUR",
+   "fonte": "Documento único (prospeto): https://www.bancomontepio.pt/content/dam/montepio/partilhado/documentos/pt_PT/pdf-pmc/FUPC6303.pdf"
+  },
+  "1711": {
+   "min": 10,
+   "unit": "EUR",
+   "fonte": "Documento único (prospeto): https://www.bancomontepio.pt/content/dam/montepio/partilhado/documentos/pt_PT/pdf-pmc/FUPC6310.pdf"
+  },
+  "1712": {
+   "min": 10,
+   "unit": "EUR",
+   "fonte": "Documento único (prospeto): https://www.bancomontepio.pt/content/dam/montepio/partilhado/documentos/pt_PT/pdf-pmc/FUPC6311.pdf"
+  },
+  "1716": {
+   "min": 10,
+   "unit": "EUR",
+   "fonte": "Documento único (prospeto): https://www.bancomontepio.pt/content/dam/montepio/partilhado/documentos/pt_PT/pdf-pmc/FUPC6307.pdf"
+  },
+  "1706": {
+   "min": 10,
+   "unit": "EUR",
+   "fonte": "Documento único (prospeto): https://www.bancomontepio.pt/content/dam/montepio/partilhado/documentos/pt_PT/pdf-pmc/FUPC6308.pdf"
+  },
+  "1704": {
+   "min": 10,
+   "unit": "EUR",
+   "fonte": "Documento único (prospeto): https://www.bancomontepio.pt/content/dam/montepio/partilhado/documentos/pt_PT/pdf-pmc/FUPC6326.pdf"
+  },
+  "1705": {
+   "min": 10,
+   "unit": "EUR",
+   "fonte": "Documento único (prospeto): https://www.bancomontepio.pt/content/dam/montepio/partilhado/documentos/pt_PT/pdf-pmc/FUPC6326.pdf"
+  },
+  "1710": {
+   "min": 10,
+   "unit": "EUR",
+   "fonte": "Documento único (prospeto): https://www.bancomontepio.pt/content/dam/montepio/partilhado/documentos/pt_PT/pdf-pmc/FUPC6314.pdf"
+  },
+  "1709": {
+   "min": 10,
+   "unit": "EUR",
+   "fonte": "Documento único (prospeto): https://www.bancomontepio.pt/content/dam/montepio/partilhado/documentos/pt_PT/pdf-pmc/FUPC6319.pdf"
+  },
+  "1708": {
+   "min": 10,
+   "unit": "EUR",
+   "fonte": "Documento único (prospeto): https://www.bancomontepio.pt/content/dam/montepio/partilhado/documentos/pt_PT/pdf-pmc/FUPC6317.pdf"
   }
  },
  "_nota_by_fund": "by_fund: valores por NUM_FUN, iguais para todas as categorias do fundo. prazo = período de detenção recomendado no DIF; resgate = dias de pré-aviso ou de pagamento do resgate indicados no DIF. Um valor em funds (por categoria) tem prioridade. rend = política de rendimentos lida no DIF (Distribui ou Acumula); fica vazio quando o DIF não é claro ou as categorias diferem.",
