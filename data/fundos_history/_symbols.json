@@ -245,10 +245,20 @@
 "src": "yahoo",
 "symbol": "0P0001T0DJ.F"
 },
+"PTGNFDHM0006": {
+"checked": "2026-12-02",
+"src": "ft",
+"symbol": "952368770"
+},
 "PTGNFEHM0005": {
 "checked": "2026-12-02",
 "src": "ft",
 "symbol": "996181974"
+},
+"PTGNFFHM0004": {
+"checked": "2026-12-02",
+"src": "yahoo",
+"symbol": "0P0001XF6F"
 },
 "PTGNFGHM0003": {
 "checked": "2026-12-02",
@@ -296,8 +306,8 @@
 },
 "PTIG1KHM0004": {
 "checked": "2026-12-02",
-"src": "ft",
-"symbol": "657407571"
+"src": "yahoo",
+"symbol": "0P0001MDT8.F"
 },
 "PTIG2BHM0004": {
 "checked": "2026-12-02",
@@ -461,6 +471,53 @@
 "checked": "2026-12-02",
 "src": "yahoo",
 "symbol": "0P0001KFUE.F"
+},
+"PTSTYWHM0000": {
+"checked": "2026-12-02",
+"src": "none"
+},
+"PTSTYXHM0009": {
+"checked": "2026-12-02",
+"src": "none"
+},
+"PTSXY7HM0005": {
+"checked": "2026-12-02",
+"src": "none"
+},
+"PTSXYCHM0008": {
+"checked": "2026-12-02",
+"src": "ft",
+"symbol": "677398618"
+},
+"PTSXYDHM0007": {
+"checked": "2026-12-02",
+"src": "ft",
+"symbol": "797586998"
+},
+"PTSXYEHM0006": {
+"checked": "2026-12-02",
+"src": "ft",
+"symbol": "767173509"
+},
+"PTSXYFHM0005": {
+"checked": "2026-12-02",
+"src": "ft",
+"symbol": "680511541"
+},
+"PTSXYGHM0004": {
+"checked": "2026-12-02",
+"src": "ft",
+"symbol": "687685163"
+},
+"PTSXYHHM0003": {
+"checked": "2026-12-02",
+"src": "yahoo",
+"symbol": "0P0001OIQN"
+},
+"PTSXYIHM0002": {
+"checked": "2026-12-02",
+"src": "ft",
+"symbol": "850608905"
 },
 "PTVORDHM0002": {
 "checked": "2026-12-02",

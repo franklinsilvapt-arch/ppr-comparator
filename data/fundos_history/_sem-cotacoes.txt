@@ -21,6 +21,9 @@ PTMGFDHM0007	fim	Montepio Multi Gestão Prudente - Fundo de Investimento Mobili�
 PTMGFEHM0006	fim	Montepio Multi Gestão Equilibrada - Fundo de Investimento Mobiliário Aberto - Categoria A
 PTMNSEHM0010	fim	LYNX VALOR - FUNDO DE INVESTIMENTO MOBILIÁRIO ALTERNATIVO FLEXÍVEL ABERTO
 PTNVNAHM0000	fim	Nevada - Fundo de Investimento Alternativo Flexível Aberto - Categoria A
+PTSTYWHM0000	fim	SIXTY DEGREES MONEY MARKET, Fundo de Investimento Aberto do Mercado Monetário - Categoria I
+PTSTYXHM0009	fim	SIXTY DEGREES MONEY MARKET, Fundo de Investimento Aberto do Mercado Monetário - Categoria R
+PTSXY7HM0005	fim	SIXTY DEGREES AÇÕES PORTUGAL, Fundo de Investimento Mobiliário Aberto de Ações - Categoria C
 PTVORYHM0007	fim	HEED TOP - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO
 PTYBPDHM0006	fii	FUNDO DE INVESTIMENTO IMOBILIÁRIO ABERTO IMONEGÓCIOS
 PTYMESHE0009	fim	Fundo de Investimento Alternativo Aberto Caixa Imobiliário Internacional
