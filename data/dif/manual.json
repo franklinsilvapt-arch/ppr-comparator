@@ -1,0 +1,233 @@
+{
+ "_nota": "Valores lidos à mão nos documentos de cada fundo (DIF ou prospeto), por id de categoria da CMVM. Têm prioridade sobre a extração automática. Campos: min, unit (EUR, USD, UP), isin, resgate (texto curto), reserved (categoria reservada a entidades do grupo ou a profissionais), closed (fechada a novas subscrições), fonte.",
+ "funds": {
+  "1504": {
+   "resgate": "Anual (5 de fevereiro), com pré-aviso de 6 meses",
+   "fonte": "DIF"
+  },
+  "1528": {
+   "min": 500,
+   "unit": "EUR",
+   "resgate": "Semestral (15 de janeiro e 15 de julho), com pré-aviso de 6 meses e só 12 meses após a subscrição",
+   "fonte": "DIF"
+  },
+  "1529": {
+   "min": 500,
+   "unit": "EUR",
+   "resgate": "Semestral (15 de janeiro e 15 de julho), com pré-aviso de 6 meses e só 12 meses após a subscrição",
+   "fonte": "DIF"
+  },
+  "1555": {
+   "min": 100,
+   "unit": "EUR",
+   "resgate": "Bimestral, com pré-aviso de 2 meses",
+   "fonte": "DIF"
+  },
+  "1557": {
+   "closed": true,
+   "resgate": "Diário, pago até 5 dias úteis",
+   "fonte": "DIF"
+  },
+  "1558": {
+   "min": 100,
+   "unit": "EUR",
+   "resgate": "Bimestral, com pré-aviso de 2 meses",
+   "fonte": "DIF"
+  },
+  "1594": {
+   "min": 100,
+   "unit": "EUR",
+   "resgate": "Anual (27 de setembro), com pré-aviso de 6 meses",
+   "fonte": "DIF"
+  },
+  "2101": {
+   "closed": true,
+   "resgate": "Semestral, com pré-aviso de 12 meses",
+   "fonte": "DIF"
+  },
+  "2102": {
+   "min": 100,
+   "unit": "EUR",
+   "resgate": "Bimestral, com pré-aviso de 2 meses",
+   "fonte": "DIF"
+  },
+  "1596": {
+   "resgate": "12 meses depois do pedido e só 12 meses após a subscrição",
+   "fonte": "DIF"
+  },
+  "1598": {
+   "resgate": "Trimestral, com pré-aviso de 3 meses e só 12 meses após a subscrição",
+   "fonte": "DIF"
+  },
+  "1599": {
+   "resgate": "Semestral, com pré-aviso de 6 meses e só 12 meses após a subscrição",
+   "fonte": "DIF"
+  },
+  "1600": {
+   "resgate": "Anual (15 de dezembro), com pré-aviso de 12 meses",
+   "fonte": "DIF"
+  },
+  "1601": {
+   "resgate": "Semestral, com pré-aviso de 6 meses e só 12 meses após a subscrição",
+   "fonte": "DIF"
+  },
+  "1830": {
+   "min": 100,
+   "unit": "EUR",
+   "resgate": "Bimestral, com pré-aviso de 2 meses",
+   "fonte": "DIF"
+  },
+  "1846": {
+   "min": 100,
+   "unit": "EUR",
+   "resgate": "Anual (15 de junho), com pré-aviso de 6 meses e só 12 meses após a subscrição",
+   "fonte": "DIF"
+  },
+  "1517": {
+   "reserved": true,
+   "fonte": "DIF: categoria reservada a ordens de sociedades do Grupo CaixaBank"
+  },
+  "1518": {
+   "min": 250,
+   "unit": "EUR",
+   "fonte": "DIF"
+  },
+  "1521": {
+   "reserved": true,
+   "fonte": "DIF: categoria reservada a ordens de sociedades do Grupo CaixaBank"
+  },
+  "1522": {
+   "min": 250,
+   "unit": "EUR",
+   "fonte": "DIF"
+  },
+  "1523": {
+   "reserved": true,
+   "fonte": "DIF: categoria reservada a ordens de sociedades do Grupo CaixaBank"
+  },
+  "1524": {
+   "min": 250,
+   "unit": "EUR",
+   "fonte": "DIF"
+  },
+  "1525": {
+   "reserved": true,
+   "fonte": "DIF: categoria reservada a ordens de sociedades do Grupo CaixaBank"
+  },
+  "1526": {
+   "min": 250,
+   "unit": "EUR",
+   "fonte": "DIF"
+  },
+  "1530": {
+   "reserved": true,
+   "fonte": "DIF: categoria reservada a ordens de sociedades do Grupo CaixaBank"
+  },
+  "1531": {
+   "min": 250,
+   "unit": "EUR",
+   "fonte": "DIF"
+  },
+  "1535": {
+   "reserved": true,
+   "fonte": "DIF: categoria reservada a ordens de sociedades do Grupo CaixaBank"
+  },
+  "1536": {
+   "min": 250,
+   "unit": "EUR",
+   "fonte": "DIF"
+  },
+  "1537": {
+   "reserved": true,
+   "fonte": "DIF: categoria reservada a ordens de sociedades do Grupo CaixaBank"
+  },
+  "1538": {
+   "min": 250,
+   "unit": "EUR",
+   "fonte": "DIF"
+  },
+  "3801": {
+   "reserved": true,
+   "fonte": "DIF: categoria reservada a ordens de sociedades do Grupo CaixaBank"
+  },
+  "3803": {
+   "min": 250,
+   "unit": "EUR",
+   "fonte": "DIF"
+  },
+  "1539": {
+   "reserved": true,
+   "fonte": "DIF: categoria reservada a ordens de sociedades do Grupo CaixaBank"
+  },
+  "1540": {
+   "min": 250,
+   "unit": "EUR",
+   "fonte": "DIF"
+  },
+  "1581": {
+   "min": 100,
+   "unit": "EUR",
+   "fonte": "DIF"
+  },
+  "1593": {
+   "min": 5000,
+   "unit": "EUR",
+   "fonte": "DIF"
+  },
+  "1578": {
+   "min": 5000,
+   "unit": "EUR",
+   "fonte": "DIF"
+  },
+  "1577": {
+   "min": 5000,
+   "unit": "EUR",
+   "fonte": "DIF"
+  },
+  "1700": {
+   "min": 1000,
+   "unit": "EUR",
+   "fonte": "DIF"
+  },
+  "1587": {
+   "min": 1000,
+   "unit": "EUR",
+   "fonte": "DIF"
+  },
+  "1592": {
+   "min": 1500,
+   "unit": "USD",
+   "fonte": "DIF"
+  },
+  "1505": {
+   "min": 1000,
+   "unit": "EUR",
+   "fonte": "DIF"
+  },
+  "1506": {
+   "min": 1000,
+   "unit": "EUR",
+   "fonte": "DIF"
+  },
+  "1507": {
+   "min": 1000,
+   "unit": "EUR",
+   "fonte": "DIF"
+  },
+  "1508": {
+   "min": 1000,
+   "unit": "EUR",
+   "fonte": "DIF"
+  },
+  "1688": {
+   "min": 250,
+   "unit": "USD",
+   "fonte": "DIF"
+  },
+  "1690": {
+   "min": 500,
+   "unit": "USD",
+   "fonte": "DIF"
+  }
+ }
+}
