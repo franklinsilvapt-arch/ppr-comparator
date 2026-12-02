@@ -42,6 +42,16 @@ ENTITIES_API = (
     "https://investidor.cmvm.pt/pinvestidor/screenservices/"
     "PInvestidor/Comparator/PPRList/ScreenDataSetGetManagingEntitiesInPPR"
 )
+ENCRYPT_API = (
+    "https://investidor.cmvm.pt/pinvestidor/screenservices/"
+    "PInvestidor/Comparator/PPRList/ServiceAPIEncryptInputs"
+)
+# O DIF de cada fundo abre em /PInvestidor/PDF_fundo?Input=<token>, em que o
+# token é o NUM_FUN cifrado pelo servidor (ServiceAPIEncryptInputs). O token é
+# estável: o mesmo NUM_FUN dá sempre o mesmo valor e o link abre noutro browser.
+_ENC_API_VERSION_RE = re.compile(
+    r'callServerAction\(\s*"EncryptInputs"\s*,\s*"[^"]*"\s*,\s*"([^"]+)"'
+)
 _ENT_API_VERSION_RE = re.compile(
     r'"ScreenDataSetGetManagingEntitiesInPPR"(?:\s*,\s*"[^"]*")*?\s*,\s*"([^"]+)"\s*,\s*maxRecords'
 )
@@ -93,10 +103,14 @@ def _post(url: str, body: dict) -> dict:
     return data
 
 
-def _entities_api_version() -> str | None:
-    """apiVersion do aggregate das gestoras, lido do bundle do ecrã."""
-    headers = {"User-Agent": "Mozilla/5.0"}
-    try:
+_BUNDLE: str | None = None
+
+
+def _bundle() -> str:
+    """Bundle JS do ecrã PPRList (onde vêm os apiVersion de cada chamada)."""
+    global _BUNDLE
+    if _BUNDLE is None:
+        headers = {"User-Agent": "Mozilla/5.0"}
         r = requests.get(
             cmvm.MODULE_INFO_URL, headers={**headers, "Accept": "application/json"}, timeout=30
         )
@@ -104,16 +118,54 @@ def _entities_api_version() -> str | None:
         url_versions = ((r.json() or {}).get("manifest") or {}).get("urlVersions") or {}
         path = next((p for p in url_versions if p.endswith("/" + cmvm.SCREEN_BUNDLE_NAME)), None)
         if not path:
-            return None
+            raise RuntimeError(f"{cmvm.SCREEN_BUNDLE_NAME} não está no manifest")
         bundle = requests.get(
             cmvm.CMVM_ORIGIN + path + url_versions[path], headers=headers, timeout=60
         )
         bundle.raise_for_status()
-        m = _ENT_API_VERSION_RE.search(bundle.text)
+        _BUNDLE = bundle.text
+    return _BUNDLE
+
+
+def _api_version(regex: re.Pattern) -> str | None:
+    try:
+        m = regex.search(_bundle())
         return m.group(1) if m else None
     except Exception as e:  # noqa: BLE001
-        print(f"[cmvm_fundos] aviso: apiVersion das gestoras falhou ({e})")
+        print(f"[cmvm_fundos] aviso: leitura do bundle falhou ({e})")
         return None
+
+
+def _entities_api_version() -> str | None:
+    return _api_version(_ENT_API_VERSION_RE)
+
+
+def fetch_dif_tokens(num_funs: list[int], module_version: str, known: dict[str, str]) -> dict[str, str]:
+    """NUM_FUN -> token do link do DIF. Reutiliza os já conhecidos (são estáveis)."""
+    out = {k: v for k, v in known.items() if v}
+    todo = [n for n in num_funs if str(n) not in out]
+    if not todo:
+        return out
+    enc_version = _api_version(_ENC_API_VERSION_RE)
+    if not enc_version:
+        print("[cmvm_fundos] aviso: apiVersion do EncryptInputs não encontrado; sem links de DIF novos")
+        return out
+    for n in todo:
+        try:
+            body = {
+                "versionInfo": {"moduleVersion": module_version, "apiVersion": enc_version},
+                "viewName": "Comparator.PPRList",
+                "inputParameters": {"Input1": str(n), **{f"Input{i}": "" for i in range(2, 11)}},
+            }
+            token = ((_post(ENCRYPT_API, body).get("data") or {}).get("EncryptedText") or "").strip()
+            if re.fullmatch(r"[0-9A-Fa-f]{16,}", token):
+                out[str(n)] = token
+            time.sleep(0.3)
+        except Exception as e:  # noqa: BLE001
+            print(f"[cmvm_fundos] aviso: token do DIF de {n} falhou ({e})")
+            break
+    print(f"[cmvm_fundos] DIF: {len(out)} fundos com link ({len(todo)} pedidos novos)")
+    return out
 
 
 def _num(item: dict, key: str, has_key: str) -> float | None:
@@ -166,6 +218,7 @@ def _fund(item: dict) -> dict:
         "name": " ".join((item.get("NOM_FUN") or "").split()),
         "type": _clean_type(item.get("DES_TIP") or ""),
         "manager": None,
+        "dif": None,
         "ytd": _num(item, "REND_YTD", "HAS_REND_YTD"),
         "r1": _num(item, "REND_1Y", "HAS_REND_1Y"),
         "r2": _num(item, "REND_2Y", "HAS_REND_2Y"),
@@ -245,6 +298,13 @@ def run() -> dict:
         for f in cur["funds"]:
             if not f["manager"]:
                 f["manager"] = prev_mgr.get(f["id"])
+        # Links do DIF (um por fundo, comum a todas as categorias).
+        known = {str(f.get("num_fun")): f.get("dif") for f in prev_funds if f.get("dif")}
+        nums = sorted({f["num_fun"] for f in cur["funds"] if f.get("num_fun")})
+        tokens = fetch_dif_tokens(nums, module_version, known)
+        for f in cur["funds"]:
+            f["dif"] = tokens.get(str(f.get("num_fun")))
+        cur["unique_funds"] = len(nums)
         out["types"][key] = cur
 
     out["cmvm_updated_on"] = out["types"]["fim"].get("cmvm_updated_on")
