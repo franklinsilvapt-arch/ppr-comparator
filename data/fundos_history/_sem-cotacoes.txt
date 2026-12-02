@@ -1,0 +1,27 @@
+PT3CMOHM0000	fim	3CC Atlantic Bond Fund, Fundo de Investimento Alternativo Aberto de Obrigações - Categoria ED
+PT3CMPHM0009	fim	3CC Portugal Golden Income Fund, Fundo de Investimento Alternativo Aberto - Categoria AS
+PT3CMWHM0000	fim	3CC Atlantic Bond Fund, Fundo de Investimento Alternativo Aberto de Obrigações - Categoria Z
+PTCRWMHM0004	fim	C2 Atlantic Dynamic Fund - Fundo de Investimento Alternativo Mobiliário Aberto - Categoria C
+PTCRZBHM0004	fim	C2 Atlantic Dynamic Fund - Fundo de Investimento Alternativo Mobiliário Aberto - Categoria A
+PTCRZCHM0003	fim	C2 Atlantic Dynamic Fund - Fundo de Investimento Alternativo Mobiliário Aberto - Categoria B
+PTESC5HM0003	fim	Haitong Defensive Fund, Fundo de Investimento Mobiliário Aberto Flexível
+PTESCWHM0003	fim	Haitong Short Term Fund, Fundo de Investimento Mobiliário Aberto
+PTFDDAHM0004	fii	FUNDO DE INVESTIMENTO IMOBILIÁRIO ABERTO IMOFID - Categoria A
+PTIERBHM0003	fii	CA Mais Capital - Fundo de Investimento Imobiliário Aberto - Categoria A
+PTIG2OHM0009	fim	IMGA Ações Portugal - Fundo de Investimento Aberto de Ações - Categoria P
+PTIGATHM0000	fim	IMGA Money Market USD - Fundo de Investimento Mobiliário Aberto do Mercado Monetário - Categoria R
+PTIGAWHM0013	fim	IMGA Dívida Pública Europeia - Fundo de Investimento Mobiliário Aberto de Obrigações - Categoria R	(série parada em 2025-10-30)
+PTIGGLHM0002	fim	IMGA Obrigações Corporate 2028 - 2,30% - Fundo de Investimento Mobiliário Aberto de Obrigações - Categoria R
+PTIICAHM0007	fim	Santander Obrigações 2031 - Fundo de Investimento Mobiliário Aberto de Obrigações - Categoria A
+PTIICBHM0006	fim	Santander Obrigações 2031 - Fundo de Investimento Mobiliário Aberto de Obrigações - Categoria D
+PTIXADHM0007	fim	CAIXA OBRIGAÇÕES FEVEREIRO 2028 - Fundo de Investimento Mobiliário Aberto de Obrigações
+PTMCPEHM0008	fim	Subfundo VALORIS Moderated Portfolio - Debt
+PTMGFBHM0009	fim	Montepio Multi Gestão Dinâmica - Fundo de Investimento Mobiliário Aberto de Acções - Categoria A
+PTMGFDHM0007	fim	Montepio Multi Gestão Prudente - Fundo de Investimento Mobiliário Aberto - Categoria A
+PTMGFEHM0006	fim	Montepio Multi Gestão Equilibrada - Fundo de Investimento Mobiliário Aberto - Categoria A
+PTMNSEHM0010	fim	LYNX VALOR - FUNDO DE INVESTIMENTO MOBILIÁRIO ALTERNATIVO FLEXÍVEL ABERTO
+PTNVNAHM0000	fim	Nevada - Fundo de Investimento Alternativo Flexível Aberto - Categoria A
+PTVORYHM0007	fim	HEED TOP - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO
+PTYBPDHM0006	fii	FUNDO DE INVESTIMENTO IMOBILIÁRIO ABERTO IMONEGÓCIOS
+PTYMESHE0009	fim	Fundo de Investimento Alternativo Aberto Caixa Imobiliário Internacional
+PTYMETLE0002	fim	Caixa Seleção Energia Fundo de Investimento Alternativo Mobiliário Aberto
