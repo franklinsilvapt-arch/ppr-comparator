@@ -39,7 +39,7 @@
   var TIP_TEC = 'Taxa de Encargos Correntes: percentagem do valor do fundo cobrada por ano em comissões de gestão, de depósito e outros custos recorrentes. Já está descontada nas rentabilidades apresentadas.';
   var TIP_RISK = 'Indicador de risco do fundo, de 1 (menor risco e menor retorno potencial) a 7 (maior risco e maior retorno potencial), calculado segundo as regras europeias.';
   var TIP_DIF = 'Documento de Informação Fundamental: resumo oficial do fundo, com objetivos, riscos, cenários de desempenho e custos. O link abre o DIF mais recente no site da CMVM.';
-  var TIP_MIN = 'Montante mínimo da primeira subscrição desta categoria, lido no DIF do fundo. Quando não aparece, o DIF não o indica: confirma no prospeto ou junto da entidade comercializadora.';
+  var TIP_MIN = 'Montante mínimo da primeira subscrição desta categoria, lido no DIF do fundo. Quando não aparece, o DIF não o indica: confirma no prospeto ou junto do banco que vende o fundo.';
   var TIP_ISIN = 'Código internacional que identifica esta categoria do fundo. Útil para o procurares num banco ou numa corretora.';
   var TIP_RESGATE = 'Prazo para receberes o dinheiro depois de pedires o resgate, segundo o DIF do fundo. Nos fundos imobiliários o prazo é longo porque os imóveis demoram a vender.';
   var MONTHS = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
@@ -84,6 +84,7 @@
   }
   function fmtInt(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
   function minText(f) {
+    if (f.closed) return 'Fechada a novas subscrições';
     if (f.min == null) return '';
     if (f.unit === 'UP') return fmtInt(f.min) + (f.min === 1 ? ' unidade' : ' unidades');
     if (f.unit === 'USD') return fmtInt(f.min) + ' USD';
@@ -166,7 +167,7 @@
       });
       list.forEach(function (g) {
         g.cats.sort(function (a, b) {
-          return (isInst(a) - isInst(b)) || (histLen(b) - histLen(a)) || ((b.tec == null ? -1 : b.tec) - (a.tec == null ? -1 : a.tec)) || a.name.localeCompare(b.name, 'pt');
+          return ((a.closed ? 1 : 0) - (b.closed ? 1 : 0)) || (isInst(a) - isInst(b)) || (histLen(b) - histLen(a)) || ((b.tec == null ? -1 : b.tec) - (a.tec == null ? -1 : a.tec)) || a.name.localeCompare(b.name, 'pt');
         });
         g.rep = g.cats[0];
         // nome do fundo: parte comum quando todas as categorias a partilham
@@ -473,7 +474,7 @@
   }
   function rowHtml(f, g, isSub, ids, full) {
     var on = ids.indexOf(f.id) !== -1, extra = g.cats.length - 1, open = !!state.open[g.key];
-    var mt = minText(f) ? 'mín. ' + minText(f) : '';
+    var mt = f.closed ? 'fechada a novas subscrições' : (minText(f) ? 'mín. ' + minText(f) : '');
     var sub = [shortManager(f.manager), typeLabel(f.type), f._cat, mt].filter(Boolean).map(esc).join(' · ');
     var dif = difLink(f, 'DIF');
     var name = isSub
@@ -675,7 +676,7 @@
         (d.types[t].funds || []).forEach(function (f) {
           var x = extra[f.id] || {};
           f.isin = x.isin || null; f.min = x.min == null ? null : x.min; f.unit = x.unit || null;
-          f.resgate = x.resgate || null; f.reserved = !!x.reserved;
+          f.resgate = x.resgate || null; f.reserved = !!x.reserved; f.closed = !!x.closed;
         });
       });
       DATA = d; buildGroups();

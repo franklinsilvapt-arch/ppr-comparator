@@ -7,7 +7,10 @@ a correspondência é inequívoca:
   - a letra da categoria no DIF é igual à do nome na CMVM.
 O resto fica por preencher (None) e é listado em data/dif/por-confirmar.txt.
 
-Output: data/fundos-dif.json  {id_categoria: {isin, min, unit}}
+Por cima da extração aplica-se data/dif/manual.json (valores lidos à mão nos
+documentos, incluindo prazo de resgate, categorias reservadas e fechadas).
+
+Output: data/fundos-dif.json  {id_categoria: {isin, min, unit, resgate?, reserved?, closed?}}
 """
 import glob, json, re
 from pathlib import Path
@@ -70,7 +73,7 @@ for t, block in data["types"].items():
             if rec["min"] is not None:
                 stats["min"] += 1
             else:
-                todo.append(f"{t}:{num}\t{f['manager']}\t{f['name']}")
+                todo.append((f["id"], f"{t}:{num}\t{f['manager']}\t{f['name']}"))
             out[f["id"]] = rec
 
 # ISIN repetido em categorias diferentes do mesmo ficheiro = extração duvidosa
@@ -83,6 +86,20 @@ for ids in dups.values():
     for i in ids:
         out[i]["isin"] = None
         stats["isin"] -= 1
+
+# Valores lidos à mão (data/dif/manual.json) têm prioridade sobre a extração.
+manual_path = ROOT / "data/dif/manual.json"
+manual = json.loads(manual_path.read_text(encoding="utf-8"))["funds"] if manual_path.exists() else {}
+for i, rec in manual.items():
+    if i not in out:
+        continue
+    for k in ("min", "unit", "isin", "resgate", "reserved", "closed"):
+        if k in rec:
+            if k == "min" and out[i]["min"] is None:
+                stats["min"] += 1
+            out[i][k] = rec[k]
+done = {i for i, r in out.items() if r["min"] is not None or r.get("reserved") or r.get("closed")}
+todo = [line for i, line in todo if i not in done]
 
 (ROOT / "data/fundos-dif.json").write_text(
     json.dumps({"source": "DIF de cada fundo (CMVM)", "extracted_on": Path(src).stem[-10:], "funds": out},
