@@ -49,7 +49,8 @@
    "min": 100,
    "unit": "EUR",
    "resgate": "Bimestral, com pré-aviso de 2 meses",
-   "fonte": "DIF"
+   "fonte": "DIF",
+   "isin": "PTFDDDHM0001"
   },
   "1596": {
    "resgate": "12 meses depois do pedido e só 12 meses após a subscrição",
@@ -61,15 +62,18 @@
   },
   "1599": {
    "resgate": "Semestral, com pré-aviso de 6 meses e só 12 meses após a subscrição",
-   "fonte": "DIF"
+   "fonte": "DIF",
+   "isin": "PTGFIRHM0007"
   },
   "1600": {
    "resgate": "Anual (15 de dezembro), com pré-aviso de 12 meses",
-   "fonte": "DIF"
+   "fonte": "DIF",
+   "isin": "PTGFISHM0006"
   },
   "1601": {
    "resgate": "Semestral, com pré-aviso de 6 meses e só 12 meses após a subscrição",
-   "fonte": "DIF"
+   "fonte": "DIF",
+   "isin": "PTGFITHM0005"
   },
   "1830": {
    "min": 100,
@@ -90,7 +94,8 @@
   "1518": {
    "min": 250,
    "unit": "EUR",
-   "fonte": "DIF"
+   "fonte": "DIF",
+   "isin": "PTYPJIHM0011"
   },
   "1521": {
    "reserved": true,
@@ -99,7 +104,8 @@
   "1522": {
    "min": 250,
    "unit": "EUR",
-   "fonte": "DIF"
+   "fonte": "DIF",
+   "isin": "PTYPIBLM0005"
   },
   "1523": {
    "reserved": true,
@@ -108,7 +114,8 @@
   "1524": {
    "min": 250,
    "unit": "EUR",
-   "fonte": "DIF"
+   "fonte": "DIF",
+   "isin": "PTYPINLM0001"
   },
   "1525": {
    "reserved": true,
@@ -117,7 +124,8 @@
   "1526": {
    "min": 250,
    "unit": "EUR",
-   "fonte": "DIF"
+   "fonte": "DIF",
+   "isin": "PTYPJJHM0002"
   },
   "1530": {
    "reserved": true,
@@ -126,7 +134,8 @@
   "1531": {
    "min": 250,
    "unit": "EUR",
-   "fonte": "DIF"
+   "fonte": "DIF",
+   "isin": null
   },
   "1535": {
    "reserved": true,
@@ -135,7 +144,8 @@
   "1536": {
    "min": 250,
    "unit": "EUR",
-   "fonte": "DIF"
+   "fonte": "DIF",
+   "isin": "PTBG2CHM0008"
   },
   "1537": {
    "reserved": true,
@@ -162,7 +172,8 @@
   "1540": {
    "min": 250,
    "unit": "EUR",
-   "fonte": "DIF"
+   "fonte": "DIF",
+   "isin": "PTYPIVLM0001"
   },
   "1581": {
    "min": 100,
@@ -207,7 +218,8 @@
   "1506": {
    "min": 1000,
    "unit": "EUR",
-   "fonte": "DIF"
+   "fonte": "DIF",
+   "isin": "PTBZSFHM0000"
   },
   "1507": {
    "min": 1000,
@@ -217,7 +229,8 @@
   "1508": {
    "min": 1000,
    "unit": "EUR",
-   "fonte": "DIF"
+   "fonte": "DIF",
+   "isin": "PTBZSDHM0002"
   },
   "1688": {
    "min": 250,
@@ -232,6 +245,27 @@
   "1628": {
    "resgate": "Anual (30 de junho), com pré-aviso de 6 meses e só 12 meses após a subscrição",
    "fonte": "Documento único do fundo"
+  },
+  "1591": {
+   "isin": "PTVORFHM0000"
+  },
+  "1617": {
+   "isin": "PTYSAIHE0017"
+  },
+  "1618": {
+   "isin": "PTYSASHE0015"
+  },
+  "1619": {
+   "isin": "PTYSAKHE0013"
+  },
+  "1620": {
+   "isin": "PTYSAYHE0017"
+  },
+  "1621": {
+   "isin": "PTYSAJHE0016"
+  },
+  "1622": {
+   "isin": "PTYSAZHE0016"
   }
  },
  "_nota_by_fund": "by_fund: valores por NUM_FUN, iguais para todas as categorias do fundo. prazo = período de detenção recomendado no DIF; resgate = dias de pré-aviso ou de pagamento do resgate indicados no DIF. Um valor em funds (por categoria) tem prioridade.",
