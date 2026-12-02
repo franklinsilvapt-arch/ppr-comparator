@@ -102,6 +102,16 @@ def _weekly(s: pd.Series) -> dict:
             "values": [round(float(v) / base * 100, 2) for v in w.values]}
 
 
+def _calendar_diff(prices: pd.Series, cmvm_r1, year: int):
+    """Rentabilidade da CMVM no último ano civil menos a calculada pelas cotações (p.p.)."""
+    if cmvm_r1 is None:
+        return None
+    a, b = prices[: f"{year - 1}-12-31"], prices[: f"{year}-12-31"]
+    if not len(a) or not len(b) or (pd.Timestamp(f"{year - 1}-12-31") - a.index[-1]).days > 10:
+        return None
+    return round(float(cmvm_r1) - (float(b.iloc[-1]) / float(a.iloc[-1]) - 1) * 100, 2)
+
+
 def categories() -> list[dict]:
     data = json.loads(FUNDOS.read_text(encoding="utf-8"))
     dif = json.loads(DIF.read_text(encoding="utf-8")).get("funds", {}) if DIF.exists() else {}
@@ -110,7 +120,8 @@ def categories() -> list[dict]:
         for f in block["funds"]:
             rec = dif.get(f["id"]) or {}
             if rec.get("isin") and not rec.get("reserved"):
-                out.append({"id": f["id"], "isin": rec["isin"], "name": f["name"], "type": t})
+                out.append({"id": f["id"], "isin": rec["isin"], "name": f["name"], "type": t,
+                            "distrib": rec.get("rend") == "Distribui", "cmvm_r1": f.get("r1")})
     return out
 
 
@@ -180,6 +191,10 @@ def run(limit: int | None = None) -> dict:
             "src": src, "asof": last.strftime("%Y-%m-%d"), "first": prices.index[0].strftime("%Y-%m-%d"),
             "n": int(len(prices)), "ret": cm.calc_returns(prices), "risk": cm.calc_risk(prices),
         }
+        # A cotação não inclui rendimentos distribuídos: nesses fundos, e nos que
+        # não batem com a CMVM no último ano civil, o front-end usa a CMVM.
+        metrics[fid]["distrib"] = bool(c.get("distrib"))
+        metrics[fid]["cmvm_diff"] = _calendar_diff(prices, c.get("cmvm_r1"), today.year - 1)
         (SERIES_DIR / f"{fid}.json").write_text(
             json.dumps({"id": fid, "isin": isin, "asof": metrics[fid]["asof"], **_weekly(prices)},
                        separators=(",", ":")), encoding="utf-8")

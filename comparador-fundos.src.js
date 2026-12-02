@@ -51,6 +51,7 @@
   var TIP_MIN = 'Montante mínimo da primeira subscrição desta categoria, lido no DIF do fundo. Quando não aparece, o DIF não o indica: confirma no prospeto ou junto do banco que vende o fundo.';
   var TIP_ISIN = 'Código internacional que identifica esta categoria do fundo. Útil para o procurares num banco ou numa corretora.';
   var TIP_RESGATE = 'Tempo entre o pedido de resgate e o pagamento, segundo os documentos do fundo. Nos fundos imobiliários o prazo é longo porque os imóveis demoram a vender.';
+  var TIP_REND = 'Distribui: o fundo paga os rendimentos aos participantes de tempos a tempos, por isso o valor da unidade de participação cresce menos. Acumula: os rendimentos ficam no fundo e são reinvestidos. As rentabilidades apresentadas já incluem os rendimentos distribuídos.';
   var TIP_PRAZO = 'Período mínimo de detenção recomendado no DIF do fundo. Podes resgatar antes, mas o fundo foi pensado para este horizonte.';
   var MONTHS = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
 
@@ -413,6 +414,9 @@
       { label: 'Subscrição mínima', tip: TIP_MIN, f: function (f) { return minText(f) || NA; } },
       { label: 'Classe de risco', tip: TIP_RISK, f: function (f) { return riskPill(f.risk); } }
     ];
+    if (ps.some(function (p) { return p.fund.rend; })) {
+      rows.push({ label: 'Rendimentos', tip: TIP_REND, f: function (f) { return f.rend ? esc(f.rend) : NA; } });
+    }
     if (ps.some(function (p) { return p.fund.prazo; })) {
       rows.push({ label: 'Prazo recomendado', tip: TIP_PRAZO, f: function (f) { return f.prazo ? esc(f.prazo) : NA; } });
     }
@@ -490,7 +494,7 @@
   function rowHtml(f, g, isSub, ids, full) {
     var on = ids.indexOf(f.id) !== -1, extra = g.cats.length - 1, open = !!state.open[g.key];
     var mt = f.closed ? 'fechada a novas subscrições' : (minText(f) ? 'mín. ' + minText(f) : '');
-    var sub = [shortManager(f.manager), typeLabel(f.type), f._cat, mt].filter(Boolean).map(esc).join(' · ');
+    var sub = [shortManager(f.manager), typeLabel(f.type), f._cat, mt, f.rend === 'Distribui' ? 'distribui rendimentos' : ''].filter(Boolean).map(esc).join(' · ');
     var dif = difLink(f, 'DIF');
     var name = isSub
       ? '<span class="lfc-fund-name">' + esc(f._cat || label(f)) + '</span>' + (mt ? '<span class="lfc-fund-sub">' + esc(mt) + '</span>' : '')
@@ -692,7 +696,7 @@
         (d.types[t].funds || []).forEach(function (f) {
           var x = extra[f.id] || {};
           f.isin = x.isin || null; f.min = x.min == null ? null : x.min; f.unit = x.unit || null;
-          f.resgate = x.resgate || null; f.prazo = x.prazo || null; f.reserved = !!x.reserved; f.closed = !!x.closed;
+          f.resgate = x.resgate || null; f.prazo = x.prazo || null; f.rend = x.rend || null; f.reserved = !!x.reserved; f.closed = !!x.closed;
         });
       });
       DATA = d; buildGroups();
