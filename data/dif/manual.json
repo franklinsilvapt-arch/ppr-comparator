@@ -266,6 +266,241 @@
   },
   "1622": {
    "isin": "PTYSAZHE0016"
+  },
+  "1717": {
+   "min": 10,
+   "unit": "EUR",
+   "fonte": "Documento único (prospeto): https://www.bancomontepio.pt/content/dam/montepio/partilhado/documentos/pt_PT/pdf-pmc/FUPC6303.pdf"
+  },
+  "1718": {
+   "min": 5000000,
+   "unit": "EUR",
+   "fonte": "Documento único (prospeto): https://www.bancomontepio.pt/content/dam/montepio/partilhado/documentos/pt_PT/pdf-pmc/FUPC6303.pdf"
+  },
+  "1711": {
+   "min": 10,
+   "unit": "EUR",
+   "fonte": "Documento único (prospeto): https://www.bancomontepio.pt/content/dam/montepio/partilhado/documentos/pt_PT/pdf-pmc/FUPC6310.pdf"
+  },
+  "1712": {
+   "min": 10,
+   "unit": "EUR",
+   "fonte": "Documento único (prospeto): https://www.bancomontepio.pt/content/dam/montepio/partilhado/documentos/pt_PT/pdf-pmc/FUPC6311.pdf"
+  },
+  "1716": {
+   "min": 10,
+   "unit": "EUR",
+   "fonte": "Documento único (prospeto): https://www.bancomontepio.pt/content/dam/montepio/partilhado/documentos/pt_PT/pdf-pmc/FUPC6307.pdf"
+  },
+  "1706": {
+   "min": 10,
+   "unit": "EUR",
+   "fonte": "Documento único (prospeto): https://www.bancomontepio.pt/content/dam/montepio/partilhado/documentos/pt_PT/pdf-pmc/FUPC6308.pdf"
+  },
+  "1704": {
+   "min": 10,
+   "unit": "EUR",
+   "fonte": "Documento único (prospeto): https://www.bancomontepio.pt/content/dam/montepio/partilhado/documentos/pt_PT/pdf-pmc/FUPC6326.pdf"
+  },
+  "1705": {
+   "min": 10,
+   "unit": "EUR",
+   "fonte": "Documento único (prospeto): https://www.bancomontepio.pt/content/dam/montepio/partilhado/documentos/pt_PT/pdf-pmc/FUPC6326.pdf"
+  },
+  "1710": {
+   "min": 10,
+   "unit": "EUR",
+   "fonte": "Documento único (prospeto): https://www.bancomontepio.pt/content/dam/montepio/partilhado/documentos/pt_PT/pdf-pmc/FUPC6314.pdf"
+  },
+  "1709": {
+   "min": 10,
+   "unit": "EUR",
+   "fonte": "Documento único (prospeto): https://www.bancomontepio.pt/content/dam/montepio/partilhado/documentos/pt_PT/pdf-pmc/FUPC6319.pdf"
+  },
+  "1708": {
+   "min": 10,
+   "unit": "EUR",
+   "fonte": "Documento único (prospeto): https://www.bancomontepio.pt/content/dam/montepio/partilhado/documentos/pt_PT/pdf-pmc/FUPC6317.pdf"
+  },
+  "1629": {
+   "min": 25,
+   "unit": "EUR",
+   "fonte": "Condições comerciais da GNB Gestão de Ativos: https://www.gnbga.pt/SF_CondicoesComerciais_FO"
+  },
+  "1630": {
+   "min": 50,
+   "unit": "EUR",
+   "fonte": "Condições comerciais da GNB Gestão de Ativos: https://www.gnbga.pt/SF_CondicoesComerciais_FO"
+  },
+  "1631": {
+   "min": 25,
+   "unit": "EUR",
+   "fonte": "Condições comerciais da GNB Gestão de Ativos: https://www.gnbga.pt/SF_CondicoesComerciais_FO"
+  },
+  "1632": {
+   "min": 25,
+   "unit": "EUR",
+   "fonte": "Condições comerciais da GNB Gestão de Ativos: https://www.gnbga.pt/SF_CondicoesComerciais_FO"
+  },
+  "1633": {
+   "min": 25,
+   "unit": "EUR",
+   "fonte": "Condições comerciais da GNB Gestão de Ativos: https://www.gnbga.pt/SF_CondicoesComerciais_FO"
+  },
+  "1634": {
+   "min": 25,
+   "unit": "EUR",
+   "fonte": "Condições comerciais da GNB Gestão de Ativos: https://www.gnbga.pt/SF_CondicoesComerciais_FO"
+  },
+  "1635": {
+   "min": 100,
+   "unit": "EUR",
+   "fonte": "Condições comerciais da GNB Gestão de Ativos: https://www.gnbga.pt/SF_CondicoesComerciais_FO"
+  },
+  "1636": {
+   "min": 100,
+   "unit": "EUR",
+   "fonte": "Condições comerciais da GNB Gestão de Ativos: https://www.gnbga.pt/SF_CondicoesComerciais_FO"
+  },
+  "1641": {
+   "min": 50,
+   "unit": "EUR",
+   "fonte": "Condições comerciais da GNB Gestão de Ativos: https://www.gnbga.pt/SF_CondicoesComerciais_FO"
+  },
+  "1642": {
+   "min": 50,
+   "unit": "EUR",
+   "fonte": "Condições comerciais da GNB Gestão de Ativos: https://www.gnbga.pt/SF_CondicoesComerciais_FO"
+  },
+  "1643": {
+   "min": 50,
+   "unit": "EUR",
+   "fonte": "Condições comerciais da GNB Gestão de Ativos: https://www.gnbga.pt/SF_CondicoesComerciais_FO"
+  },
+  "1644": {
+   "min": 50,
+   "unit": "EUR",
+   "fonte": "Condições comerciais da GNB Gestão de Ativos: https://www.gnbga.pt/SF_CondicoesComerciais_FO"
+  },
+  "1637": {
+   "min": 50,
+   "unit": "EUR",
+   "fonte": "Condições comerciais da GNB Gestão de Ativos: https://www.gnbga.pt/SF_CondicoesComerciais_FO",
+   "isin": "PTGNFDHM0006"
+  },
+  "1638": {
+   "min": 50,
+   "unit": "EUR",
+   "fonte": "Condições comerciais da GNB Gestão de Ativos: https://www.gnbga.pt/SF_CondicoesComerciais_FO"
+  },
+  "1645": {
+   "min": 100,
+   "unit": "EUR",
+   "fonte": "Condições comerciais da GNB Gestão de Ativos: https://www.gnbga.pt/SF_CondicoesComerciais_FO"
+  },
+  "1646": {
+   "min": 50,
+   "unit": "EUR",
+   "fonte": "Condições comerciais da GNB Gestão de Ativos: https://www.gnbga.pt/SF_CondicoesComerciais_FO"
+  },
+  "1639": {
+   "isin": "PTGNFFHM0004",
+   "fonte": "Ficha do fundo: https://www.gnbga.pt/SF_FichaFundo_FO/codfun/14165992245"
+  },
+  "2301": {
+   "min": 100,
+   "unit": "EUR",
+   "fonte": "Página do fundo no site da Optimize: https://optimize.pt/balanced-fund/"
+  },
+  "1720": {
+   "min": 250000,
+   "unit": "EUR",
+   "fonte": "Página do fundo no site da Optimize: https://optimize.pt/fundos-investimento/disruption-fund/"
+  },
+  "1721": {
+   "min": 5000,
+   "unit": "EUR",
+   "fonte": "Página do fundo no site da Optimize: https://optimize.pt/fundos-investimento/disruption-fund/"
+  },
+  "1722": {
+   "min": 10000,
+   "unit": "EUR",
+   "fonte": "Página do fundo no site da Optimize: https://optimize.pt/lfo/rise-us/"
+  },
+  "1723": {
+   "min": 500000,
+   "unit": "EUR",
+   "fonte": "Página do fundo no site da Optimize: https://optimize.pt/lfo/rise-us/"
+  },
+  "1724": {
+   "min": 1000,
+   "unit": "EUR",
+   "fonte": "Página do fundo no site da Optimize: https://optimize.pt/lfo/rise-us/"
+  },
+  "1725": {
+   "min": 1000,
+   "unit": "EUR",
+   "fonte": "Página do fundo no site da Optimize: https://optimize.pt/fundos-investimento/portugal-golden-opportunities/"
+  },
+  "1837": {
+   "min": 100000,
+   "unit": "EUR",
+   "isin": "PTSXY7HM0005",
+   "fonte": "Página do fundo no site da Sixty Degrees: https://sixty-degrees.com/fund/sixty-degrees-acoes-portugal/"
+  },
+  "1838": {
+   "min": 100000,
+   "unit": "EUR",
+   "isin": "PTSXYFHM0005",
+   "fonte": "Página do fundo no site da Sixty Degrees: https://sixty-degrees.com/fund/sixty-degrees-acoes-portugal/"
+  },
+  "1839": {
+   "min": 250,
+   "unit": "EUR",
+   "isin": "PTSXYGHM0004",
+   "fonte": "Página do fundo no site da Sixty Degrees: https://sixty-degrees.com/fund/sixty-degrees-acoes-portugal/"
+  },
+  "1840": {
+   "min": 250,
+   "unit": "EUR",
+   "isin": "PTSXYIHM0002",
+   "fonte": "Página do fundo no site da Sixty Degrees: https://sixty-degrees.com/fund/sixty-degrees-acoes-portugal/"
+  },
+  "1841": {
+   "min": 5000,
+   "unit": "USD",
+   "isin": "PTSXYHHM0003",
+   "fonte": "Página do fundo no site da Sixty Degrees: https://sixty-degrees.com/fund/sixty-degrees-flexible-allocation/"
+  },
+  "1842": {
+   "min": 50000,
+   "unit": "EUR",
+   "isin": "PTSXYCHM0008",
+   "fonte": "Página do fundo no site da Sixty Degrees: https://sixty-degrees.com/fund/sixty-degrees-flexible-allocation/"
+  },
+  "1843": {
+   "min": 1000,
+   "unit": "EUR",
+   "isin": "PTSXYDHM0007",
+   "fonte": "Página do fundo no site da Sixty Degrees: https://sixty-degrees.com/fund/sixty-degrees-flexible-allocation/"
+  },
+  "1844": {
+   "min": 250,
+   "unit": "EUR",
+   "isin": "PTSXYEHM0006",
+   "fonte": "Página do fundo no site da Sixty Degrees: https://sixty-degrees.com/fund/sixty-degrees-flexible-allocation/"
+  },
+  "3101": {
+   "min": 250000,
+   "unit": "EUR",
+   "isin": "PTSTYWHM0000",
+   "fonte": "Página do fundo no site da Sixty Degrees: https://sixty-degrees.com/fund/sixty-degrees-money-market-2/"
+  },
+  "3102": {
+   "min": 100,
+   "unit": "EUR",
+   "isin": "PTSTYXHM0009",
+   "fonte": "Página do fundo no site da Sixty Degrees: https://sixty-degrees.com/fund/sixty-degrees-money-market-2/"
   }
  },
  "_nota_by_fund": "by_fund: valores por NUM_FUN, iguais para todas as categorias do fundo. prazo = período de detenção recomendado no DIF; resgate = dias de pré-aviso ou de pagamento do resgate indicados no DIF. Um valor em funds (por categoria) tem prioridade. rend = política de rendimentos lida no DIF (Distribui ou Acumula); fica vazio quando o DIF não é claro ou as categorias diferem.",
