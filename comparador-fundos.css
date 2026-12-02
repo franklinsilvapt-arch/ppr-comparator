@@ -1931,3 +1931,15 @@
   #lf-fc-calc .lfc-list td.lfc-action .lfc-add { width: 100%; padding: var(--spacing-md) var(--spacing-xl); }
   #lf-fc-calc .lfc-list td.lfc-empty { grid-column: 1 / -1; padding: var(--spacing-3xl) 0; }
 }
+
+/* Linha Acumulada / Anualizada do gráfico (logo a seguir ao título) */
+#lf-fc-calc .lfc-modes-row { margin-top: 0; margin-bottom: var(--spacing-2xl); }
+@media (max-width: 640px) {
+  #lf-fc-calc .lfc-modes-row { flex-direction: row; margin-top: 0; margin-bottom: var(--spacing-2xl); }
+  #lf-fc-calc .lfc-modes-row .lpc-tabs { width: 100%; }
+  #lf-fc-calc .lfc-modes-row .lpc-tab { flex: 1 1 0; text-align: center; justify-content: center; }
+}
+/* Banner de publicidade do Webflow: igual ao comparador de PPR. Fica escondido
+   enquanto o script não o move para dentro do comparador. */
+#lf-fc-calc .table-results_wrapper .calc-banner_wrapper { padding: 1rem 1.25rem; margin: 0 0 2px; }
+.calculadora-content_wrapper > .table-results_wrapper.is-pub { display: none; }
