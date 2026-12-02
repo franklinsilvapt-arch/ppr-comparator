@@ -268,50 +268,66 @@
    "isin": "PTYSAZHE0016"
   }
  },
- "_nota_by_fund": "by_fund: valores por NUM_FUN, iguais para todas as categorias do fundo. prazo = período de detenção recomendado no DIF; resgate = dias de pré-aviso ou de pagamento do resgate indicados no DIF. Um valor em funds (por categoria) tem prioridade.",
+ "_nota_by_fund": "by_fund: valores por NUM_FUN, iguais para todas as categorias do fundo. prazo = período de detenção recomendado no DIF; resgate = dias de pré-aviso ou de pagamento do resgate indicados no DIF. Um valor em funds (por categoria) tem prioridade. rend = política de rendimentos lida no DIF (Distribui ou Acumula); fica vazio quando o DIF não é claro ou as categorias diferem.",
  "by_fund": {
   "11": {
-   "prazo": "1 ano"
+   "prazo": "1 ano",
+   "rend": "Acumula"
   },
   "23": {
-   "prazo": "5 anos"
+   "prazo": "5 anos",
+   "rend": "Distribui"
   },
   "27": {
    "prazo": "180 dias",
-   "resgate": "3 dias úteis"
+   "resgate": "3 dias úteis",
+   "rend": "Acumula"
   },
   "49": {
    "prazo": "3 anos",
-   "resgate": "4 dias úteis"
+   "resgate": "4 dias úteis",
+   "rend": "Acumula"
   },
   "99": {
-   "prazo": "4 anos"
+   "prazo": "4 anos",
+   "rend": "Acumula"
   },
   "109": {
    "prazo": "3 anos",
-   "resgate": "4 dias úteis"
+   "resgate": "4 dias úteis",
+   "rend": "Acumula"
   },
   "120": {
-   "prazo": "5 anos"
+   "prazo": "5 anos",
+   "rend": "Acumula"
   },
   "124": {
-   "resgate": "4 dias úteis"
+   "resgate": "4 dias úteis",
+   "rend": "Acumula"
   },
   "125": {
    "prazo": "6 meses",
-   "resgate": "2 dias úteis"
+   "resgate": "2 dias úteis",
+   "rend": "Acumula"
   },
   "149": {
-   "prazo": "5 anos"
+   "prazo": "5 anos",
+   "rend": "Acumula"
+  },
+  "152": {
+   "rend": "Acumula"
   },
   "153": {
-   "resgate": "2 dias úteis"
+   "resgate": "2 dias úteis",
+   "rend": "Acumula"
   },
   "163": {
-   "prazo": "5 anos"
+   "prazo": "5 anos",
+   "rend": "Acumula"
   },
   "174": {
-   "prazo": "3 anos"
+   "prazo": "3 anos",
+   "rend": "Acumula"
   },
   "194": {
    "prazo": "5 anos"
@@ -320,50 +336,66 @@
    "prazo": "2 anos"
   },
   "205": {
-   "prazo": "5 anos"
+   "prazo": "5 anos",
+   "rend": "Acumula"
   },
   "242": {
-   "prazo": "5 anos"
+   "prazo": "5 anos",
+   "rend": "Acumula"
+  },
+  "245": {
+   "rend": "Acumula"
   },
   "249": {
    "prazo": "2,5 anos",
-   "resgate": "6 dias úteis"
+   "resgate": "6 dias úteis",
+   "rend": "Acumula"
   },
   "250": {
    "prazo": "4 anos",
-   "resgate": "6 dias úteis"
+   "resgate": "6 dias úteis",
+   "rend": "Acumula"
   },
   "251": {
    "prazo": "5,5 anos",
-   "resgate": "6 dias úteis"
+   "resgate": "6 dias úteis",
+   "rend": "Acumula"
   },
   "276": {
-   "prazo": "3 anos"
+   "prazo": "3 anos",
+   "rend": "Acumula"
   },
   "306": {
-   "prazo": "5 anos"
+   "prazo": "5 anos",
+   "rend": "Distribui"
   },
   "311": {
    "prazo": "3 anos"
   },
   "313": {
    "prazo": "6 meses",
-   "resgate": "4 dias úteis"
+   "resgate": "4 dias úteis",
+   "rend": "Distribui"
   },
   "319": {
-   "prazo": "5 anos"
+   "prazo": "5 anos",
+   "rend": "Acumula"
   },
   "363": {
-   "prazo": "5 anos"
+   "prazo": "5 anos",
+   "rend": "Acumula"
   },
   "374": {
-   "prazo": "5 anos"
+   "prazo": "5 anos",
+   "rend": "Distribui"
   },
   "383": {
-   "prazo": "5 anos"
+   "prazo": "5 anos",
+   "rend": "Distribui"
   },
   "404": {
-   "prazo": "3 anos"
+   "prazo": "3 anos",
+   "rend": "Distribui"
   },
   "410": {
    "prazo": "2 anos"
@@ -376,98 +408,128 @@
    "resgate": "4 dias úteis"
   },
   "465": {
-   "prazo": "3 anos"
+   "prazo": "3 anos",
+   "rend": "Acumula"
+  },
+  "480": {
+   "rend": "Acumula"
   },
   "482": {
    "prazo": "3 anos",
-   "resgate": "5 dias úteis"
+   "resgate": "5 dias úteis",
+   "rend": "Acumula"
   },
   "497": {
    "prazo": "3 anos",
-   "resgate": "6 dias úteis"
+   "resgate": "6 dias úteis",
+   "rend": "Acumula"
   },
   "500": {
-   "prazo": "5 anos"
+   "prazo": "5 anos",
+   "rend": "Acumula"
   },
   "516": {
    "prazo": "3 anos",
-   "resgate": "5 dias úteis"
+   "resgate": "5 dias úteis",
+   "rend": "Acumula"
   },
   "533": {
-   "prazo": "3 anos"
+   "prazo": "3 anos",
+   "rend": "Distribui"
   },
   "548": {
-   "prazo": "4 anos"
+   "prazo": "4 anos",
+   "rend": "Acumula"
   },
   "574": {
    "prazo": "5 anos",
-   "resgate": "4 dias úteis"
+   "resgate": "4 dias úteis",
+   "rend": "Acumula"
   },
   "583": {
    "prazo": "5 anos",
-   "resgate": "6 dias úteis"
+   "resgate": "6 dias úteis",
+   "rend": "Acumula"
   },
   "584": {
    "prazo": "3 anos",
-   "resgate": "6 dias úteis"
+   "resgate": "6 dias úteis",
+   "rend": "Acumula"
   },
   "585": {
    "prazo": "2 anos",
-   "resgate": "6 dias úteis"
+   "resgate": "6 dias úteis",
+   "rend": "Acumula"
   },
   "589": {
-   "prazo": "5 anos"
+   "prazo": "5 anos",
+   "rend": "Acumula"
   },
   "602": {
-   "prazo": "5 anos"
+   "prazo": "5 anos",
+   "rend": "Acumula"
   },
   "647": {
    "prazo": "2 anos",
-   "resgate": "3 dias úteis"
+   "resgate": "3 dias úteis",
+   "rend": "Acumula"
   },
   "714": {
    "prazo": "3 anos",
-   "resgate": "4 dias úteis"
+   "resgate": "4 dias úteis",
+   "rend": "Acumula"
   },
   "739": {
    "prazo": "3 anos"
   },
   "745": {
    "prazo": "18 meses",
-   "resgate": "4 dias úteis"
+   "resgate": "4 dias úteis",
+   "rend": "Acumula"
   },
   "750": {
-   "prazo": "5 anos"
+   "prazo": "5 anos",
+   "rend": "Acumula"
   },
   "766": {
    "prazo": "5 anos",
-   "resgate": "4 dias úteis"
+   "resgate": "4 dias úteis",
+   "rend": "Acumula"
   },
   "789": {
    "prazo": "3 anos"
   },
+  "805": {
+   "rend": "Acumula"
+  },
   "857": {
    "prazo": "5 anos",
-   "resgate": "6 dias úteis"
+   "resgate": "6 dias úteis",
+   "rend": "Acumula"
   },
   "1000": {
    "prazo": "5 anos",
-   "resgate": "4 dias úteis"
+   "resgate": "4 dias úteis",
+   "rend": "Acumula"
   },
   "1001": {
    "prazo": "5 anos",
-   "resgate": "4 dias úteis"
+   "resgate": "4 dias úteis",
+   "rend": "Acumula"
   },
   "1002": {
    "prazo": "5 anos",
-   "resgate": "4 dias úteis"
+   "resgate": "4 dias úteis",
+   "rend": "Acumula"
   },
   "1020": {
    "prazo": "18 meses",
-   "resgate": "4 dias úteis"
+   "resgate": "4 dias úteis",
+   "rend": "Acumula"
   },
   "1021": {
-   "resgate": "2 dias úteis"
+   "resgate": "2 dias úteis",
+   "rend": "Acumula"
   },
   "1028": {
    "prazo": "5 anos"
@@ -477,88 +539,120 @@
   },
   "1131": {
    "prazo": "90 dias",
-   "resgate": "1 dia útil"
+   "resgate": "1 dia útil",
+   "rend": "Acumula"
   },
   "1203": {
    "prazo": "3 anos"
   },
   "1221": {
-   "prazo": "5 anos"
+   "prazo": "5 anos",
+   "rend": "Distribui"
+  },
+  "1226": {
+   "rend": "Acumula"
   },
   "1231": {
    "prazo": "90 dias",
-   "resgate": "1 dia útil"
+   "resgate": "1 dia útil",
+   "rend": "Acumula"
   },
   "1247": {
    "prazo": "90 dias",
-   "resgate": "1 dia útil"
+   "resgate": "1 dia útil",
+   "rend": "Acumula"
   },
   "1275": {
    "prazo": "3 meses",
-   "resgate": "3 dias úteis"
+   "resgate": "3 dias úteis",
+   "rend": "Acumula"
   },
   "1319": {
    "prazo": "6 meses",
-   "resgate": "4 dias úteis"
+   "resgate": "4 dias úteis",
+   "rend": "Acumula"
   },
   "1326": {
-   "prazo": "5 anos"
+   "prazo": "5 anos",
+   "rend": "Acumula"
   },
   "1336": {
    "prazo": "1 ano"
   },
   "1340": {
    "prazo": "3 anos",
-   "resgate": "3 dias úteis"
+   "resgate": "3 dias úteis",
+   "rend": "Acumula"
   },
   "1384": {
    "prazo": "2 anos",
-   "resgate": "3 dias úteis"
+   "resgate": "3 dias úteis",
+   "rend": "Acumula"
   },
   "1398": {
    "prazo": "1 ano",
-   "resgate": "4 dias úteis"
+   "resgate": "4 dias úteis",
+   "rend": "Acumula"
   },
   "1411": {
-   "prazo": "5 anos"
+   "prazo": "5 anos",
+   "rend": "Acumula"
   },
   "1421": {
-   "prazo": "3 anos"
+   "prazo": "3 anos",
+   "rend": "Acumula"
   },
   "1422": {
-   "prazo": "3 anos"
+   "prazo": "3 anos",
+   "rend": "Acumula"
   },
   "1423": {
-   "prazo": "3 anos"
+   "prazo": "3 anos",
+   "rend": "Acumula"
   },
   "1424": {
-   "prazo": "3 anos"
+   "prazo": "3 anos",
+   "rend": "Acumula"
   },
   "1425": {
-   "prazo": "3 anos"
+   "prazo": "3 anos",
+   "rend": "Acumula"
   },
   "1426": {
-   "prazo": "3 anos"
+   "prazo": "3 anos",
+   "rend": "Acumula"
   },
   "1447": {
-   "prazo": "5 anos"
+   "prazo": "5 anos",
+   "rend": "Acumula"
   },
   "1448": {
-   "prazo": "5 anos"
+   "prazo": "5 anos",
+   "rend": "Acumula"
   },
   "1449": {
-   "prazo": "5 anos"
+   "prazo": "5 anos",
+   "rend": "Acumula"
+  },
+  "1454": {
+   "rend": "Acumula"
   },
   "1457": {
    "prazo": "90 dias",
-   "resgate": "3 dias úteis"
+   "resgate": "3 dias úteis",
+   "rend": "Acumula"
+  },
+  "1460": {
+   "rend": "Acumula"
   },
   "1540": {
    "prazo": "3 anos",
-   "resgate": "5 dias úteis"
+   "resgate": "5 dias úteis",
+   "rend": "Acumula"
   },
   "1546": {
-   "prazo": "5 anos"
+   "prazo": "5 anos",
+   "rend": "Distribui"
   },
   "1575": {
    "prazo": "3 anos"
@@ -574,86 +668,123 @@
   },
   "1638": {
    "prazo": "90 dias",
-   "resgate": "1 dia útil"
+   "resgate": "1 dia útil",
+   "rend": "Acumula"
   },
   "1643": {
-   "prazo": "3 anos"
+   "prazo": "3 anos",
+   "rend": "Acumula"
   },
   "1644": {
-   "prazo": "3 anos"
+   "prazo": "3 anos",
+   "rend": "Acumula"
   },
   "1719": {
-   "prazo": "3 anos"
+   "prazo": "3 anos",
+   "rend": "Acumula"
   },
   "1727": {
    "prazo": "5 anos"
   },
   "1731": {
-   "prazo": "3 anos"
+   "prazo": "3 anos",
+   "rend": "Acumula"
   },
   "1737": {
    "prazo": "5 anos"
   },
   "1771": {
-   "prazo": "5 anos"
+   "prazo": "5 anos",
+   "rend": "Acumula"
   },
   "1801": {
-   "prazo": "5 anos"
+   "prazo": "5 anos",
+   "rend": "Acumula"
   },
   "1802": {
-   "prazo": "3 anos"
+   "prazo": "3 anos",
+   "rend": "Acumula"
   },
   "1803": {
-   "prazo": "5 anos"
+   "prazo": "5 anos",
+   "rend": "Acumula"
   },
   "1804": {
-   "prazo": "5 anos"
+   "prazo": "5 anos",
+   "rend": "Acumula"
   },
   "1805": {
-   "prazo": "5 anos"
+   "prazo": "5 anos",
+   "rend": "Acumula"
   },
   "1818": {
    "prazo": "5 anos",
-   "resgate": "5 dias úteis"
+   "resgate": "5 dias úteis",
+   "rend": "Acumula"
+  },
+  "1843": {
+   "rend": "Acumula"
   },
   "1885": {
-   "prazo": "6 meses"
+   "prazo": "6 meses",
+   "rend": "Acumula"
   },
   "1893": {
    "prazo": "3,5 anos",
-   "resgate": "5 dias úteis"
+   "resgate": "5 dias úteis",
+   "rend": "Distribui"
   },
   "1974": {
-   "prazo": "2 anos"
+   "prazo": "2 anos",
+   "rend": "Distribui"
   },
   "1985": {
    "prazo": "5 anos",
-   "resgate": "6 dias úteis"
+   "resgate": "6 dias úteis",
+   "rend": "Acumula"
+  },
+  "2043": {
+   "rend": "Acumula"
+  },
+  "2045": {
+   "rend": "Acumula"
   },
   "2055": {
    "prazo": "2 anos",
    "resgate": "3 dias úteis"
   },
   "2074": {
-   "prazo": "3 anos"
+   "prazo": "3 anos",
+   "rend": "Acumula"
   },
   "2080": {
-   "prazo": "3,25 anos"
+   "prazo": "3,25 anos",
+   "rend": "Distribui"
   },
   "2092": {
-   "prazo": "3 anos"
+   "prazo": "3 anos",
+   "rend": "Distribui"
+  },
+  "2107": {
+   "rend": "Acumula"
+  },
+  "2111": {
+   "rend": "Acumula"
   },
   "2120": {
-   "prazo": "2 anos"
+   "prazo": "2 anos",
+   "rend": "Acumula"
   },
   "2131": {
    "prazo": "2 anos"
   },
   "2218": {
-   "prazo": "5 anos"
+   "prazo": "5 anos",
+   "rend": "Acumula"
   },
   "2219": {
-   "prazo": "5 anos"
+   "prazo": "5 anos",
+   "rend": "Acumula"
   },
   "2238": {
    "prazo": "2 anos"
@@ -662,7 +793,8 @@
    "prazo": "2 anos"
   },
   "2273": {
-   "prazo": "5 anos"
+   "prazo": "5 anos",
+   "rend": "Acumula"
   },
   "2274": {
    "prazo": "3 anos"
@@ -671,52 +803,69 @@
    "prazo": "2 anos"
   },
   "2295": {
-   "prazo": "2 anos"
+   "prazo": "2 anos",
+   "rend": "Acumula"
   },
   "2300": {
-   "prazo": "5 anos"
+   "prazo": "5 anos",
+   "rend": "Acumula"
   },
   "2311": {
-   "prazo": "6 meses"
+   "prazo": "6 meses",
+   "rend": "Acumula"
   },
   "2316": {
    "prazo": "5 anos",
-   "resgate": "6 dias úteis"
+   "resgate": "6 dias úteis",
+   "rend": "Acumula"
   },
   "2317": {
-   "prazo": "3 anos"
+   "prazo": "3 anos",
+   "rend": "Distribui"
   },
   "2338": {
-   "prazo": "7 anos"
+   "prazo": "7 anos",
+   "rend": "Acumula"
   },
   "2343": {
-   "prazo": "3 anos"
+   "prazo": "3 anos",
+   "rend": "Acumula"
   },
   "2345": {
    "prazo": "5 anos",
-   "resgate": "4 dias úteis"
+   "resgate": "4 dias úteis",
+   "rend": "Acumula"
   },
   "2346": {
    "prazo": "5 anos",
-   "resgate": "6 dias úteis"
+   "resgate": "6 dias úteis",
+   "rend": "Acumula"
+  },
+  "2357": {
+   "rend": "Acumula"
   },
   "2366": {
    "prazo": "3 anos",
-   "resgate": "3 dias úteis"
+   "resgate": "3 dias úteis",
+   "rend": "Acumula"
   },
   "2468": {
-   "prazo": "5 anos"
+   "prazo": "5 anos",
+   "rend": "Acumula"
   },
   "2470": {
    "prazo": "5 anos",
-   "resgate": "3 dias úteis"
+   "resgate": "3 dias úteis",
+   "rend": "Acumula"
   },
   "2499": {
    "prazo": "2 meses",
-   "resgate": "5 dias úteis"
+   "resgate": "5 dias úteis",
+   "rend": "Acumula"
   },
   "2504": {
-   "prazo": "3 anos"
+   "prazo": "3 anos",
+   "rend": "Acumula"
   },
   "2584": {
    "prazo": "4 anos",
