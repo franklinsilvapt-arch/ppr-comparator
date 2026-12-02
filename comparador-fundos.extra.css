@@ -113,6 +113,23 @@
 #lf-fc-calc .lfc-name { overflow-wrap: anywhere; }
 #lf-fc-calc .lfc-fund-name { display: block; font-weight: 500; }
 #lf-fc-calc .lfc-fund-sub { display: block; color: var(--text-quaternary); font-size: 12px; line-height: 18px; }
+#lf-fc-calc .lfc-fund-sub a,
+#lf-fc-calc .lfc-dif { color: var(--text-blue); text-decoration: underline; }
+#lf-fc-calc .lfc-cats {
+  all: unset;
+  cursor: pointer;
+  display: inline-block;
+  margin-top: var(--spacing-xs);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 500;
+  color: var(--text-blue);
+}
+#lf-fc-calc .lfc-cats:hover { text-decoration: underline; }
+#lf-fc-calc .lfc-cats:focus-visible { box-shadow: var(--focus-ring); border-radius: var(--radius-xs); }
+#lf-fc-calc .lfc-list tr.lfc-sub td { background: var(--bg-secondary); }
+#lf-fc-calc .lfc-list tr.lfc-sub .lfc-name { padding-left: var(--spacing-5xl); }
+#lf-fc-calc .lfc-list tr.lfc-sub .lfc-fund-name { font-weight: 400; }
 #lf-fc-calc .lfc-empty { text-align: center; color: var(--text-quaternary); padding: var(--spacing-5xl) var(--spacing-2xl); }
 #lf-fc-calc .lfc-add,
 #lf-fc-calc .lfc-more {
@@ -168,6 +185,8 @@
   #lf-fc-calc .lfc-list td:first-child,
   #lf-fc-calc .lfc-list td:last-child { padding: 0; border: 0; }
   #lf-fc-calc .lfc-list td.lfc-name { grid-column: 1 / -1; min-width: 0; }
+  #lf-fc-calc .lfc-list tbody tr.lfc-sub { padding-left: var(--spacing-xl); padding-right: var(--spacing-xl); }
+  #lf-fc-calc .lfc-list tr.lfc-sub .lfc-name { padding-left: 0; }
   #lf-fc-calc .lfc-list td.is-num { text-align: left; display: flex; flex-direction: column; }
   #lf-fc-calc .lfc-list td.is-num::before {
     content: attr(data-label);

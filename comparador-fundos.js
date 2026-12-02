@@ -11,6 +11,7 @@
   var DATA_URL = window.LF_FUNDOS_DATA_URL
     || 'https://franklinsilvapt-arch.github.io/ppr-comparator/data/fundos.json';
   var CMVM_URL = 'https://investidor.cmvm.pt/PInvestidor/Comparator';
+  var DIF_URL = 'https://investidor.cmvm.pt/PInvestidor/PDF_fundo?Input=';
   var SERIES_COLORS = ['#FD8D2B', '#2970FF', '#875BF7'];
   var MEDIAN_COLOR = '#96A0B0';
   var MAX_SELECT = 3;
@@ -38,11 +39,12 @@
   ];
   var TIP_TEC = 'Taxa de Encargos Correntes: percentagem do valor do fundo cobrada por ano em comissões de gestão, de depósito e outros custos recorrentes. Já está descontada nas rentabilidades apresentadas.';
   var TIP_RISK = 'Indicador de risco do fundo, de 1 (menor risco e menor retorno potencial) a 7 (maior risco e maior retorno potencial), calculado segundo as regras europeias.';
+  var TIP_DIF = 'Documento de Informação Fundamental: resumo oficial do fundo, com objetivos, riscos, cenários de desempenho e custos. O link abre o DIF mais recente no site da CMVM.';
   var TIP_MEDIAN = 'Valor do meio de todos os fundos deste tipo no comparador da CMVM: metade dos fundos está acima e metade está abaixo.';
 
   var DATA = null, LOAD_ERROR = null, chart = null;
   var state = { type: 'fim', selected: [null, null, null], committed: false,
-    q: '', manager: '', ftype: '', risk: '', sort: 'name', dir: 1, shown: PAGE };
+    q: '', manager: '', ftype: '', risk: '', sort: 'name', dir: 1, shown: PAGE, open: {} };
   var sel = { activeSlot: -1, query: '', highlightIdx: 0 };
 
   // ---------- helpers ----------
@@ -66,6 +68,10 @@
     var safe = esc(tip);
     return '<span class="lpc-label-tip">' + label + '<span class="lpc-info-icon" tabindex="0" aria-label="' + safe + '">'
       + INFO_SVG + '<span class="lpc-tip-bubble">' + safe + '</span></span></span>';
+  }
+  function difLink(f, text) {
+    if (!f.dif || !/^[0-9A-Fa-f]+$/.test(f.dif)) return NA;
+    return '<a class="lfc-dif" href="' + DIF_URL + f.dif + '" target="_blank" rel="noopener noreferrer">' + text + '</a>';
   }
   function riskPill(rc) {
     if (!rc) return NA;
@@ -93,6 +99,43 @@
     return String(m || '').replace(/\s*[-,]\s*(Sociedade Gestora de Organismos de Investimento Cole[c]?tivo|Sociedade de Capital de Risco|SGOIC|SCR|SGIIC).*$/i, '')
       .replace(/,?\s*S\.?A\.?$/i, '').trim();
   }
+  // Um fundo (NUM_FUN) pode ter várias categorias de unidades de participação.
+  // A lista mostra uma linha por fundo, com a categoria de histórico mais longo
+  // (em caso de empate, a de TEC mais alta); as restantes abrem por baixo.
+  var CAT_RE = /\s+[-–]\s+((?:Categoria|Classe)\s+.+)$/i;
+  var GROUPS = {};
+  function splitName(name) {
+    var m = CAT_RE.exec(name || '');
+    return m ? { base: name.slice(0, m.index), cat: m[1] } : { base: name || '', cat: '' };
+  }
+  function histLen(f) {
+    var n = 0; ['ytd', 'r1', 'r2', 'r3', 'r5', 'r10'].forEach(function (k) { if (f[k] != null) n++; });
+    return n;
+  }
+  function buildGroups() {
+    GROUPS = {};
+    Object.keys(DATA.types).forEach(function (t) {
+      var map = {}, list = [];
+      (DATA.types[t].funds || []).forEach(function (f) {
+        var sn = splitName(f.name); f._base = sn.base; f._cat = sn.cat;
+        var key = f.num_fun != null ? 'n' + f.num_fun : 'b' + sn.base;
+        if (!map[key]) { map[key] = { key: key, cats: [] }; list.push(map[key]); }
+        map[key].cats.push(f);
+      });
+      list.forEach(function (g) {
+        g.cats.sort(function (a, b) {
+          return (histLen(b) - histLen(a)) || ((b.tec == null ? -1 : b.tec) - (a.tec == null ? -1 : a.tec)) || a.name.localeCompare(b.name, 'pt');
+        });
+        g.rep = g.cats[0];
+        // nome do fundo: parte comum quando todas as categorias a partilham
+        var same = g.cats.every(function (c) { return c._base === g.rep._base; });
+        g.name = same ? g.rep._base : g.rep.name;
+        g.cats.forEach(function (c) { c._group = g; });
+      });
+      GROUPS[t] = list;
+    });
+  }
+  function groups() { return GROUPS[state.type] || []; }
   function funds() { return (DATA && DATA.types[state.type] && DATA.types[state.type].funds) || []; }
   function median() { return (DATA && DATA.types[state.type] && DATA.types[state.type].median) || {}; }
   function byId(id) { var a = funds(); for (var i = 0; i < a.length; i++) if (a[i].id === id) return a[i]; return null; }
@@ -161,9 +204,10 @@
   function filterFunds(query) {
     var q = norm(query).trim();
     var already = selectedIds();
-    var pool = funds().filter(function (f) { return already.indexOf(f.id) === -1; });
-    if (q) pool = pool.filter(function (f) { return norm(f.name).indexOf(q) !== -1 || norm(f.manager).indexOf(q) !== -1; });
-    return pool.slice(0, 400);
+    var pool = groups().filter(function (g) { return already.indexOf(g.rep.id) === -1; });
+    if (q) pool = pool.filter(function (g) { return norm(g.name).indexOf(q) !== -1 || norm(g.rep.manager).indexOf(q) !== -1; });
+    pool = pool.slice().sort(function (a, b) { return a.name.localeCompare(b.name, 'pt'); });
+    return pool.slice(0, 400).map(function (g) { return { id: g.rep.id, name: g.name }; });
   }
   function renderDropdown() {
     if (!dropdownEl) {
@@ -310,7 +354,8 @@
       { label: 'Sociedade gestora', f: function (f) { return f.manager ? esc(f.manager) : NA; }, m: NA },
       { label: 'Tipo de fundo', f: function (f) { return esc(typeLabel(f.type)) || NA; }, m: NA },
       { label: 'Classe de risco', tip: TIP_RISK, f: function (f) { return riskPill(f.risk); }, m: riskPill(m.risk) },
-      { label: 'TEC (custo anual)', tip: TIP_TEC, f: function (f) { return plainPct(f.tec); }, m: plainPct(m.tec) }
+      { label: 'TEC (custo anual)', tip: TIP_TEC, f: function (f) { return plainPct(f.tec); }, m: plainPct(m.tec) },
+      { label: 'Documento (DIF)', tip: TIP_DIF, f: function (f) { return difLink(f, 'Abrir DIF'); }, m: NA }
     ].concat(HORIZONS.map(function (h) {
       return { label: h.long, tip: h.tip, f: function (f) { return pct(f[h.key]); }, m: pct(m[h.key]) };
     }));
@@ -345,7 +390,7 @@
     return out;
   }
   function renderFilters() {
-    var fs = funds();
+    var fs = groups().map(function (g) { return g.rep; });
     fillSelect('lfc-manager', 'Todas as gestoras',
       uniq(fs.map(function (f) { return f.manager; })).sort(function (a, b) { return a.localeCompare(b, 'pt'); }), shortManager, state.manager);
     fillSelect('lfc-ftype', 'Todos os tipos',
@@ -356,8 +401,9 @@
   }
   function filteredList() {
     var q = norm(state.q).trim();
-    var out = funds().filter(function (f) {
-      if (q && norm(f.name).indexOf(q) === -1 && norm(f.manager).indexOf(q) === -1) return false;
+    var out = groups().filter(function (g) {
+      var f = g.rep;
+      if (q && norm(g.name).indexOf(q) === -1 && norm(f.manager).indexOf(q) === -1) return false;
       if (state.manager && f.manager !== state.manager) return false;
       if (state.ftype && typeLabel(f.type) !== state.ftype) return false;
       if (state.risk && String(f.risk) !== String(state.risk)) return false;
@@ -366,13 +412,32 @@
     var k = state.sort, d = state.dir;
     out.sort(function (a, b) {
       if (k === 'name') return d * a.name.localeCompare(b.name, 'pt');
-      var x = a[k], y = b[k];
+      var x = a.rep[k], y = b.rep[k];
       if (x == null && y == null) return a.name.localeCompare(b.name, 'pt');
       if (x == null) return 1;   // sem valor fica sempre no fim
       if (y == null) return -1;
       return d * (x - y) || a.name.localeCompare(b.name, 'pt');
     });
     return out;
+  }
+  function rowHtml(f, g, isSub, ids, full) {
+    var on = ids.indexOf(f.id) !== -1, extra = g.cats.length - 1, open = !!state.open[g.key];
+    var sub = [shortManager(f.manager), typeLabel(f.type), f._cat].filter(Boolean).map(esc).join(' · ');
+    var dif = difLink(f, 'DIF');
+    var name = isSub
+      ? '<span class="lfc-fund-name">' + esc(f._cat || f.name) + '</span>'
+      : '<span class="lfc-fund-name">' + esc(g.name) + '</span><span class="lfc-fund-sub">' + sub
+        + (dif !== NA ? ' · ' + dif : '') + '</span>'
+        + (extra > 0 ? '<button type="button" class="lfc-cats" data-group="' + esc(g.key) + '" aria-expanded="' + open + '">'
+          + (open ? 'Esconder ' : 'Ver ') + (extra === 1 ? 'outra categoria' : 'outras ' + extra + ' categorias') + '</button>' : '');
+    return '<tr' + (isSub ? ' class="lfc-sub"' : '') + '><td class="lfc-name" data-label="Fundo">' + name + '</td>'
+      + '<td class="is-num" data-label="Risco">' + (f.risk ? f.risk + '/7' : NA) + '</td>'
+      + '<td class="is-num" data-label="TEC">' + plainPct(f.tec) + '</td>'
+      + ['ytd', 'r1', 'r3', 'r5', 'r10'].map(function (k, i) {
+        return '<td class="is-num" data-label="' + ['YTD', '1 ano', '3 anos', '5 anos', '10 anos'][i] + '">' + pct(f[k]) + '</td>';
+      }).join('')
+      + '<td class="lfc-action"><button type="button" class="lfc-add' + (on ? ' is-on' : '') + '" data-id="' + esc(f.id) + '"'
+      + (!on && full ? ' disabled title="Já tens 3 fundos escolhidos"' : '') + '>' + (on ? 'Remover' : 'Comparar') + '</button></td></tr>';
   }
   function renderList() {
     el('lfc-list-title').textContent = 'Todos os ' + TYPE_NAMES[state.type].toLowerCase();
@@ -392,17 +457,10 @@
     if (!list.length) {
       el('lfc-list-body').innerHTML = '<tr><td class="lfc-empty" colspan="' + (COLS.length + 1) + '">Nenhum fundo corresponde aos filtros.</td></tr>';
     } else {
-      el('lfc-list-body').innerHTML = list.slice(0, state.shown).map(function (f) {
-        var on = ids.indexOf(f.id) !== -1;
-        return '<tr><td class="lfc-name" data-label="Fundo"><span class="lfc-fund-name">' + esc(f.name) + '</span>'
-          + '<span class="lfc-fund-sub">' + esc([shortManager(f.manager), typeLabel(f.type)].filter(Boolean).join(' · ')) + '</span></td>'
-          + '<td class="is-num" data-label="Risco">' + (f.risk ? f.risk + '/7' : NA) + '</td>'
-          + '<td class="is-num" data-label="TEC">' + plainPct(f.tec) + '</td>'
-          + ['ytd', 'r1', 'r3', 'r5', 'r10'].map(function (k, i) {
-            return '<td class="is-num" data-label="' + ['YTD', '1 ano', '3 anos', '5 anos', '10 anos'][i] + '">' + pct(f[k]) + '</td>';
-          }).join('')
-          + '<td class="lfc-action"><button type="button" class="lfc-add' + (on ? ' is-on' : '') + '" data-id="' + esc(f.id) + '"'
-          + (!on && full ? ' disabled title="Já tens 3 fundos escolhidos"' : '') + '>' + (on ? 'Remover' : 'Comparar') + '</button></td></tr>';
+      el('lfc-list-body').innerHTML = list.slice(0, state.shown).map(function (g) {
+        var html = rowHtml(g.rep, g, false, ids, full);
+        if (state.open[g.key]) html += g.cats.slice(1).map(function (c) { return rowHtml(c, g, true, ids, full); }).join('');
+        return html;
       }).join('');
     }
     el('lfc-more').style.display = list.length > state.shown ? '' : 'none';
@@ -427,7 +485,7 @@
   function setType(t) {
     if (!TYPE_NAMES[t] || t === state.type) return;
     state.type = t; state.selected = [null, null, null]; state.committed = false;
-    state.q = ''; state.manager = ''; state.ftype = ''; state.risk = ''; state.sort = 'name'; state.dir = 1; state.shown = PAGE;
+    state.q = ''; state.manager = ''; state.ftype = ''; state.risk = ''; state.sort = 'name'; state.dir = 1; state.shown = PAGE; state.open = {};
     el('lfc-q').value = ''; el('lfc-sort-m').value = 'name:1';
     root.querySelectorAll('#lfc-type-tabs .lpc-tab').forEach(function (b) { b.classList.toggle('is-active', b.dataset.type === t); });
     renderFilters(); renderAll();
@@ -474,6 +532,8 @@
     state.shown = PAGE; renderList();
   });
   el('lfc-list-body').addEventListener('click', function (e) {
+    var c = e.target.closest('.lfc-cats');
+    if (c) { state.open[c.dataset.group] = !state.open[c.dataset.group]; renderList(); return; }
     var b = e.target.closest('.lfc-add'); if (!b || b.disabled) return;
     var id = b.dataset.id, i = state.selected.indexOf(id);
     if (i !== -1) { clearSlot(i); return; }
@@ -538,7 +598,7 @@
     .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(function (d) {
       if (!d || !d.types || !d.types.fim) throw new Error('formato inesperado');
-      DATA = d;
+      DATA = d; buildGroups();
       root.querySelector('[data-type="fii"]').style.display = (d.types.fii && d.types.fii.funds && d.types.fii.funds.length) ? '' : 'none';
       applyUrlParams(); renderFilters(); renderAll();
     })
