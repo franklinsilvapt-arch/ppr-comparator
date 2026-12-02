@@ -1943,3 +1943,10 @@
    enquanto o script não o move para dentro do comparador. */
 #lf-fc-calc .table-results_wrapper .calc-banner_wrapper { padding: 1rem 1.25rem; margin: 0 0 2px; }
 .calculadora-content_wrapper > .table-results_wrapper.is-pub { display: none; }
+#lf-fc-calc .lfc-list-note {
+  margin: 0 0 var(--spacing-2xl);
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--text-quaternary);
+}

@@ -23,21 +23,30 @@
     + '<circle cx="8" cy="11.2" r="0.75" fill="currentColor"></circle></svg>';
 
   var TYPE_NAMES = { fim: 'Fundos mobiliários', fii: 'Fundos imobiliários' };
+  // As rentabilidades a 1, 2, 3, 5 e 10 anos da CMVM contam anos civis completos
+  // (até ao último dia útil do último ano civil). O YTD é o ano em curso.
   var HORIZONS = [
-    { key: 'ytd', label: 'YTD', long: 'Rentabilidade YTD',
-      tip: 'YTD (Year-to-Date): rentabilidade desde 1 de janeiro do ano atual. Não é anualizada.' },
-    { key: 'r1', label: '1 ano', long: 'Rentabilidade 1 ano' },
-    { key: 'r2', label: '2 anos', long: 'Rentabilidade 2 anos',
-      tip: 'Valor anualizado: retorno médio por ano nos últimos 2 anos.' },
-    { key: 'r3', label: '3 anos', long: 'Rentabilidade 3 anos',
-      tip: 'Valor anualizado: retorno médio por ano nos últimos 3 anos.' },
-    { key: 'r5', label: '5 anos', long: 'Rentabilidade 5 anos',
-      tip: 'Valor anualizado: retorno médio por ano nos últimos 5 anos.' },
-    { key: 'r10', label: '10 anos', long: 'Rentabilidade 10 anos',
-      tip: 'Valor anualizado: retorno médio por ano nos últimos 10 anos.' }
+    { key: 'ytd', years: 0, label: 'YTD' }, { key: 'r1', years: 1, label: '1 ano' }, { key: 'r2', years: 2, label: '2 anos' },
+    { key: 'r3', years: 3, label: '3 anos' }, { key: 'r5', years: 5, label: '5 anos' }, { key: 'r10', years: 10, label: '10 anos' }
   ];
+  function lastYear() {
+    var iso = DATA && ((DATA.types[state.type] && DATA.types[state.type].cmvm_updated_on) || DATA.cmvm_updated_on || DATA.generated_at);
+    var m = /^(\d{4})/.exec(iso || '');
+    return (m ? parseInt(m[1], 10) : new Date().getFullYear()) - 1;
+  }
+  function span(h) {   // "2025", "2023-2025", "2026"
+    var y = lastYear();
+    return h.years === 0 ? String(y + 1) : (h.years === 1 ? String(y) : (y - h.years + 1) + '-' + y);
+  }
+  function longLabel(h) { return 'Rentabilidade ' + h.label + ' (' + span(h) + ')'; }
+  function hTip(h) {
+    var y = lastYear();
+    if (h.years === 0) return 'YTD (Year-to-Date): rentabilidade desde 1 de janeiro de ' + (y + 1) + ' até à última cotação comunicada à CMVM. Não é anualizada.';
+    if (h.years === 1) return 'Rentabilidade no ano civil de ' + y + ' (de 1 de janeiro a 31 de dezembro).';
+    return 'Valor anualizado: retorno médio por ano nos ' + h.years + ' anos civis de ' + (y - h.years + 1) + ' a ' + y + '.';
+  }
   var TIP_TEC = 'Taxa de Encargos Correntes: percentagem do valor do fundo cobrada por ano em comissões de gestão, de depósito e outros custos recorrentes. Já está descontada nas rentabilidades apresentadas.';
-  var TIP_RISK = 'Indicador de risco do fundo, de 1 (menor risco e menor retorno potencial) a 7 (maior risco e maior retorno potencial), calculado segundo as regras europeias.';
+  var TIP_RISK = 'Classe de risco de 1 (menor risco) a 7 (maior risco), calculada a partir da volatilidade do fundo segundo as regras da CMVM. Pode ser diferente do indicador de risco que aparece no DIF.';
   var TIP_DIF = 'Documento de Informação Fundamental: resumo oficial do fundo, com objetivos, riscos, cenários de desempenho e custos. O link abre o DIF mais recente no site da CMVM.';
   var TIP_MIN = 'Montante mínimo da primeira subscrição desta categoria, lido no DIF do fundo. Quando não aparece, o DIF não o indica: confirma no prospeto ou junto do banco que vende o fundo.';
   var TIP_ISIN = 'Código internacional que identifica esta categoria do fundo. Útil para o procurares num banco ou numa corretora.';
@@ -223,7 +232,7 @@
     + '<thead><tr id="lfc-compare-head"></tr></thead><tbody id="lfc-compare-body"></tbody></table></div>'
     + '<div class="lpc-swipe-pipes" id="lfc-compare-pipes" aria-hidden="true"></div></div>'
     + '<div class="lpc-swipe-hint" aria-hidden="true">' + SVG.swipe + 'Desliza para ver todos os fundos</div>'
-    + '<p class="lpc-risk-footnote">A rentabilidade histórica não é garantia de rentabilidade futura. Rentabilidades líquidas de comissões de gestão e de depósito, antes de impostos.</p></div>'
+    + '<p class="lpc-risk-footnote" id="lfc-compare-note"></p></div>'
     + '</div>'
     + '<div class="lpc-card lfc-list-card"><div class="lfc-list-head"><div class="lpc-section-title" id="lfc-list-title">Todos os fundos</div>'
     + '<span class="lpc-counter" id="lfc-list-count"></span></div>'
@@ -238,6 +247,7 @@
     + '<option value="r3:-1">Ordenar: maior rentabilidade 3 anos</option><option value="r5:-1">Ordenar: maior rentabilidade 5 anos</option>'
     + '<option value="r10:-1">Ordenar: maior rentabilidade 10 anos</option></select>'
     + '</div>'
+    + '<p class="lfc-list-note" id="lfc-list-note"></p>'
     + '<div class="lfc-list-wrap" data-lenis-prevent><table class="lfc-list"><thead><tr id="lfc-list-headrow"></tr></thead><tbody id="lfc-list-body"></tbody></table></div>'
     + '<div class="lfc-more-row"><button type="button" class="lfc-more" id="lfc-more" style="display:none">Mostrar mais fundos</button></div>'
     + '</div>'
@@ -359,7 +369,7 @@
     if (chart) chart.destroy();
     chart = new window.Chart(el('lfc-chart').getContext('2d'), {
       type: 'bar',
-      data: { labels: hs.map(function (h) { return h.label; }), datasets: datasets },
+      data: { labels: hs.map(function (h) { return h.years === 0 ? 'YTD ' + span(h) : span(h); }), datasets: datasets },
       options: {
         responsive: true, maintainAspectRatio: false, animation: { duration: 300 },
         plugins: {
@@ -385,8 +395,8 @@
     var missing = ps.filter(function (p) { return hs.every(function (h) { return p.fund[h.key] == null; }); });
     el('lfc-chart-note').textContent = missing.length
       ? 'Sem barras: ' + missing.map(function (p) { return label(p.fund); }).join('; ') + ' (ainda sem rentabilidades publicadas).'
-      : (acc ? 'Retorno total em cada período, líquido de comissões. Acima de 1 ano resulta da rentabilidade anualizada publicada pela CMVM.'
-        : 'Retorno médio por ano em cada período, líquido de comissões.') + ' Fundos sem barra num período ainda não têm esse histórico.';
+      : (acc ? 'Retorno total em cada período, líquido de comissões. Os períodos são anos civis completos, até 31/12/' + lastYear() + ', e a rentabilidade acumulada resulta da anualizada publicada pela CMVM.'
+        : 'Retorno médio por ano em cada período (anos civis completos, até 31/12/' + lastYear() + '), líquido de comissões.') + ' Fundos sem barra num período ainda não têm esse histórico.';
   }
   function renderCompare() {
     var ps = pairs();
@@ -409,12 +419,13 @@
       { label: 'ISIN', tip: TIP_ISIN, f: function (f) { return f.isin ? esc(f.isin) : NA; } },
       { label: 'Documento (DIF)', tip: TIP_DIF, f: function (f) { return difLink(f, 'Abrir DIF'); } }
     ]).concat(HORIZONS.map(function (h) {
-      return { label: h.long, tip: h.tip, f: function (f) { return pct(f[h.key]); } };
+      return { label: longLabel(h), tip: hTip(h), f: function (f) { return pct(f[h.key]); } };
     }));
     el('lfc-compare-body').innerHTML = rows.map(function (r) {
       return '<tr><th scope="row">' + tipLabel(r.label, r.tip) + '</th>'
         + ps.map(function (p) { return '<td>' + r.f(p.fund) + '</td>'; }).join('') + '</tr>';
     }).join('');
+    el('lfc-compare-note').textContent = 'A rentabilidade histórica não é garantia de rentabilidade futura. Rentabilidades líquidas de comissões de gestão e de depósito, antes de impostos. As rentabilidades a 1, 2, 3, 5 e 10 anos contam anos civis completos, até 31/12/' + lastYear() + '.';
     el('lfc-compare-pipes').innerHTML = ps.map(function (p) {
       return '<span class="lpc-swipe-pipe" style="background:' + SERIES_COLORS[p.slot] + '"></span>';
     }).join('');
@@ -505,6 +516,7 @@
         + (LOAD_ERROR ? 'Não foi possível carregar os dados. Tenta novamente mais tarde.' : 'A carregar dados...') + '</td></tr>';
       el('lfc-more').style.display = 'none'; el('lfc-list-count').textContent = ''; return;
     }
+    el('lfc-list-note').textContent = 'YTD: desde 1 de janeiro de ' + (lastYear() + 1) + '. 1, 3, 5 e 10 anos: rentabilidade anualizada em anos civis completos, até 31/12/' + lastYear() + '.';
     var list = filteredList(), ids = selectedIds(), full = ids.length >= MAX_SELECT;
     el('lfc-list-count').textContent = list.length + (list.length === 1 ? ' fundo' : ' fundos');
     if (!list.length) {
