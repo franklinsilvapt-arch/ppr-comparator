@@ -501,6 +501,26 @@
    "unit": "EUR",
    "isin": "PTSTYXHM0009",
    "fonte": "Página do fundo no site da Sixty Degrees: https://sixty-degrees.com/fund/sixty-degrees-money-market-2/"
+  },
+  "1715": {
+   "min": 10,
+   "unit": "EUR",
+   "fonte": "Documento único (prospeto) de 23/10/2026: https://www.bancomontepio.pt/content/dam/montepio/partilhado/documentos/pt_PT/pdf-pmc/FUPC6302.pdf"
+  },
+  "1714": {
+   "min": 10,
+   "unit": "EUR",
+   "fonte": "Documento único (prospeto) de 23/10/2026: https://www.bancomontepio.pt/content/dam/montepio/partilhado/documentos/pt_PT/pdf-pmc/FUPC6312.pdf"
+  },
+  "1713": {
+   "min": 10,
+   "unit": "EUR",
+   "fonte": "Documento único (prospeto) de 23/10/2026: https://www.bancomontepio.pt/content/dam/montepio/partilhado/documentos/pt_PT/pdf-pmc/FUPC6315.pdf"
+  },
+  "1707": {
+   "min": 10,
+   "unit": "EUR",
+   "fonte": "Documento único (prospeto) de 23/10/2026: https://www.bancomontepio.pt/content/dam/montepio/partilhado/documentos/pt_PT/pdf-pmc/FUPC6318.pdf"
   }
  },
  "_nota_by_fund": "by_fund: valores por NUM_FUN, iguais para todas as categorias do fundo. prazo = período de detenção recomendado no DIF; resgate = dias de pré-aviso ou de pagamento do resgate indicados no DIF. Um valor em funds (por categoria) tem prioridade. rend = política de rendimentos lida no DIF (Distribui ou Acumula); fica vazio quando o DIF não é claro ou as categorias diferem.",

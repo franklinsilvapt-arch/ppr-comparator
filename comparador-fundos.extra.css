@@ -217,3 +217,10 @@
   line-height: 18px;
   color: var(--text-quaternary);
 }
+/* Cotações diárias: períodos do gráfico de evolução e data da rentabilidade a 12 meses */
+#lf-fc-calc .lfc-periods-row { margin-top: 0; margin-bottom: var(--spacing-2xl); }
+#lf-fc-calc .lfc-asof { display: block; font-size: 12px; font-weight: 400; color: #697386; margin-top: 2px; }
+@media (max-width: 640px) {
+  #lf-fc-calc .lfc-periods-row .lpc-tabs { width: 100%; }
+  #lf-fc-calc .lfc-periods-row .lpc-tab { flex: 1 1 0; text-align: center; justify-content: center; }
+}

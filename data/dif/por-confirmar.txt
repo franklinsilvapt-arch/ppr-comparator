@@ -4,8 +4,6 @@ fii:1221	Fundiestamo - Sociedade Gestora de Organismos de Investimento Coletivo,
 fii:1221	Fundiestamo - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	FUNDO DE INVESTIMENTO IMOBILIÁRIO ABERTO IMOPOUPANÇA - Categoria D
 fii:363	Interfundos - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	AF PORTFÓLIO IMOBILIÁRIO - FUNDO DE INVESTIMENTO IMOBILIÁRIO ABERTO
 fii:548	Fundiestamo - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	FUNDO DE INVESTIMENTO IMOBILIÁRIO ABERTO IMONEGÓCIOS
-fim:1000	Montepio Gestão de Activos - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	Montepio Euro Energy - Fundo de Investimento Mobiliário Aberto de Acções
-fim:124	Montepio Gestão de Activos - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	Montepio Obrigações - Fundo de Investimento Mobiliário Aberto de Obrigações
 fim:1275	Heed Capital SGOIC, S.A.	ABANCA Tesouraria - Fundo de Investimento Mobiliário Aberto - Categoria B
 fim:1326	Bluecrow - Sociedade de Capital de Risco, S.A.	BLUECROW GLOBAL DISCOVERY FUND - FUNDO DE INVESTIMENTO MOBILIÁRIO ALTERNATIVO ABERTO FLEXÍVEL - Categoria A
 fim:1326	Bluecrow - Sociedade de Capital de Risco, S.A.	BLUECROW GLOBAL DISCOVERY FUND - FUNDO DE INVESTIMENTO MOBILIÁRIO ALTERNATIVO ABERTO FLEXÍVEL - Categoria R
@@ -164,5 +162,3 @@ fim:2526	Oxy Capital - SGOIC, S.A.	OXY CAPITAL MAGELLAN Q3-2026 - FUNDO DE INVES
 fim:2526	Oxy Capital - SGOIC, S.A.	OXY CAPITAL MAGELLAN Q3-2026 - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria CB
 fim:2527	Oxy Capital - SGOIC, S.A.	OXY CAPITAL MAGELLAN, FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria CA
 fim:2527	Oxy Capital - SGOIC, S.A.	OXY CAPITAL MAGELLAN, FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria CB
-fim:585	Montepio Gestão de Activos - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	Montepio Multi Gestão Prudente - Fundo de Investimento Mobiliário Aberto - Categoria A
-fim:857	Montepio Gestão de Activos - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	Montepio Multi Gestão Mercados Emergentes - Fundo de Investimento Mobiliário Aberto de Acções
