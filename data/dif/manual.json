@@ -13,13 +13,17 @@
    "min": 500,
    "unit": "EUR",
    "resgate": "Semestral (15 de janeiro e 15 de julho), com pré-aviso de 6 meses e só 12 meses após a subscrição",
-   "fonte": "DIF do BPI Imofomento de 13/05/2026: mínimo de 500 EUR"
+   "fonte": "DIF do BPI Imofomento de 13/05/2026: mínimo de 500 EUR",
+   "yahoo": "0P0000175I.F",
+   "fonte_yahoo": "BPI Imofomento no Yahoo (0P0000175I.F); validado pelo YTD da CMVM"
   },
   "1529": {
    "min": 500,
    "unit": "EUR",
    "resgate": "Semestral (15 de janeiro e 15 de julho), com pré-aviso de 6 meses e só 12 meses após a subscrição",
-   "fonte": "DIF do BPI Imofomento de 13/05/2026: mínimo de 500 EUR"
+   "fonte": "DIF do BPI Imofomento de 13/05/2026: mínimo de 500 EUR",
+   "yahoo": "0P0000175I.F",
+   "fonte_yahoo": "BPI Imofomento no Yahoo (0P0000175I.F); validado pelo YTD da CMVM"
   },
   "1555": {
    "min": 100,
@@ -38,7 +42,10 @@
    "resgate": "Bimestral, com pré-aviso de 2 meses",
    "fonte": "DIF",
    "sub": 0,
-   "res": 1
+   "res": 1,
+   "isin": "PTSQUBHM0002",
+   "yahoo": "0P000085YS.F",
+   "fonte_yahoo": "O DIF traz o ISIN com 11 caracteres (PTSQUBHM002). No Yahoo: 0P000085YS.F, ISIN PTSQUBHM0002; rentabilidades 2023-2026 batem com a CMVM (revisão de 03/12/2026)"
   },
   "1594": {
    "min": 100,

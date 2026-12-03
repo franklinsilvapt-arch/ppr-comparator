@@ -57,6 +57,23 @@ def _close(df: pd.DataFrame | None) -> pd.Series:
     return s[~s.index.duplicated(keep="last")].sort_index()
 
 
+def _fetch_yahoo_adj(isin: str, symbol: str | None) -> tuple[pd.Series, str | None]:
+    """Yahoo com o "Adj Close", que soma os rendimentos distribuídos ao preço.
+
+    Nos fundos que distribuem, o "Close" cai em cada distribuição e a
+    rentabilidade sai muito abaixo da da CMVM; o "Adj Close" bate com ela.
+    """
+    import yfinance as yf
+    from . import yahoo
+    symbol = symbol or (yahoo.search_ticker_by_isin(isin) if isin else None)
+    if not symbol:
+        return pd.Series(dtype=float), None
+    hist = yf.Ticker(symbol).history(period="10y", auto_adjust=False)
+    if hist is None or hist.empty or "Adj Close" not in hist.columns:
+        return pd.Series(dtype=float), symbol
+    return _close(hist[["Adj Close"]].rename(columns={"Adj Close": "Close"})), symbol
+
+
 def _fetch_ft(isin: str, symbol: str | None) -> tuple[pd.Series, str | None]:
     from . import ft
     symbol = symbol or ft.resolve_ft_symbol(isin)
@@ -76,6 +93,11 @@ def _fetch_yahoo(isin: str, symbol: str | None) -> tuple[pd.Series, str | None]:
 
 
 SOURCES = [("ft", _fetch_ft), ("yahoo", _fetch_yahoo)]
+
+
+def _cache_key(c: dict) -> str:
+    # séries ajustadas (com rendimentos) não se misturam com fechos simples
+    return f"{c['id']}.adj" if c.get("adj") else c["id"]
 
 
 def _load_cache(fid: str) -> pd.Series:
@@ -102,6 +124,51 @@ def _weekly(s: pd.Series) -> dict:
             "values": [round(float(v) / base * 100, 2) for v in w.values]}
 
 
+def _calendar_years(prices: pd.Series, last_year: int) -> dict:
+    """Rentabilidade de cada ano civil completo coberto pelas cotações (%).
+
+    Só conta um ano quando há cotação a menos de 10 dias do fim do ano anterior.
+    """
+    out = {}
+    for y in range(prices.index[0].year, last_year + 1):
+        a, b = prices[: f"{y - 1}-12-31"], prices[: f"{y}-12-31"]
+        if not len(a) or not len(b) or (pd.Timestamp(f"{y - 1}-12-31") - a.index[-1]).days > 10:
+            continue
+        if (pd.Timestamp(f"{y}-12-31") - b.index[-1]).days > 10:
+            continue
+        out[str(y)] = round((float(b.iloc[-1]) / float(a.iloc[-1]) - 1) * 100, 2)
+    return out
+
+
+def _cmvm_year(series: dict, cats: dict, today) -> int:
+    """Ano civil a que se referem as rentabilidades a 1 ano da CMVM.
+
+    Em janeiro a CMVM pode ainda mostrar o ano anterior ao último: compara-se o
+    r1 com as cotações dos dois últimos anos e fica o ano que bate em mais fundos.
+    """
+    votes = {}
+    for y in (today.year - 1, today.year - 2):
+        votes[y] = sum(1 for fid, pr in series.items()
+                       if (d := _calendar_diff(pr, cats[fid].get("cmvm_r1"), y)) is not None and abs(d) <= 0.3)
+    best = max(votes, key=lambda y: (votes[y], y))
+    return best if votes[best] else today.year - 1
+
+
+def _ytd_diff(prices: pd.Series, cmvm_ytd, asof: str | None):
+    """YTD da CMVM menos o YTD pelas cotações até à data da CMVM (p.p.).
+
+    Valida fundos sem rentabilidade a 1 ano na CMVM (categorias recentes),
+    como o BPI Imofomento.
+    """
+    if cmvm_ytd is None or not asof:
+        return None
+    end = pd.Timestamp(asof[:10])
+    a, b = prices[: f"{end.year - 1}-12-31"], prices[:end]
+    if not len(a) or not len(b) or (pd.Timestamp(f"{end.year - 1}-12-31") - a.index[-1]).days > 10:
+        return None
+    return round(float(cmvm_ytd) - (float(b.iloc[-1]) / float(a.iloc[-1]) - 1) * 100, 2)
+
+
 def _calendar_diff(prices: pd.Series, cmvm_r1, year: int):
     """Rentabilidade da CMVM no último ano civil menos a calculada pelas cotações (p.p.)."""
     if cmvm_r1 is None:
@@ -119,9 +186,14 @@ def categories() -> list[dict]:
     for t, block in data["types"].items():
         for f in block["funds"]:
             rec = dif.get(f["id"]) or {}
-            if rec.get("isin") and not rec.get("reserved"):
-                out.append({"id": f["id"], "isin": rec["isin"], "name": f["name"], "type": t,
-                            "distrib": rec.get("rend") == "Distribui", "cmvm_r1": f.get("r1")})
+            if (rec.get("isin") or rec.get("yahoo")) and not rec.get("reserved"):
+                distrib = rec.get("rend") == "Distribui"
+                out.append({"id": f["id"], "isin": rec.get("isin") or rec["yahoo"], "name": f["name"], "type": t,
+                            "distrib": distrib, "cmvm_r1": f.get("r1"), "cmvm_ytd": f.get("ytd"),
+                            # símbolo do Yahoo fixado à mão (quando a pesquisa por ISIN falha)
+                            "yahoo": rec.get("yahoo"),
+                            # nos fundos que distribuem só serve o Yahoo ajustado
+                            "adj": distrib})
     return out
 
 
@@ -133,15 +205,20 @@ def run(limit: int | None = None) -> dict:
     symbols = json.loads(SYMBOLS.read_text(encoding="utf-8")) if SYMBOLS.exists() else {}
     today = datetime.now(timezone.utc).date()
     cats = categories()[: limit or None]
-    metrics, stats, misses = {}, {"ft": 0, "yahoo": 0, "cache": 0, "sem fonte": 0, "parada": 0}, []
+    metrics, stats, misses = {}, {"ft": 0, "yahoo": 0, "yahoo_adj": 0, "cache": 0, "sem fonte": 0, "parada": 0}, []
+    cmvm_asof = json.loads(FUNDOS.read_text(encoding="utf-8")).get("cmvm_updated_on")
 
+    kept, by_id = {}, {c["id"]: c for c in cats}
     for i, c in enumerate(cats, 1):
         fid, isin = c["id"], c["isin"]
-        known = symbols.get(isin) or {}
+        skey = f"{isin}|adj" if c["adj"] else isin
+        known = symbols.get(skey) or {}
+        if c.get("yahoo"):
+            known = {**known, "src": "yahoo_adj" if c["adj"] else "yahoo", "symbol": c["yahoo"]}
         fresh, src = pd.Series(dtype=float), None
 
         skip = False
-        if known.get("src") == "none":
+        if known.get("src") == "none" and not c.get("yahoo"):
             try:
                 age = (today - datetime.fromisoformat(known["checked"]).date()).days
             except Exception:  # noqa: BLE001
@@ -149,9 +226,9 @@ def run(limit: int | None = None) -> dict:
             skip = age < RETRY_MISS_DAYS
 
         if not skip:
-            order = SOURCES
+            order = [("yahoo_adj", _fetch_yahoo_adj)] if c["adj"] else SOURCES
             if known.get("src") in ("ft", "yahoo"):   # fonte já conhecida primeiro
-                order = sorted(SOURCES, key=lambda x: x[0] != known["src"])
+                order = sorted(order, key=lambda x: x[0] != known["src"])
             for name, fn in order:
                 try:
                     s, sym = fn(isin, known.get("symbol") if known.get("src") == name else None)
@@ -160,20 +237,20 @@ def run(limit: int | None = None) -> dict:
                     s, sym = pd.Series(dtype=float), None
                 if len(s) >= MIN_POINTS:
                     fresh, src = s, name
-                    symbols[isin] = {"src": name, "symbol": sym, "checked": today.isoformat()}
+                    symbols[skey] = {"src": name, "symbol": sym, "checked": today.isoformat()}
                     break
                 time.sleep(SLEEP)
             if src is None:
-                symbols[isin] = {"src": "none", "checked": today.isoformat()}
+                symbols[skey] = {"src": "none", "checked": today.isoformat()}
 
-        cached = _load_cache(fid)
+        cached = _load_cache(_cache_key(c))
         if len(fresh):
             prices = pd.concat([cached, fresh])
             prices = prices[~prices.index.duplicated(keep="last")].sort_index()
-            _save_cache(fid, prices)
+            _save_cache(_cache_key(c), prices)
             stats[src] += 1
         elif len(cached):
-            prices, src = cached, (known.get("src") if known.get("src") in ("ft", "yahoo") else "cache")
+            prices, src = cached, (known.get("src") if known.get("src") in ("ft", "yahoo", "yahoo_adj") else "cache")
             stats["cache"] += 1
         else:
             stats["sem fonte"] += 1
@@ -194,12 +271,26 @@ def run(limit: int | None = None) -> dict:
         # A cotação não inclui rendimentos distribuídos: nesses fundos, e nos que
         # não batem com a CMVM no último ano civil, o front-end usa a CMVM.
         metrics[fid]["distrib"] = bool(c.get("distrib"))
-        metrics[fid]["cmvm_diff"] = _calendar_diff(prices, c.get("cmvm_r1"), today.year - 1)
+        # "adj": a série já inclui os rendimentos distribuídos (Adj Close do Yahoo)
+        metrics[fid]["adj"] = bool(c["adj"])
+        kept[fid] = prices
         (SERIES_DIR / f"{fid}.json").write_text(
             json.dumps({"id": fid, "isin": isin, "asof": metrics[fid]["asof"], **_weekly(prices)},
                        separators=(",", ":")), encoding="utf-8")
         if i % 20 == 0:
             print(f"[fundos_history] {i}/{len(cats)}")
+
+    # Validação contra a CMVM e anos civis, já com o ano de referência da CMVM
+    cmvm_year = _cmvm_year(kept, by_id, today)
+    for fid, prices in kept.items():
+        c = by_id[fid]
+        diff = _calendar_diff(prices, c.get("cmvm_r1"), cmvm_year)
+        if diff is None and c.get("cmvm_r1") is None:
+            diff = _ytd_diff(prices, c.get("cmvm_ytd"), cmvm_asof)
+            if diff is not None:
+                metrics[fid]["diff_basis"] = "ytd"
+        metrics[fid]["cmvm_diff"] = diff
+        metrics[fid]["years"] = _calendar_years(prices, cmvm_year)
 
     SYMBOLS.write_text(json.dumps(symbols, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
     (HIST_DIR / "_sem-cotacoes.txt").write_text("\n".join(sorted(misses)) + ("\n" if misses else ""), encoding="utf-8")
@@ -212,6 +303,7 @@ def run(limit: int | None = None) -> dict:
                 sys.exit(1)
         METRICS.write_text(json.dumps(
             {"generated_at": datetime.now(timezone.utc).isoformat(),
+             "cmvm_year": cmvm_year,
              "note": "Rentabilidades e risco calculados a partir das cotações diárias (FT e Yahoo Finance).",
              "funds": metrics}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"[fundos_history] categorias com ISIN: {len(cats)} | com métricas: {len(metrics)} | {stats}")

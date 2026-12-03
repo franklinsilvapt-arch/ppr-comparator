@@ -27,27 +27,12 @@
     + '<circle cx="8" cy="11.2" r="0.75" fill="currentColor"></circle></svg>';
 
   var TYPE_NAMES = { fim: 'Fundos mobiliários', fii: 'Fundos imobiliários' };
-  // As rentabilidades a 1, 2, 3, 5 e 10 anos da CMVM contam anos civis completos
-  // (até ao último dia útil do último ano civil). O YTD é o ano em curso.
-  var HORIZONS = [
-    { key: 'ytd', years: 0, label: 'YTD' }, { key: 'r1', years: 1, label: '1 ano' }, { key: 'r2', years: 2, label: '2 anos' },
-    { key: 'r3', years: 3, label: '3 anos' }, { key: 'r5', years: 5, label: '5 anos' }, { key: 'r10', years: 10, label: '10 anos' }
-  ];
+  var CMVM_YEAR = null;   // ano civil das rentabilidades a 1 ano da CMVM, detetado pelas cotações (fundos-metrics.json)
   function lastYear() {
+    if (CMVM_YEAR) return CMVM_YEAR;
     var iso = DATA && ((DATA.types[state.type] && DATA.types[state.type].cmvm_updated_on) || DATA.cmvm_updated_on || DATA.generated_at);
     var m = /^(\d{4})/.exec(iso || '');
     return (m ? parseInt(m[1], 10) : new Date().getFullYear()) - 1;
-  }
-  function span(h) {   // "2025", "2023-2025", "2026"
-    var y = lastYear();
-    return h.years === 0 ? String(y + 1) : (h.years === 1 ? String(y) : (y - h.years + 1) + '-' + y);
-  }
-  function longLabel(h) { return 'Rentabilidade ' + h.label + ' (' + span(h) + ')'; }
-  function hTip(h) {
-    var y = lastYear();
-    if (h.years === 0) return 'YTD (Year-to-Date): rentabilidade desde 1 de janeiro de ' + (y + 1) + ' até à última cotação comunicada à CMVM. Não é anualizada.';
-    if (h.years === 1) return 'Rentabilidade no ano civil de ' + y + ' (de 1 de janeiro a 31 de dezembro).';
-    return 'Valor anualizado: retorno médio por ano nos ' + h.years + ' anos civis de ' + (y - h.years + 1) + ' a ' + y + '.';
   }
   var TIP_12M = 'Rentabilidade dos últimos 12 meses até à última cotação de cada fundo, calculada pelo Literacia Financeira com as cotações diárias. As restantes rentabilidades são as publicadas pela CMVM, por anos civis.';
   var TIP_SUB = 'Comissão máxima cobrada quando entras no fundo, segundo o DIF. Não está incluída na TEC nem nas rentabilidades apresentadas.';
@@ -57,7 +42,7 @@
   var TIP_DIF = 'Documento de Informação Fundamental: resumo oficial do fundo, com objetivos, riscos, cenários de desempenho e custos. O link abre o DIF mais recente no site da CMVM.';
   var TIP_MIN = 'Montante mínimo da primeira subscrição desta categoria, lido no DIF do fundo. Quando não aparece, o DIF não o indica: confirma no prospeto ou junto do banco que vende o fundo.';
   var TIP_ISIN = 'Código internacional que identifica esta categoria do fundo. Útil para o procurares num banco ou numa corretora.';
-  var TIP_INICIO = 'Data de constituição ou de início de atividade do fundo indicada no seu documento (DIF ou prospeto). Algumas categorias começaram depois do fundo. Quando o documento não a indica, mostra a primeira cotação diária disponível, e "Antes de" quando o fundo já existia nesse ano mas a fonte de cotações não tem histórico mais antigo.';
+  var TIP_INICIO = 'Data de constituição ou de início de atividade do fundo indicada no seu documento (DIF ou prospeto). Algumas categorias começaram depois do fundo. Quando o documento não a indica, mostra a primeira cotação diária disponível, e "Mais de X anos" quando o fundo já existia antes disso mas a fonte de cotações não tem histórico mais antigo.';
   var TIP_RESGATE = 'Tempo entre o pedido de resgate e o pagamento, segundo os documentos do fundo. Nos fundos imobiliários o prazo é longo porque os imóveis demoram a vender.';
   var TIP_REND = 'Distribui: o fundo paga os rendimentos aos participantes de tempos a tempos, por isso o valor da unidade de participação cresce menos. Acumula: os rendimentos ficam no fundo e são reinvestidos. As rentabilidades apresentadas já incluem os rendimentos distribuídos.';
   var TIP_PRAZO = 'Período mínimo de detenção recomendado no DIF do fundo. Podes resgatar antes, mas o fundo foi pensado para este horizonte.';
@@ -83,13 +68,42 @@
     var color = v >= 0 ? 'var(--green-text)' : '#B42318';
     return '<span style="color:' + color + ';font-weight:600">' + (v > 0 ? '+' : '') + num(v) + '%</span>';
   }
-  // Cotações diárias de um fundo, só quando são fiáveis: o fundo não distribui rendimentos
-  // (a cotação não os reflete) e a rentabilidade do último ano civil bate com a da CMVM.
+  // Cotações diárias de um fundo, só quando são fiáveis: nos fundos que distribuem
+  // rendimentos só servem as cotações ajustadas (com os rendimentos), e a
+  // rentabilidade do último ano civil (ou o YTD) tem de bater com a da CMVM.
   function quotes(f) {
     var m = f && METRICS[f.id];
-    if (!m || m.distrib || f.rend === 'Distribui') return null;
+    if (!m) return null;
+    if ((m.distrib || f.rend === 'Distribui') && !m.adj) return null;
     if (m.cmvm_diff != null && Math.abs(m.cmvm_diff) > DIFF_MAX) return null;
     return m;
+  }
+  // Porque é que um fundo não tem cotações utilizáveis (para as notas).
+  function noQuotesWhy(f) {
+    var m = f && METRICS[f.id];
+    if (!m) return 'sem cotações diárias';
+    if ((m.distrib || f.rend === 'Distribui') && !m.adj) return 'distribui rendimentos, que a cotação não reflete';
+    if (m.cmvm_diff != null && Math.abs(m.cmvm_diff) > DIFF_MAX) return 'as cotações não batem com a rentabilidade da CMVM';
+    return 'menos de 1 ano de cotações';
+  }
+  // Rentabilidade de um ano civil: CMVM nos 3 últimos anos (calculada a partir das
+  // anualizadas a 1, 2 e 3 anos), cotações diárias nos anteriores, YTD no ano em curso.
+  function yearRet(f, y) {
+    var ly = lastYear();
+    if (y === ly + 1) return f.ytd == null ? null : f.ytd;
+    var g = function (k, n) { return f[k] == null ? null : Math.pow(1 + f[k] / 100, n); };
+    var v = null;
+    if (y === ly) v = g('r1', 1);
+    else if (y === ly - 1) v = g('r2', 2) != null && g('r1', 1) != null ? g('r2', 2) / g('r1', 1) : null;
+    else if (y === ly - 2) v = g('r3', 3) != null && g('r2', 2) != null ? g('r3', 3) / g('r2', 2) : null;
+    if (v != null) return Math.round((v - 1) * 10000) / 100;
+    var m = quotes(f);
+    return m && m.years && m.years[y] != null ? m.years[y] : null;
+  }
+  function yearFromQuotes(f, y) {
+    var ly = lastYear();
+    if (y >= ly - 2) return false;
+    var m = quotes(f); return !!(m && m.years && m.years[y] != null);
   }
   function dmy(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || ''); return m ? m[3] + '/' + m[2] + '/' + m[1] : ''; }
   function isoOf(ms) { return new Date(ms).toISOString().slice(0, 10); }
@@ -200,7 +214,7 @@
       });
       list.forEach(function (g) {
         g.cats.sort(function (a, b) {
-          return ((a.closed ? 1 : 0) - (b.closed ? 1 : 0)) || (isInst(a) - isInst(b)) || (histLen(b) - histLen(a)) || ((b.tec == null ? -1 : b.tec) - (a.tec == null ? -1 : a.tec)) || a.name.localeCompare(b.name, 'pt');
+          return ((a.closed ? 1 : 0) - (b.closed ? 1 : 0)) || (isInst(a) - isInst(b)) || (histLen(b) - histLen(a)) || ((a.tec == null ? 99 : a.tec) - (b.tec == null ? 99 : b.tec)) || a.name.localeCompare(b.name, 'pt');
         });
         g.rep = g.cats[0];
         // nome do fundo: parte comum quando todas as categorias a partilham
@@ -241,12 +255,19 @@
     + '<div class="lpc-section-label"><span>Escolhe até 3 fundos para comparar</span>'
     + '<span class="lpc-counter" id="lfc-counter">0/3 selecionados</span></div>'
     + '<div class="lpc-slots" id="lfc-slots">' + slotHtml(0) + slotHtml(1) + slotHtml(2) + '</div>'
-    + '<div class="lpc-calculate-row"><button type="button" class="lpc-calculate-btn" id="lfc-calculate-btn" disabled>Calcular</button></div>'
+    + '<div class="lpc-calculate-row"><button type="button" class="lpc-calculate-btn" id="lfc-calculate-btn" disabled>Comparar</button></div>'
     + '</div>'
     + '<div class="lpc-empty-state" id="lfc-empty-state"><span class="lpc-empty-state-icon" aria-hidden="true">' + SVG.empty + '</span>'
-    + '<p class="lpc-empty-state-text">Escolhe os fundos e clica em <strong>Calcular</strong> para veres os resultados.</p></div>'
+    + '<p class="lpc-empty-state-text">Escolhe os fundos e clica em <strong>Comparar</strong> para veres os resultados.</p></div>'
     + '<div class="lpc-results" id="lfc-results" style="display:none">'
-    + '<div class="lpc-chart-card" id="lfc-chart-card"><div class="lpc-chart-title-row"><div class="lpc-tabs-title" id="lfc-chart-title">Rentabilidade anual</div></div>'
+    + '<div class="lpc-chart-card" id="lfc-chart-card"><div class="lpc-chart-title-row"><div class="lpc-tabs-title" id="lfc-chart-title">Rentabilidade anual</div>'
+    + '<div class="lpc-chart-menu"><button type="button" class="lpc-chart-menu-btn" id="lfc-chart-menu-btn" aria-label="Opções do gráfico" aria-haspopup="true" aria-expanded="false">'
+    + '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="3" r="1.4" fill="currentColor"/><circle cx="8" cy="8" r="1.4" fill="currentColor"/><circle cx="8" cy="13" r="1.4" fill="currentColor"/></svg></button>'
+    + '<div class="lpc-chart-menu-dropdown" id="lfc-chart-menu-dropdown" hidden role="menu">'
+    + '<button type="button" class="lpc-chart-menu-item" data-action="export-png" role="menuitem"><span class="lpc-chart-menu-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.33"/><path d="M5.33 11.33V9.33M8 11.33V6.67M10.67 11.33V4.67" stroke="currentColor" stroke-width="1.33" stroke-linecap="round"/></svg></span><span class="lpc-chart-menu-label">Descarregar gráfico</span></button>'
+    + '<div class="lpc-chart-menu-divider" role="separator" aria-hidden="true"></div>'
+    + '<button type="button" class="lpc-chart-menu-item" data-action="share-link" role="menuitem"><span class="lpc-chart-menu-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 10.67V2M8 2L5 5M8 2l3 3M2.67 10.67v1.33a1.33 1.33 0 0 0 1.33 1.33h8a1.33 1.33 0 0 0 1.33-1.33v-1.33" stroke="currentColor" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="lpc-chart-menu-label">Copiar link</span></button>'
+    + '</div></div></div>'
     + '<div class="lpc-chart-modes-row lfc-modes-row"><div class="lpc-tabs lpc-mode-toggle" id="lfc-mode-tabs">'
     + '<button type="button" class="lpc-tab" data-mode="evo">Evolução</button>'
     + '<button type="button" class="lpc-tab is-active" data-mode="year">Ano a ano</button></div></div>'
@@ -281,8 +302,12 @@
     var already = selectedIds();
     var pool = groups().filter(function (g) { return already.indexOf(g.rep.id) === -1; });
     if (q) pool = pool.filter(function (g) { return norm(g.name).indexOf(q) !== -1 || norm(g.full).indexOf(q) !== -1 || norm(g.rep.manager).indexOf(q) !== -1; });
-    pool = pool.slice().sort(function (a, b) { return a.name.localeCompare(b.name, 'pt'); });
-    return pool.slice(0, 400).map(function (g) { return { id: g.rep.id, name: g.name }; });
+    pool = pool.slice().sort(function (a, b) {
+      return typeLabel(a.rep.type).localeCompare(typeLabel(b.rep.type), 'pt') || a.name.localeCompare(b.name, 'pt');
+    });
+    return pool.slice(0, 400).map(function (g) {
+      return { id: g.rep.id, name: g.name, group: typeLabel(g.rep.type) || 'Outros', manager: shortManager(g.rep.manager) };
+    });
   }
   function renderDropdown() {
     if (!dropdownEl) {
@@ -306,8 +331,13 @@
     if (!matches.length) {
       dd.innerHTML = '<div class="lpc-option-empty">Nenhum fundo encontrado</div>';
     } else {
+      var lastGroup = null;
       dd.innerHTML = matches.map(function (f, i) {
-        return '<div class="lpc-option ' + (i === sel.highlightIdx ? 'is-highlighted' : '') + '" data-id="' + esc(f.id) + '">' + esc(f.name) + '</div>';
+        var head = '';
+        if (f.group !== lastGroup) { lastGroup = f.group; head = '<div class="lfc-option-group">' + esc(f.group) + '</div>'; }
+        return head + '<div class="lpc-option ' + (i === sel.highlightIdx ? 'is-highlighted' : '') + '" data-id="' + esc(f.id) + '">'
+          + '<span class="lfc-option-name">' + esc(f.name) + '</span>'
+          + (f.manager ? '<span class="lfc-option-meta">' + esc(f.manager) + '</span>' : '') + '</div>';
       }).join('');
       dd.querySelectorAll('.lpc-option').forEach(function (opt) {
         opt.addEventListener('mousedown', function (e) { e.preventDefault(); selectFund(idx, opt.dataset.id); });
@@ -336,10 +366,15 @@
     if (existing !== -1 && existing !== slotIdx) state.selected[existing] = null;
     state.selected[slotIdx] = id;
     sel.query = ''; sel.highlightIdx = 0; sel.activeSlot = -1;
-    state.committed = false;
+    // depois da primeira comparação, trocar de fundo atualiza logo os resultados
+    if (state.committed) state.chartMode = null;
     renderAll();
   }
-  function clearSlot(i) { state.selected[i] = null; state.committed = false; renderAll(); }
+  function clearSlot(i) {
+    state.selected[i] = null;
+    if (!selectedIds().length) state.committed = false;
+    renderAll();
+  }
   root.querySelectorAll('.lpc-slot').forEach(function (slot) {
     var idx = parseInt(slot.dataset.slot, 10);
     var input = slot.querySelector('.lpc-slot-input');
@@ -435,9 +470,52 @@
     var datasets = info.map(function (x) {
       var off = Math.round((from - x.t0) / WEEK), base = x.d.values[off];
       return { label: label(x.p.fund), borderColor: SERIES_COLORS[x.p.slot], backgroundColor: SERIES_COLORS[x.p.slot],
-        borderWidth: 2, pointRadius: 0, pointHoverRadius: 4, tension: 0.15,
+        borderWidth: 2, pointRadius: 0, pointHoverRadius: 4, tension: 0.15, _slot: x.p.slot,
         data: x.d.values.slice(off, off + n).map(function (v) { return Math.round((v / base - 1) * 10000) / 100; }) };
     });
+    // Fundos sem cotações: linha a tracejado com os valores a 31/12 que saem das
+    // rentabilidades da CMVM (1, 2, 3, 5 e 10 anos) e o de hoje (YTD).
+    var ly = lastYear(), cmvmLines = [], cmvmOut = [];
+    ps.filter(function (p) { return !ok.some(function (q) { return q === p; }); }).forEach(function (p) {
+      var f = p.fund, pts = [];
+      [[0, null], [1, 'r1'], [2, 'r2'], [3, 'r3'], [5, 'r5'], [10, 'r10']].forEach(function (a) {
+        if (a[0] === 0) { pts.push([Date.parse(ly + '-12-31T00:00:00Z'), 1]); return; }
+        if (f[a[1]] != null) pts.push([Date.parse((ly - a[0]) + '-12-31T00:00:00Z'), Math.pow(1 + f[a[1]] / 100, -a[0])]);
+      });
+      if (f.ytd != null && asof) pts.push([Date.parse(asof + 'T00:00:00Z'), 1 + f.ytd / 100]);
+      pts.sort(function (a, b) { return a[0] - b[0]; });
+      if (pts.length < 2 || pts[0][0] > from + WEEK) { cmvmOut.push(p); return; }
+      // valor no início do gráfico: interpolação geométrica entre os dois pontos à volta
+      function at(t) {
+        for (var k = 1; k < pts.length; k++) {
+          if (t <= pts[k][0]) {
+            var a = pts[k - 1], b = pts[k], w = (t - a[0]) / (b[0] - a[0]);
+            return Math.exp(Math.log(a[1]) + w * (Math.log(b[1]) - Math.log(a[1])));
+          }
+        }
+        return pts[pts.length - 1][1];
+      }
+      var base = at(from), data = new Array(n).fill(null);
+      data[0] = 0;
+      pts.forEach(function (pt) {
+        if (pt[0] <= from || pt[0] > from + (n - 1) * WEEK + WEEK) return;
+        var k = Math.min(n - 1, Math.round((pt[0] - from) / WEEK));
+        data[k] = Math.round((pt[1] / base - 1) * 10000) / 100;
+      });
+      cmvmLines.push(p);
+      datasets.push({ label: label(f) + ' (CMVM)', borderColor: SERIES_COLORS[p.slot], backgroundColor: SERIES_COLORS[p.slot],
+        borderWidth: 2, borderDash: [6, 4], pointRadius: 3, pointHoverRadius: 5, tension: 0, spanGaps: true, data: data, _slot: p.slot });
+    });
+    datasets.sort(function (a, b) { return a._slot - b._slot; });
+    // eixo: com mais de ~14 meses, um rótulo por ano, no início de cada ano
+    var yearTicks = n > 60;
+    var tickYears = {};
+    if (yearTicks) {
+      var prevY = null, all = [];
+      labels.forEach(function (t, k) { var yy = t.slice(6); if (prevY !== null && yy !== prevY) all.push(k); prevY = yy; });
+      var step = Math.ceil(all.length / (window.innerWidth < 640 ? 4 : 11));
+      all.forEach(function (k, j) { if (j % step === 0) tickYears[k] = labels[k].slice(6); });
+    }
     chart = new window.Chart(el('lfc-chart').getContext('2d'), {
       type: 'line',
       data: { labels: labels, datasets: datasets },
@@ -452,22 +530,23 @@
           } } }
         },
         scales: {
-          x: { grid: { display: false }, ticks: { font: { family: 'Inter', size: 12 }, color: '#697386', autoSkip: true, maxTicksLimit: window.innerWidth < 640 ? 4 : 7, maxRotation: 0,
-            callback: function (v) { var t = this.getLabelForValue(v); return n > 60 ? t.slice(3) : t; } } },
+          x: { grid: { display: false }, ticks: yearTicks
+            ? { font: { family: 'Inter', size: 12 }, color: '#697386', autoSkip: false, maxRotation: 0,
+                callback: function (v) { return tickYears[v] || ''; } }
+            : { font: { family: 'Inter', size: 12 }, color: '#697386', autoSkip: true, maxTicksLimit: window.innerWidth < 640 ? 4 : 7, maxRotation: 0 } },
           y: { grid: { color: '#F2F4F7' }, border: { display: false },
             ticks: { font: { family: 'Inter', size: 12 }, color: '#697386', callback: function (v) { return String(v).replace('.', ',') + '%'; } } }
         }
       }
     });
     var txt = 'Rentabilidade acumulada desde ' + labels[0] + ' até ' + labels[n - 1] + ', calculada com as cotações semanais de cada fundo e líquida de comissões.';
-    if (period === 'max' && info.length > 1) txt += ' O gráfico começa na data a partir da qual todos os fundos selecionados têm cotações.';
-    var out = ps.filter(function (p) { return !SERIES[p.fund.id] || !quotes(p.fund); });
-    if (out.length) {
-      txt += ' Sem linha: ' + out.map(function (p) {
-        var dist = p.fund.rend === 'Distribui' || (METRICS[p.fund.id] && METRICS[p.fund.id].distrib);
-        return label(p.fund) + (dist ? ' (distribui rendimentos, que a cotação não reflete)' : ' (sem cotações diárias)');
-      }).join('; ') + '.';
+    if (period === 'max' && info.length > 1) {
+      var late = info.filter(function (x) { return x.t0 === start; });
+      var early = Math.min.apply(null, info.map(function (x) { return x.t0; }));
+      if (start > early + WEEK) txt += ' O gráfico começa a ' + labels[0] + ' porque ' + late.map(function (x) { return label(x.p.fund); }).join(' e ') + (late.length > 1 ? ' só têm' : ' só tem') + ' cotações a partir dessa data.';
     }
+    if (cmvmLines.length) txt += ' A tracejado: ' + cmvmLines.map(function (p) { return label(p.fund) + ' (' + noQuotesWhy(p.fund) + ')'; }).join('; ') + ', com o valor no fim de cada ano que resulta das rentabilidades publicadas pela CMVM.';
+    if (cmvmOut.length) txt += ' Sem linha: ' + cmvmOut.map(function (p) { return label(p.fund) + ' (' + noQuotesWhy(p.fund) + ')'; }).join('; ') + '.';
     note.textContent = txt;
   }
   function headHtml(ps) {
@@ -491,11 +570,33 @@
     var capY = capped ? parseInt(q.slice(0, 4), 10) + 1 : null;
     [10, 5, 3, 2, 1].some(function (n) { if (f['r' + n] != null) { cy = lastYear() - n + 1; return true; } return false; });
     if (q && !capped && (!cy || q < cy + '-01-01')) return dmy(q);
-    if (cy) return 'Antes de ' + (capped ? Math.min(cy, capY) : cy);
-    return capped ? 'Antes de ' + capY : NA;
+    var before = cy ? (capped ? Math.min(cy, capY) : cy) : (capped ? capY : null);
+    if (before == null) return NA;
+    // "Antes de 2016" lê-se melhor como "Mais de 10 anos"
+    var yrs = Math.floor((Date.now() - Date.UTC(before, 0, 1)) / (365.25 * 864e5));
+    return yrs >= 1 ? 'Mais de ' + yrs + (yrs === 1 ? ' ano' : ' anos') : 'Antes de ' + before;
   }
   // métricas de risco só com pelo menos 1 ano de cotações
   function longEnough(m) { return !!(m && m.first && m.asof && (Date.parse(m.asof) - Date.parse(m.first)) >= 365 * 864e5); }
+  // Linhas da tabela; com 2 ou mais valores, o melhor de cada linha fica a verde.
+  function rowsHtml(rows, ps) {
+    return rows.map(function (r) {
+      var best = null;
+      if (r.best && r.v) {
+        var vals = ps.map(function (p) { var x = r.v(p.fund); return x == null || isNaN(x) ? null : +x; });
+        var ok = vals.filter(function (x) { return x != null; });
+        if (ok.length >= 2) {
+          var b = r.best === 'max' ? Math.max.apply(null, ok) : Math.min.apply(null, ok);
+          if (ok.some(function (x) { return x !== b; })) best = b;
+        }
+      }
+      return '<tr><th scope="row">' + tipLabel(r.label, r.tip) + '</th>'
+        + ps.map(function (p) {
+          var x = best != null ? r.v(p.fund) : null;
+          return '<td' + (best != null && x != null && +x === best ? ' class="lfc-best"' : '') + '>' + r.f(p.fund) + '</td>';
+        }).join('') + '</tr>';
+    }).join('');
+  }
   function renderRisk() {
     var card = el('lfc-risk-card'), ps = pairs();
     var any = ps.some(function (p) { return longEnough(quotes(p.fund)); });
@@ -505,21 +606,18 @@
     function rk(f, k) { var m = quotes(f); return longEnough(m) && m.risk && m.risk[k] != null && isFinite(m.risk[k]) ? m.risk[k] : null; }
     var rows = [
       { label: 'Volatilidade anual', tip: 'Desvio-padrão anualizado das variações diárias da cotação. Mede quanto o fundo oscila.',
-        f: function (f) { var v = rk(f, 'vol'); return v == null ? NA : num(v) + '%'; } },
+        f: function (f) { var v = rk(f, 'vol'); return v == null ? NA : num(v) + '%'; }, v: function (f) { return rk(f, 'vol'); }, best: 'min' },
       { label: 'Drawdown máximo', tip: 'Maior queda do valor do fundo desde um máximo anterior, no histórico analisado.',
-        f: function (f) { var v = rk(f, 'maxDD'); return v == null ? NA : '<span style="color:#B42318;font-weight:600">' + num(v) + '%</span>'; } },
+        f: function (f) { var v = rk(f, 'maxDD'); return v == null ? NA : '<span style="color:#B42318;font-weight:600">' + num(v) + '%</span>'; }, v: function (f) { return rk(f, 'maxDD'); }, best: 'max' },
       { label: 'Sharpe Ratio', tip: 'Rentabilidade acima da taxa sem risco (2,5% ao ano) por cada unidade de volatilidade. Quanto mais alto, melhor foi a relação entre retorno e risco.',
-        f: function (f) { var v = rk(f, 'sharpe'); return v == null ? NA : num(v); } },
+        f: function (f) { var v = rk(f, 'sharpe'); return v == null ? NA : num(v); }, v: function (f) { return rk(f, 'sharpe'); }, best: 'max' },
       { label: 'VaR diário (95%)', tip: 'Perda diária que só foi ultrapassada em 5% dos dias do histórico analisado.',
         f: function (f) { var v = rk(f, 'var95'); return v == null ? NA : num(v) + '%'; } }
     ];
-    el('lfc-risk-body').innerHTML = rows.map(function (r) {
-      return '<tr><th scope="row">' + tipLabel(r.label, r.tip) + '</th>'
-        + ps.map(function (p) { return '<td>' + r.f(p.fund) + '</td>'; }).join('') + '</tr>';
-    }).join('');
+    el('lfc-risk-body').innerHTML = rowsHtml(rows, ps);
     var missing = ps.filter(function (p) { return !longEnough(quotes(p.fund)); });
     el('lfc-risk-note').textContent = 'Métricas calculadas pelo Literacia Financeira com as cotações diárias de cada fundo. Cada fundo é analisado desde a sua primeira cotação disponível, por isso históricos diferentes não são diretamente comparáveis.'
-      + (missing.length ? ' Sem métricas: ' + missing.map(function (p) { return label(p.fund); }).join('; ') + ' (menos de 1 ano de cotações diárias fiáveis ou distribuição de rendimentos).' : '');
+      + (missing.length ? ' Sem métricas: ' + missing.map(function (p) { return label(p.fund) + ' (' + noQuotesWhy(p.fund) + ')'; }).join('; ') + '.' : '');
     el('lfc-risk-pipes').innerHTML = ps.map(function (p) {
       return '<span class="lpc-swipe-pipe" style="background:' + SERIES_COLORS[p.slot] + '"></span>';
     }).join('');
@@ -532,61 +630,65 @@
     root.querySelector('#lfc-mode-tabs [data-mode="evo"]').style.display = ps.some(function (p) { return quotes(p.fund); }) ? '' : 'none';
     root.querySelectorAll('#lfc-mode-tabs .lpc-tab').forEach(function (b) { b.classList.toggle('is-active', b.dataset.mode === mode); });
     el('lfc-periods-row').style.display = mode === 'evo' ? '' : 'none';
-    if (mode === 'evo') { renderEvolution(ps); return; }
     root.querySelector('.lfc-modes-row').style.display = ps.some(function (p) { return quotes(p.fund); }) ? '' : 'none';
-    // Ano a ano: os anos civis saem das rentabilidades anualizadas da CMVM
-    // (1, 2 e 3 anos), e o ano corrente é o YTD.
-    var ly = lastYear();
-    var years = [ly - 2, ly - 1, ly, ly + 1];
-    function yearly(f, y) {
-      var g = function (k, n) { return f[k] == null ? null : Math.pow(1 + f[k] / 100, n); };
-      var v = null;
-      if (y === ly + 1) return f.ytd == null ? null : f.ytd;
-      if (y === ly) v = g('r1', 1);
-      else if (y === ly - 1) v = g('r2', 2) != null && g('r1', 1) != null ? g('r2', 2) / g('r1', 1) : null;
-      else if (y === ly - 2) v = g('r3', 3) != null && g('r2', 2) != null ? g('r3', 3) / g('r2', 2) : null;
-      return v == null ? null : Math.round((v - 1) * 10000) / 100;
-    }
+    if (mode === 'evo') { renderEvolution(ps); return; }
+    // Ano a ano: últimos 3 anos civis da CMVM, anos anteriores pelas cotações
+    // diárias (quando as há e batem com a CMVM) e o ano em curso até hoje.
+    var ly = lastYear(), y0 = ly - 2;
+    ps.forEach(function (p) {
+      var m = quotes(p.fund);
+      if (m && m.years) Object.keys(m.years).forEach(function (k) { y0 = Math.min(y0, parseInt(k, 10)); });
+    });
+    var years = [];
+    for (var y = y0; y <= ly + 1; y++) years.push(y);
     var datasets = ps.map(function (p) {
-      return { label: label(p.fund), data: years.map(function (y) { return yearly(p.fund, y); }),
+      return { label: label(p.fund), data: years.map(function (y) { return yearRet(p.fund, y); }),
         backgroundColor: SERIES_COLORS[p.slot], borderRadius: 4, maxBarThickness: 28 };
     });
     el('lfc-chart-title').textContent = 'Rentabilidade anual';
     if (chart) chart.destroy();
     chart = new window.Chart(el('lfc-chart').getContext('2d'), {
       type: 'bar',
-      data: { labels: years.map(function (y) { return y === ly + 1 ? y + ' (YTD)' : String(y); }), datasets: datasets },
+      // no telemóvel, com muitos anos, os rótulos encurtam ('17) para não se sobreporem
+      data: { labels: years.map(function (y) {
+        var t = window.innerWidth < 640 && years.length > 6 ? "'" + String(y).slice(2) : String(y);
+        return y === ly + 1 ? [t, 'até hoje'] : t;
+      }), datasets: datasets },
       options: {
         responsive: true, maintainAspectRatio: false, animation: { duration: 300 },
         plugins: {
           legend: legendCfg(),
-          tooltip: { callbacks: { label: function (ctx) {
-            var v = ctx.parsed.y; var n = ctx.dataset.label; if (n.length > 40) n = n.slice(0, 39) + '…';
-            return n + ': ' + (v == null ? '-' : num(v) + '%');
-          } } }
+          tooltip: { callbacks: {
+            title: function (items) { var y = years[items[0].dataIndex]; return y === ly + 1 ? y + ' (até hoje)' : String(y); },
+            label: function (ctx) {
+              var v = ctx.parsed.y; var n = ctx.dataset.label; if (n.length > 40) n = n.slice(0, 39) + '…';
+              return n + ': ' + (v == null ? '-' : num(v) + '%');
+            } } }
         },
         scales: {
-          x: { grid: { display: false }, ticks: { font: { family: 'Inter', size: 12 }, color: '#697386' } },
+          x: { grid: { display: false }, ticks: { font: { family: 'Inter', size: 12 }, color: '#697386', maxRotation: 0, autoSkip: false } },
           y: { grid: { color: '#F2F4F7' }, border: { display: false },
             ticks: { font: { family: 'Inter', size: 12 }, color: '#697386', callback: function (v) { return String(v).replace('.', ',') + '%'; } } }
         }
       }
     });
-    var missing = ps.filter(function (p) { return years.every(function (y) { return yearly(p.fund, y) == null; }); });
+    var usedQuotes = ps.some(function (p) { return years.some(function (y) { return yearFromQuotes(p.fund, y); }); });
+    var missing = ps.filter(function (p) { return years.every(function (y) { return yearRet(p.fund, y) == null; }); });
     el('lfc-chart-note').textContent = 'Rentabilidade de cada ano civil, líquida de comissões. ' + (ly - 2) + ' a ' + ly
-      + ' calculados a partir das rentabilidades anualizadas publicadas pela CMVM. ' + (ly + 1) + ' é a rentabilidade desde o início do ano. Fundos sem barra num ano ainda não tinham esse histórico.'
+      + ' calculados a partir das rentabilidades anualizadas publicadas pela CMVM'
+      + (usedQuotes ? ', anos anteriores calculados pelo Literacia Financeira com as cotações diárias' : '')
+      + '. ' + (ly + 1) + ' é a rentabilidade desde 1 de janeiro até à última cotação comunicada à CMVM. Fundos sem barra num ano ainda não tinham esse histórico.'
       + (missing.length ? ' Sem barras: ' + missing.map(function (p) { return label(p.fund); }).join('; ') + ' (ainda sem rentabilidades publicadas).' : '');
   }
   function renderCompare() {
     var ps = pairs();
     el('lfc-compare-head').innerHTML = headHtml(ps);
     var rows = [
-      { label: 'Sociedade gestora', f: function (f) { return f.manager ? esc(shortManager(f.manager)) : NA; } },
       { label: 'Tipo de fundo', f: function (f) { return esc(typeLabel(f.type)) || NA; } },
-      { label: 'TEC (custo anual)', tip: TIP_TEC, f: function (f) { return plainPct(f.tec); } },
+      { label: 'TEC (custo anual)', tip: TIP_TEC, f: function (f) { return plainPct(f.tec); }, v: function (f) { return f.tec; }, best: 'min' },
       { label: 'Subscrição mínima', tip: TIP_MIN, f: function (f) { return minText(f) || NA; } },
-      { label: 'Comissão de subscrição', tip: TIP_SUB, opt: 'sub', f: function (f) { return feeText(f.sub); } },
-      { label: 'Comissão de resgate', tip: TIP_RES, opt: 'res', f: function (f) { return feeText(f.res); } },
+      { label: 'Comissão de subscrição', tip: TIP_SUB, opt: 'sub', f: function (f) { return feeText(f.sub); }, v: function (f) { return f.sub; }, best: 'min' },
+      { label: 'Comissão de resgate', tip: TIP_RES, opt: 'res', f: function (f) { return feeText(f.res); }, v: function (f) { return f.res; }, best: 'min' },
       { label: 'Classe de risco', tip: TIP_RISK, f: function (f) { return riskPill(f.risk); } }
     ];
     if (ps.some(function (p) { return p.fund.rend; })) {
@@ -605,20 +707,24 @@
     ]);
     if (ps.some(function (p) { var m = quotes(p.fund); return m && m.ret && m.ret['1y'] != null; })) {
       rows.push({ label: 'Rentabilidade 12 meses', tip: TIP_12M,
-        f: function (f) { var m = quotes(f); return m && m.ret && m.ret['1y'] != null ? pct(m.ret['1y']) + '<span class="lfc-asof">até ' + dmy(m.asof) + '</span>' : NA; } });
+        f: function (f) { var m = quotes(f); return m && m.ret && m.ret['1y'] != null ? pct(m.ret['1y']) + '<span class="lfc-asof">até ' + dmy(m.asof) + '</span>' : NA; },
+        v: function (f) { var m = quotes(f); return m && m.ret ? m.ret['1y'] : null; }, best: 'max' });
     }
-    rows = rows.concat(HORIZONS.map(function (h) {
-      return { label: longLabel(h), tip: hTip(h), f: function (f) { return pct(f[h.key]); } };
-    }));
+    // Rentabilidades por ano civil, como no gráfico Ano a ano, e médias anuais a 5 e 10 anos
+    var ly = lastYear();
+    function retRow(lbl, tip, get) { return { label: lbl, tip: tip, f: function (f) { return pct(get(f)); }, v: get, best: 'max' }; }
+    rows.push(retRow('Rentabilidade ' + (ly + 1) + ' até hoje', 'Rentabilidade desde 1 de janeiro de ' + (ly + 1) + ' até à última cotação comunicada à CMVM. Não é anualizada.', function (f) { return f.ytd; }));
+    [ly, ly - 1, ly - 2].forEach(function (y) {
+      rows.push(retRow('Rentabilidade ' + y, 'Rentabilidade no ano civil de ' + y + ' (de 1 de janeiro a 31 de dezembro), calculada a partir das rentabilidades anualizadas publicadas pela CMVM.', function (f) { return yearRet(f, y); }));
+    });
+    rows.push(retRow('Média anual a 5 anos (' + (ly - 4) + '-' + ly + ')', 'Retorno médio por ano (anualizado) nos 5 anos civis de ' + (ly - 4) + ' a ' + ly + ', publicado pela CMVM.', function (f) { return f.r5; }));
+    rows.push(retRow('Média anual a 10 anos (' + (ly - 9) + '-' + ly + ')', 'Retorno médio por ano (anualizado) nos 10 anos civis de ' + (ly - 9) + ' a ' + ly + ', publicado pela CMVM.', function (f) { return f.r10; }));
     rows = rows.filter(function (r) { return !r.opt || ps.some(function (p) { return p.fund[r.opt] != null; }); });
-    el('lfc-compare-body').innerHTML = rows.map(function (r) {
-      return '<tr><th scope="row">' + tipLabel(r.label, r.tip) + '</th>'
-        + ps.map(function (p) { return '<td>' + r.f(p.fund) + '</td>'; }).join('') + '</tr>';
-    }).join('');
-    var noYears = ps.filter(function (p) { return HORIZONS.every(function (h) { return h.key === 'ytd' || p.fund[h.key] == null; }); });
+    el('lfc-compare-body').innerHTML = rowsHtml(rows, ps);
+    var noYears = ps.filter(function (p) { return ['r1', 'r2', 'r3', 'r5', 'r10'].every(function (k) { return p.fund[k] == null; }); });
     var has12 = ps.some(function (p) { var m = quotes(p.fund); return m && m.ret && m.ret['1y'] != null; });
     var dist = has12 ? ps.filter(function (p) { var m = METRICS[p.fund.id]; return p.fund.rend === 'Distribui' || (m && m.distrib); }) : [];
-    el('lfc-compare-note').textContent = 'A rentabilidade histórica não é garantia de rentabilidade futura. Rentabilidades líquidas de comissões de gestão e de depósito, antes de impostos. As rentabilidades a 1, 2, 3, 5 e 10 anos contam anos civis completos, até 31/12/' + lastYear() + '.'
+    el('lfc-compare-note').textContent = 'A rentabilidade histórica não é garantia de rentabilidade futura. Rentabilidades líquidas de comissões de gestão e de depósito, antes de impostos. Os anos e as médias a 5 e 10 anos contam anos civis completos, até 31/12/' + ly + '. A verde, o melhor valor de cada linha.'
       + (noYears.length ? ' A CMVM ainda não publica rentabilidades de anos completos para: ' + noYears.map(function (p) { return label(p.fund); }).join('; ') + '.' : '')
       + (dist.length ? ' Sem rentabilidade a 12 meses para fundos que distribuem rendimentos (' + dist.map(function (p) { return label(p.fund); }).join('; ') + '), porque a cotação desce quando o rendimento é pago.' : '');
     el('lfc-compare-pipes').innerHTML = ps.map(function (p) {
@@ -654,6 +760,17 @@
     placeBanner(show);
     if (show) { renderCompare(); renderRisk(); renderChart(); }
     renderFooter();
+    syncUrl(show);
+  }
+  // O URL acompanha a comparação (tipo e fundos), para se poder partilhar.
+  function shareUrl() {
+    var base = window.location.href.split('?')[0].split('#')[0];
+    var ids = selectedIds();
+    return ids.length ? base + '?tipo=' + state.type + '&fundos=' + ids.join(',') : base;
+  }
+  function syncUrl(show) {
+    if (!DATA || !window.history || !history.replaceState) return;
+    try { history.replaceState(history.state, '', show ? shareUrl() : window.location.href.split('?')[0].split('#')[0]); } catch (e) { /* iframe ou file:// */ }
   }
   function setType(t) {
     if (!TYPE_NAMES[t] || t === state.type) return;
@@ -686,6 +803,50 @@
     state.committed = true; renderAll();
     requestAnimationFrame(function () { smoothScrollTo(el('lfc-results')); });
   });
+  // Menu do gráfico: descarregar a imagem e copiar o link (como no comparador de PPR)
+  (function () {
+    var btn = el('lfc-chart-menu-btn'), dd = el('lfc-chart-menu-dropdown');
+    function close() { dd.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (!dd.hidden) { close(); return; }
+      dd.hidden = false; btn.setAttribute('aria-expanded', 'true');
+    });
+    document.addEventListener('click', function (e) { if (!dd.hidden && !dd.contains(e.target) && !btn.contains(e.target)) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !dd.hidden) close(); });
+    var share = dd.querySelector('[data-action="share-link"]'), lbl = share.querySelector('.lpc-chart-menu-label'), timer = null;
+    function feedback(msg) {
+      lbl.textContent = msg;
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(function () { lbl.textContent = 'Copiar link'; timer = null; }, 1600);
+    }
+    function fallbackCopy(text) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.top = '-1000px';
+        document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+        var ok = document.execCommand('copy'); document.body.removeChild(ta); return ok;
+      } catch (e) { return false; }
+    }
+    share.addEventListener('click', function () {
+      var url = shareUrl();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function () { feedback('Link copiado!'); })
+          .catch(function () { feedback(fallbackCopy(url) ? 'Link copiado!' : 'Copia manualmente'); });
+      } else feedback(fallbackCopy(url) ? 'Link copiado!' : 'Copia manualmente');
+    });
+    dd.querySelector('[data-action="export-png"]').addEventListener('click', function () {
+      close();
+      if (!chart) return;
+      // imagem do gráfico com fundo branco (o canvas é transparente)
+      var src = chart.canvas, c = document.createElement('canvas');
+      c.width = src.width; c.height = src.height;
+      var ctx = c.getContext('2d'); ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height); ctx.drawImage(src, 0, 0);
+      var a = document.createElement('a');
+      a.href = c.toDataURL('image/png'); a.download = 'comparador-fundos-' + (chartMode() === 'evo' ? 'evolucao' : 'ano-a-ano') + '.png';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    });
+  })();
   el('lfc-mode-tabs').addEventListener('click', function (e) {
     var b = e.target.closest('.lpc-tab'); if (!b || b.dataset.mode === chartMode()) return;
     state.chartMode = b.dataset.mode; renderChart();
@@ -764,6 +925,7 @@
     .then(function (res) {
       var d = res[0], extra = (res[1] && res[1].funds) || {};
       METRICS = (res[2] && res[2].funds) || {};
+      CMVM_YEAR = (res[2] && res[2].cmvm_year) || null;
       if (!d || !d.types || !d.types.fim) throw new Error('formato inesperado');
       Object.keys(d.types).forEach(function (t) {
         (d.types[t].funds || []).forEach(function (f) {

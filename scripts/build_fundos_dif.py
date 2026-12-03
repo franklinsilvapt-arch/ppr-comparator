@@ -103,7 +103,7 @@ for t, block in data["types"].items():
 for i, rec in manual.items():
     if i not in out:
         continue
-    for k in ("min", "unit", "isin", "resgate", "prazo", "rend", "sub", "res", "reserved", "closed", "inicio"):
+    for k in ("min", "unit", "isin", "resgate", "prazo", "rend", "sub", "res", "reserved", "closed", "inicio", "yahoo"):
         if k in rec:
             if k == "min" and out[i]["min"] is None:
                 stats["min"] += 1
