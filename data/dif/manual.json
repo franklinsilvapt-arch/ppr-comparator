@@ -589,6 +589,74 @@
    "unit": "EUR",
    "isin": "PTBLWZHM0006",
    "fonte": "Página do fundo no site da BlueCrow: https://www.bluecrowcapital.com/pt/fundos-em-subscricao/portugal-short-term-fund/286/"
+  },
+  "1850": {
+   "min": 250000,
+   "unit": "EUR",
+   "sub": 5,
+   "fonte": "Página do fundo no site da 3 Comma Capital: https://www.3commacapital.com/en/investment-funds/atlantic-bond-fund/",
+   "res": 2.5
+  },
+  "1853": {
+   "min": 150000,
+   "unit": "EUR",
+   "sub": 1.5,
+   "fonte": "Página do fundo no site da 3 Comma Capital: https://www.3commacapital.com/en/investment-funds/atlantic-bond-fund/",
+   "res": 2.5
+  },
+  "1852": {
+   "min": 100000,
+   "unit": "EUR",
+   "sub": 1.5,
+   "fonte": "Página do fundo no site da 3 Comma Capital: https://www.3commacapital.com/en/investment-funds/atlantic-bond-fund/",
+   "res": 2.5
+  },
+  "1856": {
+   "min": 100000,
+   "unit": "EUR",
+   "sub": 0,
+   "fonte": "Página do fundo no site da 3 Comma Capital: https://www.3commacapital.com/en/investment-funds/portugal-golden-income-fund/",
+   "res": 5
+  },
+  "1859": {
+   "min": 250000,
+   "unit": "EUR",
+   "sub": 0,
+   "fonte": "Página do fundo no site da 3 Comma Capital: https://www.3commacapital.com/en/investment-funds/portugal-golden-income-fund/",
+   "res": 5
+  },
+  "1857": {
+   "min": 100000,
+   "unit": "EUR",
+   "sub": 1.5,
+   "fonte": "Página do fundo no site da 3 Comma Capital: https://www.3commacapital.com/en/investment-funds/portugal-golden-income-fund/"
+  },
+  "1860": {
+   "min": 250000,
+   "unit": "EUR",
+   "sub": 1.5,
+   "fonte": "Página do fundo no site da 3 Comma Capital: https://www.3commacapital.com/en/investment-funds/portugal-golden-income-fund/"
+  },
+  "1501": {
+   "min": 500000,
+   "unit": "EUR",
+   "sub": 0,
+   "fonte": "Documento único de 02/03/2026: https://activecap.pt/wp-content/uploads/activecap-v3/docs/Documento%20%C3%9Anico.pdf",
+   "res": 0
+  },
+  "1502": {
+   "min": 250000,
+   "unit": "EUR",
+   "sub": 0,
+   "fonte": "Documento único de 02/03/2026: https://activecap.pt/wp-content/uploads/activecap-v3/docs/Documento%20%C3%9Anico.pdf",
+   "res": 3
+  },
+  "1503": {
+   "min": 100000,
+   "unit": "EUR",
+   "sub": 1.5,
+   "fonte": "Documento único de 02/03/2026: https://activecap.pt/wp-content/uploads/activecap-v3/docs/Documento%20%C3%9Anico.pdf",
+   "res": 3
   }
  },
  "_nota_by_fund": "by_fund: valores por NUM_FUN, iguais para todas as categorias do fundo. prazo = período de detenção recomendado no DIF; resgate = dias de pré-aviso ou de pagamento do resgate indicados no DIF. Um valor em funds (por categoria) tem prioridade. rend = política de rendimentos lida no DIF (Distribui ou Acumula); fica vazio quando o DIF não é claro ou as categorias diferem.",
