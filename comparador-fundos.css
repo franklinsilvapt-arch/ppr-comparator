@@ -1771,10 +1771,10 @@
     width: 150px; min-width: 150px; max-width: 150px;
     white-space: normal;
   }
-  #lf-fc-calc .lpc-table tbody th .lpc-label-tip { display: inline; width: auto; }
-  #lf-fc-calc .lpc-table tbody th .lpc-info-icon {
-    display: inline-flex; vertical-align: -3px; margin-left: var(--spacing-sm);
-  }
   #lf-fc-calc .lpc-fund-col-inner { min-width: 116px; }
-  #lf-fc-calc .lpc-table tbody th .lfc-nowrap { white-space: nowrap; }
+}
+/* Nome da linha com ícone de ajuda: a última palavra e o ícone ficam juntos. */
+#lf-fc-calc .lpc-table tbody th .lpc-label-tip { display: inline; width: auto; }
+#lf-fc-calc .lpc-table tbody th .lfc-nowrap {
+  display: inline-flex; align-items: center; gap: var(--spacing-sm); white-space: nowrap; vertical-align: top;
 }

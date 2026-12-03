@@ -97,13 +97,13 @@ for t, block in data["types"].items():
     for f in block["funds"]:
         rec = by_fund.get(str(f["num_fun"]))
         if rec and f["id"] in out:
-            for k in ("prazo", "resgate", "rend", "sub", "res", "min", "unit"):
+            for k in ("prazo", "resgate", "rend", "sub", "res", "min", "unit", "inicio"):
                 if k in rec:
                     out[f["id"]][k] = rec[k]
 for i, rec in manual.items():
     if i not in out:
         continue
-    for k in ("min", "unit", "isin", "resgate", "prazo", "rend", "sub", "res", "reserved", "closed"):
+    for k in ("min", "unit", "isin", "resgate", "prazo", "rend", "sub", "res", "reserved", "closed", "inicio"):
         if k in rec:
             if k == "min" and out[i]["min"] is None:
                 stats["min"] += 1
