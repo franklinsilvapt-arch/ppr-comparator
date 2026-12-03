@@ -103,8 +103,12 @@
   function tipLabel(label, tip) {
     if (!tip) return label;
     var safe = esc(tip);
-    return '<span class="lpc-label-tip">' + label + '<span class="lpc-info-icon" tabindex="0" aria-label="' + safe + '">'
-      + INFO_SVG + '<span class="lpc-tip-bubble">' + safe + '</span></span></span>';
+    // a última palavra fica colada ao ícone, para o ícone nunca ficar sozinho numa linha em mobile
+    var cut = label.indexOf('<') === -1 ? label.lastIndexOf(' ') : -1;
+    var head = cut > 0 ? label.slice(0, cut + 1) : '';
+    var tail = cut > 0 ? label.slice(cut + 1) : label;
+    return '<span class="lpc-label-tip">' + head + '<span class="lfc-nowrap">' + tail + '<span class="lpc-info-icon" tabindex="0" aria-label="' + safe + '">'
+      + INFO_SVG + '<span class="lpc-tip-bubble">' + safe + '</span></span></span></span>';
   }
   function difLink(f, text) {
     if (!f.dif || !/^[0-9A-Fa-f]+$/.test(f.dif)) return NA;

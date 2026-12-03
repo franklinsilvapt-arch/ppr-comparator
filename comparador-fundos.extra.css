@@ -28,3 +28,20 @@
   #lf-fc-calc .lfc-periods-row .lpc-tabs { width: 100%; }
   #lf-fc-calc .lfc-periods-row .lpc-tab { flex: 1 1 0; text-align: center; justify-content: center; }
 }
+/* Tabelas em mobile: primeira coluna mais estreita (os nomes das linhas
+   partem em duas linhas) e a tabela sem largura mínima fixa, para que o
+   scroll lateral pare no fim da coluna do último fundo. */
+@media (max-width: 640px) {
+  #lf-fc-calc .lpc-table { min-width: 0; }
+  #lf-fc-calc .lpc-table thead tr th:first-child,
+  #lf-fc-calc .lpc-table tbody tr th:first-child {
+    width: 150px; min-width: 150px; max-width: 150px;
+    white-space: normal;
+  }
+  #lf-fc-calc .lpc-table tbody th .lpc-label-tip { display: inline; width: auto; }
+  #lf-fc-calc .lpc-table tbody th .lpc-info-icon {
+    display: inline-flex; vertical-align: -3px; margin-left: var(--spacing-sm);
+  }
+  #lf-fc-calc .lpc-fund-col-inner { min-width: 116px; }
+  #lf-fc-calc .lpc-table tbody th .lfc-nowrap { white-space: nowrap; }
+}
