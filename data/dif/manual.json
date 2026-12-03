@@ -224,7 +224,9 @@
   "1577": {
    "min": 5000,
    "unit": "EUR",
-   "fonte": "DIF"
+   "fonte": "DIF",
+   "isin": "PTYCXSHE0016",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
   },
   "1700": {
    "min": 1000,
@@ -341,7 +343,9 @@
   "1704": {
    "min": 10,
    "unit": "EUR",
-   "fonte": "Documento único (prospeto): https://www.bancomontepio.pt/content/dam/montepio/partilhado/documentos/pt_PT/pdf-pmc/FUPC6326.pdf"
+   "fonte": "Documento único (prospeto): https://www.bancomontepio.pt/content/dam/montepio/partilhado/documentos/pt_PT/pdf-pmc/FUPC6326.pdf",
+   "isin": "PTMGFFHM0005",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
   },
   "1705": {
    "min": 10,
@@ -351,17 +355,23 @@
   "1710": {
    "min": 10,
    "unit": "EUR",
-   "fonte": "Documento único (prospeto): https://www.bancomontepio.pt/content/dam/montepio/partilhado/documentos/pt_PT/pdf-pmc/FUPC6314.pdf"
+   "fonte": "Documento único (prospeto): https://www.bancomontepio.pt/content/dam/montepio/partilhado/documentos/pt_PT/pdf-pmc/FUPC6314.pdf",
+   "isin": "PTYMGMLM0007",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
   },
   "1709": {
    "min": 10,
    "unit": "EUR",
-   "fonte": "Documento único (prospeto): https://www.bancomontepio.pt/content/dam/montepio/partilhado/documentos/pt_PT/pdf-pmc/FUPC6319.pdf"
+   "fonte": "Documento único (prospeto): https://www.bancomontepio.pt/content/dam/montepio/partilhado/documentos/pt_PT/pdf-pmc/FUPC6319.pdf",
+   "isin": "PTYMGRLM0002",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
   },
   "1708": {
    "min": 10,
    "unit": "EUR",
-   "fonte": "Documento único (prospeto): https://www.bancomontepio.pt/content/dam/montepio/partilhado/documentos/pt_PT/pdf-pmc/FUPC6317.pdf"
+   "fonte": "Documento único (prospeto): https://www.bancomontepio.pt/content/dam/montepio/partilhado/documentos/pt_PT/pdf-pmc/FUPC6317.pdf",
+   "isin": "PTYMGPLM0004",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
   },
   "1629": {
    "min": 25,
@@ -572,7 +582,9 @@
   "1715": {
    "min": 10,
    "unit": "EUR",
-   "fonte": "Documento único (prospeto) de 23/10/2026: https://www.bancomontepio.pt/content/dam/montepio/partilhado/documentos/pt_PT/pdf-pmc/FUPC6302.pdf"
+   "fonte": "Documento único (prospeto) de 23/10/2026: https://www.bancomontepio.pt/content/dam/montepio/partilhado/documentos/pt_PT/pdf-pmc/FUPC6302.pdf",
+   "isin": "PTYMGBLM0000",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
   },
   "1714": {
    "min": 10,
@@ -582,12 +594,16 @@
   "1713": {
    "min": 10,
    "unit": "EUR",
-   "fonte": "Documento único (prospeto) de 23/10/2026: https://www.bancomontepio.pt/content/dam/montepio/partilhado/documentos/pt_PT/pdf-pmc/FUPC6315.pdf"
+   "fonte": "Documento único (prospeto) de 23/10/2026: https://www.bancomontepio.pt/content/dam/montepio/partilhado/documentos/pt_PT/pdf-pmc/FUPC6315.pdf",
+   "isin": "PTYMGNLM0006",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
   },
   "1707": {
    "min": 10,
    "unit": "EUR",
-   "fonte": "Documento único (prospeto) de 23/10/2026: https://www.bancomontepio.pt/content/dam/montepio/partilhado/documentos/pt_PT/pdf-pmc/FUPC6318.pdf"
+   "fonte": "Documento único (prospeto) de 23/10/2026: https://www.bancomontepio.pt/content/dam/montepio/partilhado/documentos/pt_PT/pdf-pmc/FUPC6318.pdf",
+   "isin": "PTYMGQLM0003",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
   },
   "1626": {
    "isin": "PTYSBCHM0020",
@@ -685,21 +701,33 @@
    "unit": "EUR",
    "sub": 0,
    "fonte": "Documento único de 02/03/2026: https://activecap.pt/wp-content/uploads/activecap-v3/docs/Documento%20%C3%9Anico.pdf",
-   "res": 0
+   "res": 0,
+   "isin": "PTAAPQHM0000",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)",
+   "rend": "Acumula",
+   "fonte_rend": "DIF na CMVM (lido a 03/12/2026)"
   },
   "1502": {
    "min": 250000,
    "unit": "EUR",
    "sub": 0,
    "fonte": "Documento único de 02/03/2026: https://activecap.pt/wp-content/uploads/activecap-v3/docs/Documento%20%C3%9Anico.pdf",
-   "res": 3
+   "res": 3,
+   "isin": "PTAAPSHM0008",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)",
+   "rend": "Acumula",
+   "fonte_rend": "DIF na CMVM (lido a 03/12/2026)"
   },
   "1503": {
    "min": 100000,
    "unit": "EUR",
    "sub": 1.5,
    "fonte": "Documento único de 02/03/2026: https://activecap.pt/wp-content/uploads/activecap-v3/docs/Documento%20%C3%9Anico.pdf",
-   "res": 3
+   "res": 3,
+   "isin": "PTAAPRHM0009",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)",
+   "rend": "Distribui",
+   "fonte_rend": "DIF na CMVM (lido a 03/12/2026)"
   },
   "2401": {
    "min": 1000,
@@ -766,6 +794,370 @@
    "sub": 0,
    "res": 0,
    "fonte": "Prospeto HGAM Fundos OICVM de 27/02/2026: https://www.haitongib.com/media/sumh4w51/prospeto-hgam-fundos-oicvm-20260227.pdf"
+  },
+  "1605": {
+   "isin": "PTYCFBLM0003",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1695": {
+   "isin": "PTYAIYLE0005",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1510": {
+   "isin": "PTBLW5HM0002",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1847": {
+   "isin": "PTTODAHM0005",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1511": {
+   "isin": "PTBLWXHM0008",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1567": {
+   "isin": "PTIXABHM0009",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1568": {
+   "isin": "PTIXACHM0008",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1569": {
+   "isin": "PTIXAIHM0002",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1554": {
+   "isin": "PTIGGFHM0000",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1734": {
+   "isin": "PTOXCVHM0005",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1735": {
+   "isin": "PTOXCWHM0004",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1736": {
+   "isin": "PTOYBAHM0000",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1737": {
+   "isin": "PTOYBBHM0009",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1738": {
+   "isin": "PTOYBCHM0008",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1739": {
+   "isin": "PTOYBDHM0007",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1740": {
+   "isin": "PTOYBEHM0006",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1741": {
+   "isin": "PTOYBFHM0005",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1742": {
+   "isin": "PTOYBGHM0004",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1743": {
+   "isin": "PTOYBHHM0003",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1744": {
+   "isin": "PTOXUAHM0008",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1745": {
+   "isin": "PTOXUBHM0007",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1746": {
+   "isin": "PTOXUCHM0006",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1747": {
+   "isin": "PTOXCXHM0003",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1748": {
+   "isin": "PTOXCYHM0002",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1749": {
+   "isin": "PTOYBIHM0002",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1750": {
+   "isin": "PTOYBJHM0001",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1751": {
+   "isin": "PTOYBKHM0008",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1752": {
+   "isin": "PTOYBLHM0007",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1753": {
+   "isin": "PTOYBMHM0006",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1754": {
+   "isin": "PTOYBNHM0005",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1755": {
+   "isin": "PTOYBOHM0004",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1756": {
+   "isin": "PTOYBPHM0003",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "2004": {
+   "isin": "PTOXURHM0009",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "2204": {
+   "isin": "PTOXUSHM0008",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "2703": {
+   "isin": "PTOXUTHM0007",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1757": {
+   "isin": "PTOXY6HM0005",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1758": {
+   "isin": "PTOXY7HM0004",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1759": {
+   "isin": "PTOYBYHM0002",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1760": {
+   "isin": "PTOYBZHM0001",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1761": {
+   "isin": "PTOYB1HM0006",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1762": {
+   "isin": "PTOYB2HM0005",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1763": {
+   "isin": "PTOYB3HM0004",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1764": {
+   "isin": "PTOYB4HM0003",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "2205": {
+   "isin": "PTOYB5HM0002",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "2704": {
+   "isin": "PTOYB6HM0001",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1765": {
+   "isin": "PTOYC2HM0011",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1780": {
+   "isin": "PTOXTIHM0003",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1781": {
+   "isin": "PTOYCJHM0000",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1782": {
+   "isin": "PTOYCKHM0007",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1783": {
+   "isin": "PTOYCLHM0006",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1784": {
+   "isin": "PTOYCMHM0005",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1785": {
+   "isin": "PTOYCNHM0004",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1786": {
+   "isin": "PTOYCOHM0003",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1787": {
+   "isin": "PTOYCPHM0002",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1788": {
+   "isin": "PTOYCQHM0001",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1789": {
+   "isin": "PTOYCRHM0000",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1790": {
+   "isin": "PTOYG6HM0000",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1791": {
+   "isin": "PTOYG7HM0009",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1792": {
+   "isin": "PTOYG8HM0008",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1793": {
+   "isin": "PTOYG9HM0007",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1794": {
+   "isin": "PTOYHAHM0004",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1795": {
+   "isin": "PTOYHBHM0003",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1796": {
+   "isin": "PTOYHCHM0002",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1797": {
+   "isin": "PTOYHDHM0001",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1798": {
+   "isin": "PTOYHEHM0000",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1799": {
+   "isin": "PTOYHFHM0009",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1800": {
+   "isin": "PTOYHGHM0008",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1801": {
+   "isin": "PTOYHHHM0007",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1802": {
+   "isin": "PTOYHIHM0006",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1803": {
+   "isin": "PTOYHJHM0005",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1804": {
+   "isin": "PTOYHKHM0002",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1805": {
+   "isin": "PTOYHLHM0001",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "2006": {
+   "isin": "PTOYHMHM0000",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1767": {
+   "isin": "PTOYJ1HM0009",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1768": {
+   "isin": "PTOYJ2HM0008",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1769": {
+   "isin": "PTOYJ3HM0007",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1770": {
+   "isin": "PTOYJ4HM0006",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1771": {
+   "isin": "PTOYJ5HM0005",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1772": {
+   "isin": "PTOYJ6HM0004",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "2005": {
+   "isin": "PTOYJ7HM0003",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "2206": {
+   "isin": "PTOYJ8HM0002",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "2707": {
+   "isin": "PTOYJ9HM0001",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "3305": {
+   "isin": "PTOYKAHM0009",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "2706": {
+   "isin": "PTOYO1HM0009",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "3304": {
+   "isin": "PTOYO2HM0008",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "2705": {
+   "isin": "PTOYORHM0006",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "3303": {
+   "isin": "PTOYOSHM0005",
+   "fonte_isin": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1833": {
+   "rend": "Acumula",
+   "fonte_rend": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "1834": {
+   "rend": "Distribui",
+   "fonte_rend": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "3701": {
+   "rend": "Acumula",
+   "fonte_rend": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "3702": {
+   "rend": "Distribui",
+   "fonte_rend": "DIF na CMVM (lido a 03/12/2026)"
   }
  },
  "_nota_by_fund": "by_fund: valores por NUM_FUN, iguais para todas as categorias do fundo. prazo = período de detenção recomendado no DIF; resgate = dias de pré-aviso ou de pagamento do resgate indicados no DIF. Um valor em funds (por categoria) tem prioridade. rend = política de rendimentos lida no DIF (Distribui ou Acumula); fica vazio quando o DIF não é claro ou as categorias diferem.",
@@ -946,7 +1338,9 @@
    "fonte_inicio": "Relatório trimestral BPI Imofomento FIIA, 2.º trimestre 2026: data de lançamento 2 de maio de 1994"
   },
   "311": {
-   "prazo": "3 anos"
+   "prazo": "3 anos",
+   "rend": "Acumula",
+   "fonte_rend": "DIF na CMVM (lido a 03/12/2026)"
   },
   "313": {
    "prazo": "6 meses",
@@ -990,7 +1384,9 @@
   "410": {
    "prazo": "2 anos",
    "sub": 0.0,
-   "res": 0.0
+   "res": 0.0,
+   "rend": "Acumula",
+   "fonte_rend": "Prospeto de 15/05/2023, artigo 17.º (Política de Rendimentos): https://www.novobancodosacores.pt/content/dam/NBA/particulares/investimento/prospetos-fim-nba/Prospeto%20GNB%20CAPITAL%20PLUS.pdf"
   },
   "414": {
    "prazo": "5 anos",
@@ -1217,7 +1613,9 @@
    "sub": 0.0,
    "res": 0.0,
    "inicio": "2008-11-03",
-   "fonte_inicio": "Prospeto GNB Rendimento Plus"
+   "fonte_inicio": "Prospeto GNB Rendimento Plus",
+   "rend": "Acumula",
+   "fonte_rend": "Prospeto de 15/05/2023, artigo 17.º (Política de Rendimentos): https://www.novobancodosacores.pt/content/dam/NBA/particulares/investimento/prospetos-fim-nba/Prospeto%20GNB%20RENDIMENTO%20PLUS.pdf"
   },
   "1131": {
    "prazo": "90 dias",
@@ -1286,7 +1684,9 @@
   "1336": {
    "prazo": "1 ano",
    "sub": 0.0,
-   "res": 0.0
+   "res": 0.0,
+   "rend": "Acumula",
+   "fonte_rend": "Prospeto de 15/05/2023, artigo 17.º (Política de Rendimentos): https://www.novobancodosacores.pt/content/dam/NBA/particulares/investimento/prospetos-fim-nba/Prospeto%20GNB%20CAPITAL.pdf"
   },
   "1340": {
    "prazo": "3 anos",
@@ -1422,7 +1822,9 @@
    "sub": 0.0,
    "res": 0.0,
    "inicio": "2019-09-03",
-   "fonte_inicio": "Prospeto GNB Equilibrado"
+   "fonte_inicio": "Prospeto GNB Equilibrado",
+   "rend": "Acumula",
+   "fonte_rend": "Prospeto de 15/05/2023, artigo 17.º (Política de Rendimentos): https://www.novobancodosacores.pt/content/dam/NBA/particulares/investimento/prospetos-fim-nba/Prospeto%20GNB%20EQUILIBRADO.pdf"
   },
   "1576": {
    "prazo": "4 anos",
@@ -1432,14 +1834,18 @@
   "1578": {
    "prazo": "2 anos",
    "sub": 0.0,
-   "res": 0.0
+   "res": 0.0,
+   "rend": "Acumula",
+   "fonte_rend": "Prospeto de 15/05/2023, artigo 17.º (Política de Rendimentos): https://www.novobancodosacores.pt/content/dam/NBA/particulares/investimento/prospetos-fim-nba/Prospeto%20GNB%20CONSERVADOR.pdf"
   },
   "1625": {
    "prazo": "3 anos",
    "sub": 0.0,
    "res": 1.0,
    "inicio": "2020-08-28",
-   "fonte_inicio": "DIF na CMVM (lido a 03/12/2026)"
+   "fonte_inicio": "DIF na CMVM (lido a 03/12/2026)",
+   "rend": "Acumula",
+   "fonte_rend": "DIF na CMVM (lido a 03/12/2026)"
   },
   "1638": {
    "prazo": "90 dias",
@@ -1765,15 +2171,31 @@
   "1892": {
    "min": 2000,
    "unit": "EUR",
-   "res": 5
+   "res": 5,
+   "rend": "Acumula",
+   "fonte_rend": "DIF na CMVM (lido a 03/12/2026)"
   },
   "2527": {
    "min": 100000,
-   "unit": "EUR"
+   "unit": "EUR",
+   "rend": "Acumula",
+   "fonte_rend": "DIF na CMVM (lido a 03/12/2026)"
   },
   "2249": {
    "inicio": "2025-04-30",
    "fonte_inicio": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "2026": {
+   "rend": "Acumula",
+   "fonte_rend": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "2398": {
+   "rend": "Acumula",
+   "fonte_rend": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "2526": {
+   "rend": "Acumula",
+   "fonte_rend": "DIF na CMVM (lido a 03/12/2026)"
   }
  },
  "_nota_comissoes": "DIF do fundo na CMVM (custos de entrada e de saída), lido a 03/12/2026. Valores máximos. Só entram quando todas as categorias do documento têm o mesmo valor ou quando o ISIN identifica a categoria.",
