@@ -1,6 +1,11 @@
 PT3CMOHM0000	fim	3CC Atlantic Bond Fund, Fundo de Investimento Alternativo Aberto de Obrigações - Categoria ED
 PT3CMPHM0009	fim	3CC Portugal Golden Income Fund, Fundo de Investimento Alternativo Aberto - Categoria AS
 PT3CMWHM0000	fim	3CC Atlantic Bond Fund, Fundo de Investimento Alternativo Aberto de Obrigações - Categoria Z
+PTBLW2HM0005	fim	Bluecrow Portugal Select Fund - Fundo de Investimento Alternativo Mobiliário Aberto Flexível - Categoria A
+PTBLW3HM0004	fim	Bluecrow Portugal Select Fund - Fundo de Investimento Alternativo Mobiliário Aberto Flexível - Categoria B
+PTBLWWHM0009	fim	BlueCrow Global Listed Property Fund - Fundo de Investimento Alternativo Mobiliário Aberto Flexível - Categoria R
+PTBLWYHM0015	fim	Bluecrow Portugal Short Term Fund - Fundo de Investimento Alternativo Mobiliário Aberto Flexível - Categoria A
+PTBLWZHM0006	fim	Bluecrow Portugal Short Term Fund - Fundo de Investimento Alternativo Mobiliário Aberto Flexível - Categoria B
 PTCRWMHM0004	fim	C2 Atlantic Dynamic Fund - Fundo de Investimento Alternativo Mobiliário Aberto - Categoria C
 PTCRZBHM0004	fim	C2 Atlantic Dynamic Fund - Fundo de Investimento Alternativo Mobiliário Aberto - Categoria A
 PTCRZCHM0003	fim	C2 Atlantic Dynamic Fund - Fundo de Investimento Alternativo Mobiliário Aberto - Categoria B
@@ -20,6 +25,7 @@ PTMGFBHM0009	fim	Montepio Multi Gestão Dinâmica - Fundo de Investimento Mobili
 PTMGFDHM0007	fim	Montepio Multi Gestão Prudente - Fundo de Investimento Mobiliário Aberto - Categoria A
 PTMGFEHM0006	fim	Montepio Multi Gestão Equilibrada - Fundo de Investimento Mobiliário Aberto - Categoria A
 PTMNSEHM0010	fim	LYNX VALOR - FUNDO DE INVESTIMENTO MOBILIÁRIO ALTERNATIVO FLEXÍVEL ABERTO
+PTMNSKHE0012	fim	BLUECROW GLOBAL DISCOVERY FUND - FUNDO DE INVESTIMENTO MOBILIÁRIO ALTERNATIVO ABERTO FLEXÍVEL - Categoria R
 PTNVNAHM0000	fim	Nevada - Fundo de Investimento Alternativo Flexível Aberto - Categoria A
 PTSTYWHM0000	fim	SIXTY DEGREES MONEY MARKET, Fundo de Investimento Aberto do Mercado Monetário - Categoria I
 PTSTYXHM0009	fim	SIXTY DEGREES MONEY MARKET, Fundo de Investimento Aberto do Mercado Monetário - Categoria R
