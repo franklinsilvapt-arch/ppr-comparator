@@ -72,22 +72,30 @@
    "sub": 1.5,
    "res": 2,
    "min": 500,
-   "unit": "EUR"
+   "unit": "EUR",
+   "inicio": "2010-07-16",
+   "fonte_inicio": "DIF na CMVM (lido a 03/12/2026): fundo constituído a 16/07/2010, classe A desde 2010"
   },
   "1599": {
    "resgate": "Semestral, com pré-aviso de 6 meses e só 12 meses após a subscrição",
    "fonte": "DIF",
-   "isin": "PTGFIRHM0007"
+   "isin": "PTGFIRHM0007",
+   "inicio": "2015",
+   "fonte_inicio": "DIF na CMVM (lido a 03/12/2026), classe B"
   },
   "1600": {
    "resgate": "Anual (15 de dezembro), com pré-aviso de 12 meses",
    "fonte": "DIF",
-   "isin": "PTGFISHM0006"
+   "isin": "PTGFISHM0006",
+   "inicio": "2019-11-18",
+   "fonte_inicio": "DIF na CMVM (lido a 03/12/2026), classe C"
   },
   "1601": {
    "resgate": "Semestral, com pré-aviso de 6 meses e só 12 meses após a subscrição",
    "fonte": "DIF",
-   "isin": "PTGFITHM0005"
+   "isin": "PTGFITHM0005",
+   "inicio": "2021-12-22",
+   "fonte_inicio": "DIF na CMVM (lido a 03/12/2026), classe D"
   },
   "1830": {
    "min": 100,
@@ -484,7 +492,9 @@
    "isin": "PTSXYFHM0005",
    "fonte": "Página do fundo no site da Sixty Degrees: https://sixty-degrees.com/fund/sixty-degrees-acoes-portugal/",
    "sub": 2,
-   "res": 0.5
+   "res": 0.5,
+   "inicio": "2021-09-13",
+   "fonte_inicio": "DIF na CMVM (lido a 03/12/2026), categoria I"
   },
   "1839": {
    "min": 250,
@@ -492,7 +502,9 @@
    "isin": "PTSXYGHM0004",
    "fonte": "Página do fundo no site da Sixty Degrees: https://sixty-degrees.com/fund/sixty-degrees-acoes-portugal/",
    "sub": 2,
-   "res": 0.5
+   "res": 0.5,
+   "inicio": "2021-10-21",
+   "fonte_inicio": "DIF na CMVM (lido a 03/12/2026), categoria R"
   },
   "1840": {
    "min": 250,
@@ -516,7 +528,9 @@
    "isin": "PTSXYCHM0008",
    "fonte": "Página do fundo no site da Sixty Degrees: https://sixty-degrees.com/fund/sixty-degrees-flexible-allocation/",
    "sub": 0,
-   "res": 0
+   "res": 0,
+   "inicio": "2021-08-13",
+   "fonte_inicio": "DIF na CMVM (lido a 03/12/2026), categoria I"
   },
   "1843": {
    "min": 1000,
@@ -532,7 +546,9 @@
    "isin": "PTSXYEHM0006",
    "fonte": "Página do fundo no site da Sixty Degrees: https://sixty-degrees.com/fund/sixty-degrees-flexible-allocation/",
    "sub": 0,
-   "res": 0
+   "res": 0,
+   "inicio": "2022-10-17",
+   "fonte_inicio": "DIF na CMVM (lido a 03/12/2026), categoria R"
   },
   "3101": {
    "min": 250000,
@@ -634,7 +650,9 @@
    "unit": "EUR",
    "sub": 0,
    "fonte": "Página do fundo no site da 3 Comma Capital: https://www.3commacapital.com/en/investment-funds/portugal-golden-income-fund/",
-   "res": 5
+   "res": 5,
+   "inicio": "2024-10-02",
+   "fonte_inicio": "DIF na CMVM (lido a 03/12/2026), classe A"
   },
   "1859": {
    "min": 250000,
@@ -762,14 +780,18 @@
    "resgate": "3 dias úteis",
    "rend": "Acumula",
    "sub": 0.0,
-   "res": 0.0
+   "res": 0.0,
+   "inicio": "1994-06-20",
+   "fonte_inicio": "DIF na CMVM (lido a 03/12/2026)"
   },
   "49": {
    "prazo": "3 anos",
    "resgate": "4 dias úteis",
    "rend": "Acumula",
    "sub": 0.0,
-   "res": 0.0
+   "res": 0.0,
+   "inicio": "1990-03-19",
+   "fonte_inicio": "DIF na CMVM (lido a 03/12/2026)"
   },
   "99": {
    "prazo": "4 anos",
@@ -782,7 +804,9 @@
    "resgate": "4 dias úteis",
    "rend": "Acumula",
    "sub": 0.0,
-   "res": 0.0
+   "res": 0.0,
+   "inicio": "1995-07-20",
+   "fonte_inicio": "DIF na CMVM (lido a 03/12/2026)"
   },
   "120": {
    "prazo": "5 anos",
@@ -799,7 +823,9 @@
   "125": {
    "prazo": "6 meses",
    "resgate": "2 dias úteis",
-   "rend": "Acumula"
+   "rend": "Acumula",
+   "inicio": "1993-09-27",
+   "fonte_inicio": "Prospeto Montepio Tesouraria"
   },
   "149": {
    "prazo": "5 anos",
@@ -862,21 +888,27 @@
    "resgate": "6 dias úteis",
    "rend": "Acumula",
    "sub": 0.0,
-   "res": 0.0
+   "res": 0.0,
+   "inicio": "1995-08-14",
+   "fonte_inicio": "DIF na CMVM (lido a 03/12/2026)"
   },
   "250": {
    "prazo": "4 anos",
    "resgate": "6 dias úteis",
    "rend": "Acumula",
    "sub": 0.0,
-   "res": 0.0
+   "res": 0.0,
+   "inicio": "1995-08-14",
+   "fonte_inicio": "DIF na CMVM (lido a 03/12/2026)"
   },
   "251": {
    "prazo": "5,5 anos",
    "resgate": "6 dias úteis",
    "rend": "Acumula",
    "sub": 0.0,
-   "res": 0.0
+   "res": 0.0,
+   "inicio": "1995-08-14",
+   "fonte_inicio": "DIF na CMVM (lido a 03/12/2026)"
   },
   "276": {
    "prazo": "3 anos",
@@ -898,7 +930,9 @@
    "resgate": "4 dias úteis",
    "rend": "Distribui",
    "sub": 0.0,
-   "res": 0.0
+   "res": 0.0,
+   "inicio": "1996-07-01",
+   "fonte_inicio": "DIF na CMVM (lido a 03/12/2026)"
   },
   "319": {
    "prazo": "5 anos",
@@ -922,7 +956,9 @@
   },
   "404": {
    "prazo": "3 anos",
-   "rend": "Distribui"
+   "rend": "Distribui",
+   "inicio": "1997-04-14",
+   "fonte_inicio": "Documento único Valor Prime (23/10/2026)"
   },
   "410": {
    "prazo": "2 anos",
@@ -956,14 +992,18 @@
    "resgate": "5 dias úteis",
    "rend": "Acumula",
    "sub": 0.0,
-   "res": 0.0
+   "res": 0.0,
+   "inicio": "1998-06-22",
+   "fonte_inicio": "DIF na CMVM (lido a 03/12/2026)"
   },
   "497": {
    "prazo": "3 anos",
    "resgate": "6 dias úteis",
    "rend": "Acumula",
    "sub": 0.0,
-   "res": 0.0
+   "res": 0.0,
+   "inicio": "2000-01-17",
+   "fonte_inicio": "DIF na CMVM (lido a 03/12/2026)"
   },
   "500": {
    "prazo": "5 anos",
@@ -988,7 +1028,9 @@
    "prazo": "4 anos",
    "rend": "Acumula",
    "sub": 0.0,
-   "res": 0.25
+   "res": 0.25,
+   "inicio": "2000-12-22",
+   "fonte_inicio": "DIF na CMVM (lido a 03/12/2026)"
   },
   "574": {
    "prazo": "5 anos",
@@ -1042,7 +1084,9 @@
    "resgate": "4 dias úteis",
    "rend": "Acumula",
    "sub": 0.0,
-   "res": 0.0
+   "res": 0.0,
+   "inicio": "2004-03-11",
+   "fonte_inicio": "DIF na CMVM (lido a 03/12/2026)"
   },
   "739": {
    "prazo": "3 anos",
@@ -1054,7 +1098,9 @@
    "resgate": "4 dias úteis",
    "rend": "Acumula",
    "sub": 0.0,
-   "res": 0.0
+   "res": 0.0,
+   "inicio": "2005-07-19",
+   "fonte_inicio": "DIF na CMVM (lido a 03/12/2026)"
   },
   "750": {
    "prazo": "5 anos",
@@ -1070,7 +1116,9 @@
    "res": 0.0
   },
   "789": {
-   "prazo": "3 anos"
+   "prazo": "3 anos",
+   "inicio": "2005-07-15",
+   "fonte_inicio": "DIF na CMVM (lido a 03/12/2026)"
   },
   "805": {
    "rend": "Acumula"
@@ -1108,7 +1156,9 @@
    "resgate": "4 dias úteis",
    "rend": "Acumula",
    "sub": 0.0,
-   "res": 0.0
+   "res": 0.0,
+   "inicio": "2007-07-24",
+   "fonte_inicio": "DIF na CMVM (lido a 03/12/2026)"
   },
   "1021": {
    "resgate": "2 dias úteis",
@@ -1119,12 +1169,16 @@
   "1028": {
    "prazo": "5 anos",
    "sub": 0.0,
-   "res": 0.0
+   "res": 0.0,
+   "inicio": "2007-10-18",
+   "fonte_inicio": "Prospeto GNB Momentum (15/05/2023)"
   },
   "1116": {
    "prazo": "2 anos",
    "sub": 0.0,
-   "res": 0.0
+   "res": 0.0,
+   "inicio": "2008-11-03",
+   "fonte_inicio": "Prospeto GNB Rendimento Plus"
   },
   "1131": {
    "prazo": "90 dias",
@@ -1136,7 +1190,9 @@
   "1203": {
    "prazo": "3 anos",
    "sub": 0.0,
-   "res": 0.0
+   "res": 0.0,
+   "inicio": "2009-11-13",
+   "fonte_inicio": "DIF na CMVM (lido a 03/12/2026)"
   },
   "1221": {
    "prazo": "5 anos",
@@ -1152,27 +1208,35 @@
    "resgate": "1 dia útil",
    "rend": "Acumula",
    "sub": 0.0,
-   "res": 0.0
+   "res": 0.0,
+   "inicio": "2010-04-06",
+   "fonte_inicio": "DIF na CMVM (lido a 03/12/2026)"
   },
   "1247": {
    "prazo": "90 dias",
    "resgate": "1 dia útil",
    "rend": "Acumula",
    "sub": 0.0,
-   "res": 0.0
+   "res": 0.0,
+   "inicio": "2010-08-04",
+   "fonte_inicio": "DIF na CMVM (lido a 03/12/2026)"
   },
   "1275": {
    "prazo": "3 meses",
    "resgate": "3 dias úteis",
    "rend": "Acumula",
-   "sub": 0.0
+   "sub": 0.0,
+   "inicio": "2011-09-13",
+   "fonte_inicio": "DIF na CMVM (lido a 03/12/2026)"
   },
   "1319": {
    "prazo": "6 meses",
    "resgate": "4 dias úteis",
    "rend": "Acumula",
    "sub": 0.0,
-   "res": 0.0
+   "res": 0.0,
+   "inicio": "2011-05-23",
+   "fonte_inicio": "DIF na CMVM (lido a 03/12/2026)"
   },
   "1326": {
    "prazo": "5 anos",
@@ -1187,20 +1251,26 @@
    "prazo": "3 anos",
    "resgate": "3 dias úteis",
    "rend": "Acumula",
-   "sub": 0.0
+   "sub": 0.0,
+   "inicio": "2001-08-30",
+   "fonte_inicio": "DIF na CMVM (lido a 03/12/2026)"
   },
   "1384": {
    "prazo": "2 anos",
    "resgate": "3 dias úteis",
    "rend": "Acumula",
-   "sub": 0.0
+   "sub": 0.0,
+   "inicio": "2013-01-04",
+   "fonte_inicio": "DIF na CMVM (lido a 03/12/2026)"
   },
   "1398": {
    "prazo": "1 ano",
    "resgate": "4 dias úteis",
    "rend": "Acumula",
    "sub": 0.0,
-   "res": 0.0
+   "res": 0.0,
+   "inicio": "2013-07-22",
+   "fonte_inicio": "DIF na CMVM (lido a 03/12/2026)"
   },
   "1411": {
    "prazo": "5 anos",
@@ -1272,7 +1342,9 @@
    "resgate": "3 dias úteis",
    "rend": "Acumula",
    "sub": 0.0,
-   "res": 0.0
+   "res": 0.0,
+   "inicio": "2016-04-01",
+   "fonte_inicio": "DIF na CMVM (lido a 03/12/2026)"
   },
   "1460": {
    "rend": "Acumula",
@@ -1284,7 +1356,9 @@
    "resgate": "5 dias úteis",
    "rend": "Acumula",
    "sub": 0.0,
-   "res": 0.0
+   "res": 0.0,
+   "inicio": "2018-10-02",
+   "fonte_inicio": "DIF na CMVM (lido a 03/12/2026)"
   },
   "1546": {
    "prazo": "5 anos",
@@ -1295,7 +1369,9 @@
   "1575": {
    "prazo": "3 anos",
    "sub": 0.0,
-   "res": 0.0
+   "res": 0.0,
+   "inicio": "2019-09-03",
+   "fonte_inicio": "Prospeto GNB Equilibrado"
   },
   "1576": {
    "prazo": "4 anos",
@@ -1310,14 +1386,18 @@
   "1625": {
    "prazo": "3 anos",
    "sub": 0.0,
-   "res": 1.0
+   "res": 1.0,
+   "inicio": "2020-08-28",
+   "fonte_inicio": "DIF na CMVM (lido a 03/12/2026)"
   },
   "1638": {
    "prazo": "90 dias",
    "resgate": "1 dia útil",
    "rend": "Acumula",
    "sub": 0.0,
-   "res": 0.0
+   "res": 0.0,
+   "inicio": "2020-09-18",
+   "fonte_inicio": "DIF na CMVM (lido a 03/12/2026)"
   },
   "1643": {
    "prazo": "3 anos",
@@ -1384,7 +1464,9 @@
    "resgate": "5 dias úteis",
    "rend": "Acumula",
    "sub": 0.0,
-   "res": 0.0
+   "res": 0.0,
+   "inicio": "2022-11-07",
+   "fonte_inicio": "DIF na CMVM (lido a 03/12/2026)"
   },
   "1843": {
    "rend": "Acumula"
@@ -1400,7 +1482,9 @@
    "resgate": "5 dias úteis",
    "rend": "Distribui",
    "sub": 0.0,
-   "res": 5.0
+   "res": 5.0,
+   "inicio": "2023-06-01",
+   "fonte_inicio": "DIF na CMVM (lido a 03/12/2026)"
   },
   "1974": {
    "prazo": "2 anos",
@@ -1421,7 +1505,9 @@
   "2045": {
    "rend": "Acumula",
    "sub": 0.0,
-   "res": 0.0
+   "res": 0.0,
+   "inicio": "2024-01-29",
+   "fonte_inicio": "DIF na CMVM (lido a 03/12/2026)"
   },
   "2055": {
    "prazo": "2 anos",
@@ -1433,7 +1519,9 @@
    "prazo": "3 anos",
    "rend": "Acumula",
    "sub": 3.0,
-   "res": 0.0
+   "res": 0.0,
+   "inicio": "2025-01-21",
+   "fonte_inicio": "DIF na CMVM (lido a 03/12/2026)"
   },
   "2080": {
    "prazo": "3,25 anos",
@@ -1500,7 +1588,9 @@
   },
   "2300": {
    "prazo": "5 anos",
-   "rend": "Acumula"
+   "rend": "Acumula",
+   "inicio": "2025-11-10",
+   "fonte_inicio": "DIF na CMVM (lido a 03/12/2026)"
   },
   "2311": {
    "prazo": "6 meses",
@@ -1536,7 +1626,9 @@
    "resgate": "4 dias úteis",
    "rend": "Acumula",
    "sub": 5.0,
-   "res": 3.5
+   "res": 3.5,
+   "inicio": "2025-12-23",
+   "fonte_inicio": "DIF na CMVM (lido a 03/12/2026)"
   },
   "2346": {
    "prazo": "5 anos",
@@ -1575,7 +1667,9 @@
    "resgate": "5 dias úteis",
    "rend": "Acumula",
    "sub": 0.0,
-   "res": 3.0
+   "res": 3.0,
+   "inicio": "2026-07-22",
+   "fonte_inicio": "Documento único IMGA Obrigações Corporate 2028 (categorias C e R)"
   },
   "2504": {
    "prazo": "3 anos",
@@ -1609,6 +1703,10 @@
   "2527": {
    "min": 100000,
    "unit": "EUR"
+  },
+  "2249": {
+   "inicio": "2025-04-30",
+   "fonte_inicio": "DIF na CMVM (lido a 03/12/2026)"
   }
  },
  "_nota_comissoes": "DIF do fundo na CMVM (custos de entrada e de saída), lido a 03/12/2026. Valores máximos. Só entram quando todas as categorias do documento têm o mesmo valor ou quando o ISIN identifica a categoria.",

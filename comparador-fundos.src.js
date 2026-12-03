@@ -57,7 +57,7 @@
   var TIP_DIF = 'Documento de Informação Fundamental: resumo oficial do fundo, com objetivos, riscos, cenários de desempenho e custos. O link abre o DIF mais recente no site da CMVM.';
   var TIP_MIN = 'Montante mínimo da primeira subscrição desta categoria, lido no DIF do fundo. Quando não aparece, o DIF não o indica: confirma no prospeto ou junto do banco que vende o fundo.';
   var TIP_ISIN = 'Código internacional que identifica esta categoria do fundo. Útil para o procurares num banco ou numa corretora.';
-  var TIP_INICIO = 'Data da primeira cotação diária disponível para este fundo. "Antes de" indica que o fundo já existia nesse ano, mas a fonte de cotações não tem histórico mais antigo.';
+  var TIP_INICIO = 'Data de constituição ou de início de atividade do fundo indicada no seu documento (DIF ou prospeto). Algumas categorias começaram depois do fundo. Quando o documento não a indica, mostra a primeira cotação diária disponível, e "Antes de" quando o fundo já existia nesse ano mas a fonte de cotações não tem histórico mais antigo.';
   var TIP_RESGATE = 'Tempo entre o pedido de resgate e o pagamento, segundo os documentos do fundo. Nos fundos imobiliários o prazo é longo porque os imóveis demoram a vender.';
   var TIP_REND = 'Distribui: o fundo paga os rendimentos aos participantes de tempos a tempos, por isso o valor da unidade de participação cresce menos. Acumula: os rendimentos ficam no fundo e são reinvestidos. As rentabilidades apresentadas já incluem os rendimentos distribuídos.';
   var TIP_PRAZO = 'Período mínimo de detenção recomendado no DIF do fundo. Podes resgatar antes, mas o fundo foi pensado para este horizonte.';
@@ -483,14 +483,14 @@
         + '<span class="lpc-fund-name" title="' + esc(p.fund.name) + '">' + esc(label(p.fund)) + '</span></div></div></th>';
     }).join('');
   }
-  // Data de início: data de lançamento confirmada no documento da gestora ou, na falta
+  // Data de início: data de constituição do documento do fundo (manual.json) ou, na falta
   // dela, a primeira cotação diária. Quando a cotação esbarra no limite da fonte ou a
   // CMVM tem rentabilidades de anos anteriores, mostra-se "Antes de <ano>".
   // Início do histórico de cada fonte: uma primeira cotação antes destas datas
   // pode ser só o limite da fonte e não o início do fundo.
   var QUOTES_FROM = { ft: '2017-01-01', yahoo: '2022-04-01' };
   function startText(f) {
-    if (f.inicio) return dmy(f.inicio);   // data de lançamento confirmada no documento da gestora
+    if (f.inicio) return /^\d{4}$/.test(f.inicio) ? f.inicio : dmy(f.inicio);   // data do documento do fundo (DIF ou prospeto)
     var m = METRICS[f.id];
     var ok = m && m.first && (m.distrib || f.rend === 'Distribui' || m.cmvm_diff == null || Math.abs(m.cmvm_diff) <= DIFF_MAX);
     var q = ok ? m.first : null, capped = !!(q && q < (QUOTES_FROM[m.src] || QUOTES_FROM.ft)), cy = null;
