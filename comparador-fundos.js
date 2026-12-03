@@ -193,7 +193,7 @@
     Object.keys(DATA.types).forEach(function (t) {
       var map = {}, list = [];
       (DATA.types[t].funds || []).forEach(function (f) {
-        if (f.reserved) return;   // categoria que o DIF reserva a entidades do grupo
+        if (f.reserved || f.closed) return;   // categorias reservadas a entidades do grupo ou fechadas a novas subscrições não entram
         var sn = splitName(f.name); f._base = sn.base; f._cat = sn.cat;
         var key = (f.num_fun != null ? 'n' + f.num_fun : 'b') + '|' + norm(sn.base);   // subfundos partilham o NUM_FUN
         if (!map[key]) { map[key] = { key: key, cats: [] }; list.push(map[key]); }
@@ -711,7 +711,7 @@
       state.type = t;
       root.querySelectorAll('#lfc-type-tabs .lpc-tab').forEach(function (b) { b.classList.toggle('is-active', b.dataset.type === t); });
     }
-    var ids = (p.get('fundos') || '').split(',').filter(function (id) { return id && byId(id) && !byId(id).reserved; }).slice(0, MAX_SELECT);
+    var ids = (p.get('fundos') || '').split(',').filter(function (id) { return id && byId(id) && !byId(id).reserved && !byId(id).closed; }).slice(0, MAX_SELECT);
     if (ids.length) { state.selected = [ids[0] || null, ids[1] || null, ids[2] || null]; state.committed = true; }
   }
   renderAll();
