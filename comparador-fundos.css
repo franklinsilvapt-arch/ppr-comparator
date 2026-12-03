@@ -240,7 +240,7 @@
 #lf-fc-calc .lpc-footer-updated {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: var(--spacing-sm);
   /* 16px + 24px gap do .lpc-results = 40px total antes do footer
      (igual ao margin-top original de var(--spacing-6xl)). */
