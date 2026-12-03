@@ -3,7 +3,11 @@
  "funds": {
   "1504": {
    "resgate": "Anual (5 de fevereiro), com pré-aviso de 6 meses",
-   "fonte": "DIF"
+   "fonte": "Prospeto de 13/05/2026: https://www.interfundos.pt/Documents/Fundos/Prospeto-AF-PORTFOLIO-IMOBILIARIO.pdf",
+   "min": 5000,
+   "unit": "EUR",
+   "sub": 2,
+   "res": 5
   },
   "1528": {
    "min": 500,
@@ -683,13 +687,17 @@
    "isin": "PTESCYHM0001",
    "sub": 0,
    "res": 0,
-   "fonte": "DIF da categoria A (03/03/2026), enviado pelo Franklin"
+   "fonte": "Prospeto HGAM Fundos OICVM de 27/02/2026: https://www.haitongib.com/media/sumh4w51/prospeto-hgam-fundos-oicvm-20260227.pdf",
+   "min": 10000,
+   "unit": "EUR"
   },
   "1647": {
    "isin": "PTESC2HM0006",
    "sub": 0,
    "res": 0,
-   "fonte": "DIF da categoria A (03/03/2026), enviado pelo Franklin"
+   "fonte": "Prospeto HGAM Fundos OICVM de 27/02/2026: https://www.haitongib.com/media/sumh4w51/prospeto-hgam-fundos-oicvm-20260227.pdf",
+   "min": 10000,
+   "unit": "EUR"
   },
   "1677": {
    "min": 100000,
@@ -705,6 +713,34 @@
    "min": 100000,
    "unit": "EUR",
    "fonte": "Documento único de 22/07/2026 (mínimo após o período de pré-subscrição)"
+  },
+  "1648": {
+   "min": 100,
+   "unit": "EUR",
+   "sub": 0,
+   "res": 0,
+   "fonte": "Prospeto HGAM Fundos OICVM de 27/02/2026: https://www.haitongib.com/media/sumh4w51/prospeto-hgam-fundos-oicvm-20260227.pdf"
+  },
+  "1649": {
+   "min": 1000,
+   "unit": "EUR",
+   "sub": 0,
+   "res": 0,
+   "fonte": "Prospeto HGAM Fundos OICVM de 27/02/2026: https://www.haitongib.com/media/sumh4w51/prospeto-hgam-fundos-oicvm-20260227.pdf"
+  },
+  "1651": {
+   "min": 100,
+   "unit": "EUR",
+   "sub": 0,
+   "res": 0,
+   "fonte": "Prospeto HGAM Fundos OICVM de 27/02/2026: https://www.haitongib.com/media/sumh4w51/prospeto-hgam-fundos-oicvm-20260227.pdf"
+  },
+  "1652": {
+   "min": 1000,
+   "unit": "EUR",
+   "sub": 0,
+   "res": 0,
+   "fonte": "Prospeto HGAM Fundos OICVM de 27/02/2026: https://www.haitongib.com/media/sumh4w51/prospeto-hgam-fundos-oicvm-20260227.pdf"
   }
  },
  "_nota_by_fund": "by_fund: valores por NUM_FUN, iguais para todas as categorias do fundo. prazo = período de detenção recomendado no DIF; resgate = dias de pré-aviso ou de pagamento do resgate indicados no DIF. Um valor em funds (por categoria) tem prioridade. rend = política de rendimentos lida no DIF (Distribui ou Acumula); fica vazio quando o DIF não é claro ou as categorias diferem.",

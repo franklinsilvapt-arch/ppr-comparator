@@ -1,7 +1,6 @@
 fii:1221	Fundiestamo - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	FUNDO DE INVESTIMENTO IMOBILIÁRIO ABERTO IMOPOUPANÇA - Categoria B
 fii:1221	Fundiestamo - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	FUNDO DE INVESTIMENTO IMOBILIÁRIO ABERTO IMOPOUPANÇA - Categoria C
 fii:1221	Fundiestamo - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	FUNDO DE INVESTIMENTO IMOBILIÁRIO ABERTO IMOPOUPANÇA - Categoria D
-fii:363	Interfundos - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	AF PORTFÓLIO IMOBILIÁRIO - FUNDO DE INVESTIMENTO IMOBILIÁRIO ABERTO
 fim:1275	Heed Capital SGOIC, S.A.	ABANCA Tesouraria - Fundo de Investimento Mobiliário Aberto - Categoria B
 fim:1326	Bluecrow - Sociedade de Capital de Risco, S.A.	BLUECROW GLOBAL DISCOVERY FUND - FUNDO DE INVESTIMENTO MOBILIÁRIO ALTERNATIVO ABERTO FLEXÍVEL - Categoria A
 fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria A
@@ -79,12 +78,6 @@ fim:2245	GNB - Gestão de Ativos, Sociedade Gestora de Organismos de Investiment
 fim:2249	3 Comma Capital SCR, S.A.	3CC Atlantic Bond Fund, Fundo de Investimento Alternativo Aberto de Obrigações - Categoria B
 fim:2249	3 Comma Capital SCR, S.A.	3CC Atlantic Bond Fund, Fundo de Investimento Alternativo Aberto de Obrigações - Categoria D
 fim:2249	3 Comma Capital SCR, S.A.	3CC Atlantic Bond Fund, Fundo de Investimento Alternativo Aberto de Obrigações - Categoria Z
-fim:2338	Haitong Global Asset Management, SGOIC S.A.	Haitong Aggressive Fund - Subfundo de Investimento Mobiliário Aberto em Ações - Categoria A
-fim:2338	Haitong Global Asset Management, SGOIC S.A.	Haitong Aggressive Fund - Subfundo de Investimento Mobiliário Aberto em Ações - Categoria B
-fim:2338	Haitong Global Asset Management, SGOIC S.A.	Haitong Aggressive Fund - Subfundo de Investimento Mobiliário Aberto em Ações - Categoria C
-fim:2338	Haitong Global Asset Management, SGOIC S.A.	Haitong Flexible Fund - Subfundo de Investimento Mobiliário Aberto Flexível - Categoria A
-fim:2338	Haitong Global Asset Management, SGOIC S.A.	Haitong Flexible Fund - Subfundo de Investimento Mobiliário Aberto Flexível - Categoria B
-fim:2338	Haitong Global Asset Management, SGOIC S.A.	Haitong Flexible Fund - Subfundo de Investimento Mobiliário Aberto Flexível - Categoria C
 fim:2357	Magnify Capital Partners - Sociedade de Capital de Risco, S.A.	Subfundo VALORIS Moderated Portfolio - Debt
 fim:2397	Nevada Investments SGOIC S.A.	Portugal Prime Ventures - Fundo de Investimento Alternativo Fllexível Aberto
 fim:2398	Oxy Capital - SGOIC, S.A.	OXY CAPITAL MAGELLAN Q4-2025 - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria BA
