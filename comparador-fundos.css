@@ -1781,3 +1781,20 @@
 /* Feedback do Pedro: seletor de tipo e "Atualizado a" alinhados à esquerda, como o resto. */
 #lf-fc-calc .lfc-type-row { justify-content: flex-start; max-width: 624px; width: 100%; margin-left: auto; margin-right: auto; margin-bottom: var(--spacing-5xl, 32px); }
 #lf-fc-calc .lpc-footer-updated { justify-content: flex-start; }
+/* Revisão de 03/12: o browser não seleciona (pinta de azul) o gráfico ao arrastar ou com duplo clique */
+#lf-fc-calc .lpc-chart-canvas-wrap { -webkit-user-select: none; user-select: none; }
+/* Notas por baixo dos gráficos e das tabelas alinhadas à esquerda, como o resto */
+#lf-fc-calc .lpc-chart-note,
+#lf-fc-calc .lpc-risk-footnote { text-align: left; }
+/* Lista de fundos: tipo como cabeçalho de grupo e gestora por baixo do nome */
+#lf-fc-calc .lfc-option-group {
+  padding: var(--spacing-md) var(--spacing-xl) var(--spacing-xs);
+  font-size: 12px; font-weight: 600; letter-spacing: 0.2px; color: var(--text-tertiary);
+  text-transform: uppercase;
+}
+#lf-fc-calc .lpc-option { display: flex; flex-direction: column; gap: 2px; }
+#lf-fc-calc .lfc-option-meta { font-size: 12px; color: var(--text-tertiary); }
+/* Melhor valor de cada linha */
+#lf-fc-calc .lpc-table td.lfc-best { background: var(--green-bg, #ECFDF3); }
+/* Título do gráfico com o menu (descarregar, copiar link) à direita */
+#lf-fc-calc .lpc-chart-title-row { display: flex; align-items: center; gap: var(--spacing-xl); }
