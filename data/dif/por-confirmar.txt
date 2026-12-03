@@ -6,7 +6,6 @@ fii:363	Interfundos - Sociedade Gestora de Organismos de Investimento Coletivo, 
 fii:548	Fundiestamo - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	FUNDO DE INVESTIMENTO IMOBILIÁRIO ABERTO IMONEGÓCIOS
 fim:1275	Heed Capital SGOIC, S.A.	ABANCA Tesouraria - Fundo de Investimento Mobiliário Aberto - Categoria B
 fim:1326	Bluecrow - Sociedade de Capital de Risco, S.A.	BLUECROW GLOBAL DISCOVERY FUND - FUNDO DE INVESTIMENTO MOBILIÁRIO ALTERNATIVO ABERTO FLEXÍVEL - Categoria A
-fim:1326	Bluecrow - Sociedade de Capital de Risco, S.A.	BLUECROW GLOBAL DISCOVERY FUND - FUNDO DE INVESTIMENTO MOBILIÁRIO ALTERNATIVO ABERTO FLEXÍVEL - Categoria R
 fim:1771	Optimize Investment Partners - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	Optimize Portugal Corporate Bond
 fim:1892	Oxy Capital - SGOIC, S.A.	OXY CAPITAL LIQUID OPPORTUNITIES B - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO FLEXÍVEL - Categoria AA
 fim:1892	Oxy Capital - SGOIC, S.A.	OXY CAPITAL LIQUID OPPORTUNITIES B - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO FLEXÍVEL - Categoria BA
@@ -113,7 +112,6 @@ fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - F
 fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria XA
 fim:2055	Santander Asset Management - SGOIC, S.A.	Santander Obrigações 2027 - Fundo de Investimento Mobiliário Aberto de Obrigações - Categoria D
 fim:2092	Bluecrow - Sociedade de Capital de Risco, S.A.	BlueCrow Global Listed Property Fund - Fundo de Investimento Alternativo Mobiliário Aberto Flexível - Categoria A
-fim:2092	Bluecrow - Sociedade de Capital de Risco, S.A.	BlueCrow Global Listed Property Fund - Fundo de Investimento Alternativo Mobiliário Aberto Flexível - Categoria R
 fim:2107	Caixa Gestão de Ativos, SGOIC, S.A.	CAIXA INVESTIMENTO VALORES CATÓLICOS - Fundo de Investimento Mobiliário Aberto - Categoria B
 fim:2108	3 Comma Capital SCR, S.A.	3CC Portugal Golden Income Fund, Fundo de Investimento Alternativo Aberto - Categoria A
 fim:2108	3 Comma Capital SCR, S.A.	3CC Portugal Golden Income Fund, Fundo de Investimento Alternativo Aberto - Categoria AS
@@ -122,10 +120,6 @@ fim:2108	3 Comma Capital SCR, S.A.	3CC Portugal Golden Income Fund, Fundo de Inv
 fim:2108	3 Comma Capital SCR, S.A.	3CC Portugal Golden Income Fund, Fundo de Investimento Alternativo Aberto - Categoria DS
 fim:2108	3 Comma Capital SCR, S.A.	3CC Portugal Golden Income Fund, Fundo de Investimento Alternativo Aberto - Categoria Z
 fim:2111	Nevada Investments SGOIC S.A.	Nevada - Fundo de Investimento Alternativo Flexível Aberto - Categoria A
-fim:2218	Bluecrow - Sociedade de Capital de Risco, S.A.	Bluecrow Portugal Short Term Fund - Fundo de Investimento Alternativo Mobiliário Aberto Flexível - Categoria A
-fim:2218	Bluecrow - Sociedade de Capital de Risco, S.A.	Bluecrow Portugal Short Term Fund - Fundo de Investimento Alternativo Mobiliário Aberto Flexível - Categoria B
-fim:2219	Bluecrow - Sociedade de Capital de Risco, S.A.	Bluecrow Portugal Select Fund - Fundo de Investimento Alternativo Mobiliário Aberto Flexível - Categoria A
-fim:2219	Bluecrow - Sociedade de Capital de Risco, S.A.	Bluecrow Portugal Select Fund - Fundo de Investimento Alternativo Mobiliário Aberto Flexível - Categoria B
 fim:2245	GNB - Gestão de Ativos, Sociedade Gestora de Organismos de Investimento Coletivo S.A.	GNB Obrigações USD 2027 - Fundo de Investimento Mobiliário Aberto de Obrigações
 fim:2249	3 Comma Capital SCR, S.A.	3CC Atlantic Bond Fund, Fundo de Investimento Alternativo Aberto de Obrigações - Categoria B
 fim:2249	3 Comma Capital SCR, S.A.	3CC Atlantic Bond Fund, Fundo de Investimento Alternativo Aberto de Obrigações - Categoria CD
