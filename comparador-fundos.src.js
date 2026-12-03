@@ -50,6 +50,8 @@
     return 'Valor anualizado: retorno médio por ano nos ' + h.years + ' anos civis de ' + (y - h.years + 1) + ' a ' + y + '.';
   }
   var TIP_12M = 'Rentabilidade dos últimos 12 meses até à última cotação de cada fundo, calculada pelo Literacia Financeira com as cotações diárias. As restantes rentabilidades são as publicadas pela CMVM, por anos civis.';
+  var TIP_SUB = 'Comissão máxima cobrada quando entras no fundo, segundo o DIF. Não está incluída na TEC nem nas rentabilidades apresentadas.';
+  var TIP_RES = 'Comissão máxima cobrada quando resgatas, segundo o DIF. Em muitos fundos só se aplica nos primeiros anos e vai descendo com o tempo. Não está incluída na TEC nem nas rentabilidades apresentadas.';
   var TIP_TEC = 'Taxa de Encargos Correntes: percentagem do valor do fundo cobrada por ano em comissões de gestão, de depósito e outros custos recorrentes. Já está descontada nas rentabilidades apresentadas.';
   var TIP_RISK = 'Classe de risco de 1 (menor risco) a 7 (maior risco), calculada a partir da volatilidade do fundo segundo as regras da CMVM. Pode ser diferente do indicador de risco que aparece no DIF.';
   var TIP_DIF = 'Documento de Informação Fundamental: resumo oficial do fundo, com objetivos, riscos, cenários de desempenho e custos. O link abre o DIF mais recente no site da CMVM.';
@@ -115,6 +117,12 @@
     if (f.unit === 'UP') return fmtInt(f.min) + (f.min === 1 ? ' unidade' : ' unidades');
     if (f.unit === 'USD') return fmtInt(f.min) + ' USD';
     return fmtInt(f.min) + '€';
+  }
+  // Comissões máximas indicadas no DIF: 0 mostra "0%", acima disso "Até X%".
+  function feeText(v) {
+    if (v == null) return NA;
+    if (v === 0) return '0%';
+    return 'Até ' + num(v, v * 100 % 100 === 0 ? 0 : (v * 100 % 10 === 0 ? 1 : 2)) + '%';
   }
   function isInst(f) { return f.min != null && f.unit !== 'UP' && f.min >= 50000; }
   function riskPill(rc) {
@@ -552,6 +560,8 @@
       { label: 'Tipo de fundo', f: function (f) { return esc(typeLabel(f.type)) || NA; } },
       { label: 'TEC (custo anual)', tip: TIP_TEC, f: function (f) { return plainPct(f.tec); } },
       { label: 'Subscrição mínima', tip: TIP_MIN, f: function (f) { return minText(f) || NA; } },
+      { label: 'Comissão de subscrição', tip: TIP_SUB, opt: 'sub', f: function (f) { return feeText(f.sub); } },
+      { label: 'Comissão de resgate', tip: TIP_RES, opt: 'res', f: function (f) { return feeText(f.res); } },
       { label: 'Classe de risco', tip: TIP_RISK, f: function (f) { return riskPill(f.risk); } }
     ];
     if (ps.some(function (p) { return p.fund.rend; })) {
@@ -574,6 +584,7 @@
     rows = rows.concat(HORIZONS.map(function (h) {
       return { label: longLabel(h), tip: hTip(h), f: function (f) { return pct(f[h.key]); } };
     }));
+    rows = rows.filter(function (r) { return !r.opt || ps.some(function (p) { return p.fund[r.opt] != null; }); });
     el('lfc-compare-body').innerHTML = rows.map(function (r) {
       return '<tr><th scope="row">' + tipLabel(r.label, r.tip) + '</th>'
         + ps.map(function (p) { return '<td>' + r.f(p.fund) + '</td>'; }).join('') + '</tr>';
@@ -727,7 +738,7 @@
         (d.types[t].funds || []).forEach(function (f) {
           var x = extra[f.id] || {};
           f.isin = x.isin || null; f.min = x.min == null ? null : x.min; f.unit = x.unit || null;
-          f.resgate = x.resgate || null; f.prazo = x.prazo || null; f.rend = x.rend || null; f.reserved = !!x.reserved; f.closed = !!x.closed;
+          f.resgate = x.resgate || null; f.prazo = x.prazo || null; f.rend = x.rend || null; f.sub = x.sub == null ? null : x.sub; f.res = x.res == null ? null : x.res; f.reserved = !!x.reserved; f.closed = !!x.closed;
         });
       });
       DATA = d; buildGroups();
