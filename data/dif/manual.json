@@ -812,7 +812,9 @@
    "prazo": "5 anos",
    "rend": "Acumula",
    "sub": 0.0,
-   "res": 0.0
+   "res": 0.0,
+   "inicio": "1994-01-03",
+   "fonte_inicio": "Relatório e contas BPI Portugal (31/12/2024), \"Data de Início\""
   },
   "124": {
    "resgate": "4 dias úteis",
@@ -831,24 +833,32 @@
    "prazo": "5 anos",
    "rend": "Acumula",
    "sub": 0.0,
-   "res": 0.0
+   "res": 0.0,
+   "inicio": "1993-11-15",
+   "fonte_inicio": "Ficha comercial Caixa Gestão de Ativos (31/10/2026), \"Início de Gestão\""
   },
   "152": {
    "rend": "Acumula",
    "sub": 0.0,
-   "res": 0.0
+   "res": 0.0,
+   "inicio": "1993-11-15",
+   "fonte_inicio": "Ficha comercial Caixa Gestão de Ativos (31/10/2026), \"Início de Gestão\""
   },
   "153": {
    "resgate": "2 dias úteis",
    "rend": "Acumula",
    "sub": 0.0,
-   "res": 0.0
+   "res": 0.0,
+   "inicio": "1993-11-15",
+   "fonte_inicio": "Ficha comercial Caixa Gestão de Ativos (31/10/2026), \"Início de Gestão\""
   },
   "163": {
    "prazo": "5 anos",
    "rend": "Acumula",
    "sub": 0.0,
-   "res": 0.0
+   "res": 0.0,
+   "inicio": "1993-08-16",
+   "fonte_inicio": "Relatório e contas BPI América (31/12/2024), \"Data de Início\""
   },
   "174": {
    "prazo": "3 anos",
@@ -870,18 +880,24 @@
    "prazo": "5 anos",
    "rend": "Acumula",
    "sub": 0.0,
-   "res": 0.0
+   "res": 0.0,
+   "inicio": "1994-03-02",
+   "fonte_inicio": "Ficha comercial Caixa Gestão de Ativos (31/10/2026), \"Início de Gestão\""
   },
   "242": {
    "prazo": "5 anos",
    "rend": "Acumula",
    "sub": 0.0,
-   "res": 0.0
+   "res": 0.0,
+   "inicio": "1995-06-27",
+   "fonte_inicio": "Relatório e contas BPI Universal (31/12/2024), \"Data de Início\""
   },
   "245": {
    "rend": "Acumula",
    "sub": 0.0,
-   "res": 0.0
+   "res": 0.0,
+   "inicio": "1995-08-01",
+   "fonte_inicio": "Ficha comercial Caixa Gestão de Ativos (31/10/2026), \"Início de Gestão\""
   },
   "249": {
    "prazo": "2,5 anos",
@@ -938,7 +954,9 @@
    "prazo": "5 anos",
    "rend": "Acumula",
    "sub": 0.0,
-   "res": 0.0
+   "res": 0.0,
+   "inicio": "1996-06-20",
+   "fonte_inicio": "Ficha comercial Caixa Gestão de Ativos (31/10/2026), \"Início de Gestão\""
   },
   "363": {
    "prazo": "5 anos",
@@ -946,7 +964,9 @@
   },
   "374": {
    "prazo": "5 anos",
-   "rend": "Distribui"
+   "rend": "Distribui",
+   "inicio": "1987-05-25",
+   "fonte_inicio": "Ficha comercial Caixa Gestão de Ativos (31/10/2026), \"Início de Gestão\""
   },
   "383": {
    "prazo": "5 anos",
@@ -985,7 +1005,9 @@
   "480": {
    "rend": "Acumula",
    "sub": 0.0,
-   "res": 0.0
+   "res": 0.0,
+   "inicio": "1998-06-29",
+   "fonte_inicio": "Ficha comercial Caixa Gestão de Ativos (31/10/2026), \"Início de Gestão\""
   },
   "482": {
    "prazo": "3 anos",
@@ -1064,13 +1086,17 @@
    "prazo": "5 anos",
    "rend": "Acumula",
    "sub": 0.0,
-   "res": 0.0
+   "res": 0.0,
+   "inicio": "2000-12-04",
+   "fonte_inicio": "Relatório e contas BPI Ações Mundiais (30/06/2024), \"Data de Início\""
   },
   "602": {
    "prazo": "5 anos",
    "rend": "Acumula",
    "sub": 0.0,
-   "res": 0.0
+   "res": 0.0,
+   "inicio": "2001-06-01",
+   "fonte_inicio": "Ficha comercial Caixa Gestão de Ativos (31/10/2026), \"Início de Gestão\""
   },
   "647": {
    "prazo": "2 anos",
@@ -1106,7 +1132,9 @@
    "prazo": "5 anos",
    "rend": "Acumula",
    "sub": 0.0,
-   "res": 0.0
+   "res": 0.0,
+   "inicio": "2004-10-06",
+   "fonte_inicio": "Ficha comercial Caixa Gestão de Ativos (31/10/2026), \"Início de Gestão\""
   },
   "766": {
    "prazo": "5 anos",
@@ -1121,7 +1149,9 @@
    "fonte_inicio": "DIF na CMVM (lido a 03/12/2026)"
   },
   "805": {
-   "rend": "Acumula"
+   "rend": "Acumula",
+   "inicio": "2005-10-07",
+   "fonte_inicio": "Ficha comercial Caixa Gestão de Ativos (31/10/2026), \"Início de Gestão\""
   },
   "857": {
    "prazo": "5 anos",
@@ -1164,7 +1194,9 @@
    "resgate": "2 dias úteis",
    "rend": "Acumula",
    "sub": 0.0,
-   "res": 0.0
+   "res": 0.0,
+   "inicio": "2007-10-10",
+   "fonte_inicio": "Ficha comercial Caixa Gestão de Ativos (31/10/2026), \"Início de Gestão\""
   },
   "1028": {
    "prazo": "5 anos",
@@ -1201,7 +1233,9 @@
   "1226": {
    "rend": "Acumula",
    "sub": 0.0,
-   "res": 0.0
+   "res": 0.0,
+   "inicio": "2010-02-19",
+   "fonte_inicio": "Ficha comercial Caixa Gestão de Ativos (31/10/2026), \"Início de Gestão\""
   },
   "1231": {
    "prazo": "90 dias",
@@ -1276,7 +1310,9 @@
    "prazo": "5 anos",
    "rend": "Acumula",
    "sub": 0.0,
-   "res": 0.0
+   "res": 0.0,
+   "inicio": "2013-08-30",
+   "fonte_inicio": "Ficha comercial Caixa Gestão de Ativos (31/10/2026), \"Início de Gestão\""
   },
   "1421": {
    "prazo": "3 anos",
@@ -1318,7 +1354,9 @@
    "prazo": "5 anos",
    "rend": "Acumula",
    "sub": 0.0,
-   "res": 0.0
+   "res": 0.0,
+   "inicio": "2015-07-13",
+   "fonte_inicio": "Relatório e contas BPI Moderado (31/12/2024), \"Data de Início\""
   },
   "1448": {
    "prazo": "5 anos",
@@ -1330,12 +1368,16 @@
    "prazo": "5 anos",
    "rend": "Acumula",
    "sub": 0.0,
-   "res": 0.0
+   "res": 0.0,
+   "inicio": "2015-07-13",
+   "fonte_inicio": "Ficha comercial BPI Agressivo (1.º trimestre 2026), \"Data de Lançamento do Fundo\""
   },
   "1454": {
    "rend": "Acumula",
    "sub": 0.0,
-   "res": 0.0
+   "res": 0.0,
+   "inicio": "2015-11-20",
+   "fonte_inicio": "Ficha comercial Caixa Gestão de Ativos (31/10/2026), \"Início de Gestão\""
   },
   "1457": {
    "prazo": "90 dias",
@@ -1349,7 +1391,9 @@
   "1460": {
    "rend": "Acumula",
    "sub": 0.0,
-   "res": 0.0
+   "res": 0.0,
+   "inicio": "2017-01-03",
+   "fonte_inicio": "Ficha comercial Caixa Gestão de Ativos (31/10/2026), \"Início de Gestão\""
   },
   "1540": {
    "prazo": "3 anos",
@@ -1469,7 +1513,9 @@
    "fonte_inicio": "DIF na CMVM (lido a 03/12/2026)"
   },
   "1843": {
-   "rend": "Acumula"
+   "rend": "Acumula",
+   "inicio": "2022-12-06",
+   "fonte_inicio": "Ficha comercial Caixa Gestão de Ativos (31/10/2026), \"Início de Gestão\""
   },
   "1885": {
    "prazo": "6 meses",
@@ -1488,7 +1534,9 @@
   },
   "1974": {
    "prazo": "2 anos",
-   "rend": "Distribui"
+   "rend": "Distribui",
+   "inicio": "2024-03-27",
+   "fonte_inicio": "Ficha comercial Caixa Gestão de Ativos (31/10/2026), \"Início de Gestão\""
   },
   "1985": {
    "prazo": "5 anos",
@@ -1500,7 +1548,9 @@
   "2043": {
    "rend": "Acumula",
    "sub": 0.0,
-   "res": 0.0
+   "res": 0.0,
+   "inicio": "2024-02-15",
+   "fonte_inicio": "Ficha comercial Caixa Gestão de Ativos (31/10/2026), \"Início de Gestão\""
   },
   "2045": {
    "rend": "Acumula",
@@ -1536,7 +1586,9 @@
   "2107": {
    "rend": "Acumula",
    "sub": 0.0,
-   "res": 0.0
+   "res": 0.0,
+   "inicio": "2024-11-04",
+   "fonte_inicio": "Ficha comercial Caixa Gestão de Ativos (31/10/2026), \"Início de Gestão\""
   },
   "2111": {
    "rend": "Acumula",
@@ -1545,7 +1597,9 @@
   },
   "2120": {
    "prazo": "2 anos",
-   "rend": "Acumula"
+   "rend": "Acumula",
+   "inicio": "2025-05-21",
+   "fonte_inicio": "Ficha comercial Caixa Gestão de Ativos (31/10/2026), \"Início de Gestão\""
   },
   "2131": {
    "prazo": "2 anos",
@@ -1584,7 +1638,9 @@
   },
   "2295": {
    "prazo": "2 anos",
-   "rend": "Acumula"
+   "rend": "Acumula",
+   "inicio": "2025-09-29",
+   "fonte_inicio": "Ficha comercial Caixa Gestão de Ativos (31/10/2026), \"Início de Gestão\""
   },
   "2300": {
    "prazo": "5 anos",
@@ -1685,11 +1741,15 @@
   },
   "809": {
    "sub": 0.0,
-   "res": 0.0
+   "res": 0.0,
+   "inicio": "2005-10-24",
+   "fonte_inicio": "Ficha comercial Caixa Gestão de Ativos (31/10/2026), \"Início de Gestão\""
   },
   "1195": {
    "sub": 0.0,
-   "res": 0.0
+   "res": 0.0,
+   "inicio": "2009-09-15",
+   "fonte_inicio": "Ficha comercial Caixa Gestão de Ativos (31/10/2026), \"Início de Gestão\""
   },
   "2397": {
    "sub": 0.0,
