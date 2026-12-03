@@ -1,4 +1,9 @@
 {
+"0P0000175I.F|adj": {
+"checked": "2026-12-03",
+"src": "yahoo_adj",
+"symbol": "0P0000175I.F"
+},
 "PT3CMEHM0002": {
 "checked": "2026-12-03",
 "src": "yahoo",
@@ -131,15 +136,30 @@
 "src": "ft",
 "symbol": "980933804"
 },
+"PTBG2KHM0008|adj": {
+"checked": "2026-12-03",
+"src": "yahoo_adj",
+"symbol": "0P0001V899.F"
+},
 "PTBG2LHM0007": {
 "checked": "2026-12-03",
 "src": "ft",
 "symbol": "980947957"
 },
+"PTBG2LHM0007|adj": {
+"checked": "2026-12-03",
+"src": "yahoo_adj",
+"symbol": "0P0001V89D.F"
+},
 "PTBG2MHM0006": {
 "checked": "2026-12-03",
 "src": "ft",
 "symbol": "980961332"
+},
+"PTBG2MHM0006|adj": {
+"checked": "2026-12-03",
+"src": "yahoo_adj",
+"symbol": "0P0001V86J.F"
 },
 "PTBLW2HM0005": {
 "checked": "2026-12-03",
@@ -150,6 +170,10 @@
 "src": "none"
 },
 "PTBLWWHM0009": {
+"checked": "2026-12-03",
+"src": "none"
+},
+"PTBLWWHM0009|adj": {
 "checked": "2026-12-03",
 "src": "none"
 },
@@ -213,6 +237,11 @@
 "src": "ft",
 "symbol": "882036828"
 },
+"PTCXGSHM0000|adj": {
+"checked": "2026-12-03",
+"src": "yahoo_adj",
+"symbol": "0P0001SSG1.F"
+},
 "PTCXGUHM0006": {
 "checked": "2026-12-03",
 "src": "ft",
@@ -223,6 +252,11 @@
 "src": "ft",
 "symbol": "94279016"
 },
+"PTESC2HM0006": {
+"checked": "2026-12-03",
+"src": "ft",
+"symbol": "1060311545"
+},
 "PTESC5HM0003": {
 "checked": "2026-12-02",
 "src": "none"
@@ -230,6 +264,11 @@
 "PTESCWHM0003": {
 "checked": "2026-12-02",
 "src": "none"
+},
+"PTESCYHM0001": {
+"checked": "2026-12-03",
+"src": "ft",
+"symbol": "1066383734"
 },
 "PTFDDAHM0004": {
 "checked": "2026-12-02",
@@ -245,9 +284,19 @@
 "src": "yahoo",
 "symbol": "0P0000P8CL.F"
 },
+"PTGFICHM0004|adj": {
+"checked": "2026-12-03",
+"src": "yahoo_adj",
+"symbol": "0P0000P8CL.F"
+},
 "PTGFIRHM0007": {
 "checked": "2026-12-03",
 "src": "yahoo",
+"symbol": "0P0001N269.F"
+},
+"PTGFIRHM0007|adj": {
+"checked": "2026-12-03",
+"src": "yahoo_adj",
 "symbol": "0P0001N269.F"
 },
 "PTGFISHM0006": {
@@ -255,14 +304,29 @@
 "src": "yahoo",
 "symbol": "0P0001N26A.F"
 },
+"PTGFISHM0006|adj": {
+"checked": "2026-12-03",
+"src": "yahoo_adj",
+"symbol": "0P0001N26A.F"
+},
 "PTGFITHM0005": {
 "checked": "2026-12-03",
 "src": "yahoo",
 "symbol": "0P0001O9K9.F"
 },
+"PTGFITHM0005|adj": {
+"checked": "2026-12-03",
+"src": "yahoo_adj",
+"symbol": "0P0001O9K9.F"
+},
 "PTGNFCHM0007": {
 "checked": "2026-12-03",
 "src": "yahoo",
+"symbol": "0P0001T0DJ.F"
+},
+"PTGNFCHM0007|adj": {
+"checked": "2026-12-03",
+"src": "yahoo_adj",
 "symbol": "0P0001T0DJ.F"
 },
 "PTGNFDHM0006": {
@@ -292,6 +356,10 @@
 },
 "PTIERBHM0003": {
 "checked": "2026-12-02",
+"src": "none"
+},
+"PTIERBHM0003|adj": {
+"checked": "2026-12-03",
 "src": "none"
 },
 "PTIG1CHM0004": {
@@ -333,6 +401,11 @@
 "checked": "2026-12-03",
 "src": "ft",
 "symbol": "793313920"
+},
+"PTIG2BHM0004|adj": {
+"checked": "2026-12-03",
+"src": "yahoo_adj",
+"symbol": "0P0001QOUL.F"
 },
 "PTIG2OHM0009": {
 "checked": "2026-12-02",
@@ -377,6 +450,11 @@
 "src": "ft",
 "symbol": "657401974"
 },
+"PTIGAVHM0006|adj": {
+"checked": "2026-12-03",
+"src": "yahoo_adj",
+"symbol": "0P0001MDTE.F"
+},
 "PTIGAWHM0013": {
 "checked": "2026-12-03",
 "src": "ft",
@@ -389,8 +467,8 @@
 },
 "PTIGAYHM0011": {
 "checked": "2026-12-03",
-"src": "ft",
-"symbol": "657413377"
+"src": "yahoo",
+"symbol": "0P0001MDT3.F"
 },
 "PTIGAZHM0002": {
 "checked": "2026-12-03",
@@ -491,6 +569,11 @@
 "src": "ft",
 "symbol": "1035069156"
 },
+"PTSQUBHM0002": {
+"checked": "2026-12-03",
+"src": "yahoo",
+"symbol": "0P000085YS.F"
+},
 "PTSQUGHM0007": {
 "checked": "2026-12-03",
 "src": "yahoo",
@@ -576,6 +659,11 @@
 "checked": "2026-12-03",
 "src": "ft",
 "symbol": "29239052"
+},
+"PTYAFHLM0009|adj": {
+"checked": "2026-12-03",
+"src": "yahoo_adj",
+"symbol": "0P000011I3.F"
 },
 "PTYAFILM0008": {
 "checked": "2026-12-03",
@@ -666,6 +754,11 @@
 "src": "yahoo",
 "symbol": "FUNAN.LS"
 },
+"PTYCXTHM0007|adj": {
+"checked": "2026-12-03",
+"src": "yahoo_adj",
+"symbol": "FUNAN.LS"
+},
 "PTYCXWHE0010": {
 "checked": "2026-12-03",
 "src": "ft",
@@ -679,6 +772,11 @@
 "PTYDAGHM0008": {
 "checked": "2026-12-03",
 "src": "yahoo",
+"symbol": "0P000016C6.F"
+},
+"PTYDAGHM0008|adj": {
+"checked": "2026-12-03",
+"src": "yahoo_adj",
 "symbol": "0P000016C6.F"
 },
 "PTYESOLM0001": {
@@ -898,5 +996,10 @@
 "checked": "2026-12-03",
 "src": "ft",
 "symbol": "123420260"
+},
+"PTYSBZHM0007|adj": {
+"checked": "2026-12-03",
+"src": "yahoo_adj",
+"symbol": "0P0001FFPQ.F"
 }
 }
