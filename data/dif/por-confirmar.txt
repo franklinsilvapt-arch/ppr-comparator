@@ -1,9 +1,7 @@
-fii:1221	Fundiestamo - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	FUNDO DE INVESTIMENTO IMOBILIÁRIO ABERTO IMOPOUPANÇA - Categoria A
 fii:1221	Fundiestamo - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	FUNDO DE INVESTIMENTO IMOBILIÁRIO ABERTO IMOPOUPANÇA - Categoria B
 fii:1221	Fundiestamo - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	FUNDO DE INVESTIMENTO IMOBILIÁRIO ABERTO IMOPOUPANÇA - Categoria C
 fii:1221	Fundiestamo - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	FUNDO DE INVESTIMENTO IMOBILIÁRIO ABERTO IMOPOUPANÇA - Categoria D
 fii:363	Interfundos - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	AF PORTFÓLIO IMOBILIÁRIO - FUNDO DE INVESTIMENTO IMOBILIÁRIO ABERTO
-fii:548	Fundiestamo - Sociedade Gestora de Organismos de Investimento Coletivo, S.A.	FUNDO DE INVESTIMENTO IMOBILIÁRIO ABERTO IMONEGÓCIOS
 fim:1275	Heed Capital SGOIC, S.A.	ABANCA Tesouraria - Fundo de Investimento Mobiliário Aberto - Categoria B
 fim:1326	Bluecrow - Sociedade de Capital de Risco, S.A.	BLUECROW GLOBAL DISCOVERY FUND - FUNDO DE INVESTIMENTO MOBILIÁRIO ALTERNATIVO ABERTO FLEXÍVEL - Categoria A
 fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria A
@@ -103,5 +101,3 @@ fim:2398	Oxy Capital - SGOIC, S.A.	OXY CAPITAL MAGELLAN Q4-2025 - FUNDO DE INVES
 fim:2449	Lagaretta Capital, SGOIC, S.A.	ARITOTAL PORTUGAL OPPORTUNITIES FUND - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria C
 fim:2526	Oxy Capital - SGOIC, S.A.	OXY CAPITAL MAGELLAN Q3-2026 - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria CA
 fim:2526	Oxy Capital - SGOIC, S.A.	OXY CAPITAL MAGELLAN Q3-2026 - FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria CB
-fim:2527	Oxy Capital - SGOIC, S.A.	OXY CAPITAL MAGELLAN, FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria CA
-fim:2527	Oxy Capital - SGOIC, S.A.	OXY CAPITAL MAGELLAN, FUNDO DE INVESTIMENTO ALTERNATIVO MOBILIÁRIO ABERTO - Categoria CB

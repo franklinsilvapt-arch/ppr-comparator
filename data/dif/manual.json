@@ -9,13 +9,13 @@
    "min": 500,
    "unit": "EUR",
    "resgate": "Semestral (15 de janeiro e 15 de julho), com pré-aviso de 6 meses e só 12 meses após a subscrição",
-   "fonte": "DIF"
+   "fonte": "DIF do BPI Imofomento de 13/05/2026: mínimo de 500 EUR"
   },
   "1529": {
    "min": 500,
    "unit": "EUR",
    "resgate": "Semestral (15 de janeiro e 15 de julho), com pré-aviso de 6 meses e só 12 meses após a subscrição",
-   "fonte": "DIF"
+   "fonte": "DIF do BPI Imofomento de 13/05/2026: mínimo de 500 EUR"
   },
   "1555": {
    "min": 100,
@@ -56,13 +56,19 @@
   },
   "1596": {
    "resgate": "12 meses depois do pedido e só 12 meses após a subscrição",
-   "fonte": "DIF"
+   "fonte": "Prospeto do Imonegócios de 01/09/2026, enviado pelo Franklin",
+   "min": 500,
+   "unit": "EUR",
+   "sub": 0,
+   "res": 0.25
   },
   "1598": {
    "resgate": "Trimestral, com pré-aviso de 3 meses e só 12 meses após a subscrição",
-   "fonte": "DIF",
+   "fonte": "Documento único do Imopoupança de 12/05/2026 (PTGFICHM0004), enviado pelo Franklin",
    "sub": 1.5,
-   "res": 2
+   "res": 2,
+   "min": 500,
+   "unit": "EUR"
   },
   "1599": {
    "resgate": "Semestral, com pré-aviso de 6 meses e só 12 meses após a subscrição",
@@ -1561,8 +1567,13 @@
    "min": 2000,
    "unit": "EUR",
    "res": 5
+  },
+  "2527": {
+   "min": 100000,
+   "unit": "EUR"
   }
  },
  "_nota_comissoes": "DIF do fundo na CMVM (custos de entrada e de saída), lido a 03/12/2026. Valores máximos. Só entram quando todas as categorias do documento têm o mesmo valor ou quando o ISIN identifica a categoria.",
- "_nota_oxy": "Oxy Capital Liquid Opportunities B: mínimo de 2.000 EUR e comissão de resgate até 5% (2 primeiros anos), segundo a folha de condições da gestora enviada pelo Franklin a 03/12/2026."
+ "_nota_oxy": "Oxy Capital Liquid Opportunities B: mínimo de 2.000 EUR e comissão de resgate até 5% (2 primeiros anos), segundo a folha de condições da gestora enviada pelo Franklin a 03/12/2026.",
+ "_nota_oxy_magellan": "Oxy Capital Magellan: mínimo de 100.000 EUR, segundo a página https://www.oxycapital.com/pt-pt/vistos-gold/ (captura enviada pelo Franklin a 03/12/2026)."
 }
