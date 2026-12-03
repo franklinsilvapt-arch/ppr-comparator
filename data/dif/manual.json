@@ -32,7 +32,9 @@
    "min": 100,
    "unit": "EUR",
    "resgate": "Bimestral, com pré-aviso de 2 meses",
-   "fonte": "DIF"
+   "fonte": "DIF",
+   "sub": 0,
+   "res": 1
   },
   "1594": {
    "min": 100,
@@ -280,12 +282,16 @@
   "1717": {
    "min": 10,
    "unit": "EUR",
-   "fonte": "Documento único (prospeto): https://www.bancomontepio.pt/content/dam/montepio/partilhado/documentos/pt_PT/pdf-pmc/FUPC6303.pdf"
+   "fonte": "Documento único (prospeto): https://www.bancomontepio.pt/content/dam/montepio/partilhado/documentos/pt_PT/pdf-pmc/FUPC6303.pdf",
+   "sub": 0,
+   "res": 0
   },
   "1718": {
    "min": 5000000,
    "unit": "EUR",
-   "fonte": "Documento único (prospeto): https://www.bancomontepio.pt/content/dam/montepio/partilhado/documentos/pt_PT/pdf-pmc/FUPC6303.pdf"
+   "fonte": "Documento único (prospeto): https://www.bancomontepio.pt/content/dam/montepio/partilhado/documentos/pt_PT/pdf-pmc/FUPC6303.pdf",
+   "sub": 0,
+   "res": 0
   },
   "1711": {
    "min": 10,
@@ -450,7 +456,9 @@
   "1725": {
    "min": 1000,
    "unit": "EUR",
-   "fonte": "Página do fundo no site da Optimize: https://optimize.pt/fundos-investimento/portugal-golden-opportunities/"
+   "fonte": "Página do fundo no site da Optimize: https://optimize.pt/fundos-investimento/portugal-golden-opportunities/",
+   "sub": 1,
+   "res": 0
   },
   "1837": {
    "min": 100000,
@@ -657,6 +665,40 @@
    "sub": 1.5,
    "fonte": "Documento único de 02/03/2026: https://activecap.pt/wp-content/uploads/activecap-v3/docs/Documento%20%C3%9Anico.pdf",
    "res": 3
+  },
+  "2401": {
+   "min": 1000,
+   "unit": "EUR",
+   "sub": 1,
+   "res": 0,
+   "fonte": "Documento único do Optimize Portugal Golden Opportunities Fund (versão de 09/2026): https://optimize.pt/wp-content/uploads/2025/03/202609-Documento-Unico-Portugal-GO-Compartimentos-.pdf"
+  },
+  "1650": {
+   "isin": "PTESCYHM0001",
+   "sub": 0,
+   "res": 0,
+   "fonte": "DIF da categoria A (03/03/2026), enviado pelo Franklin"
+  },
+  "1647": {
+   "isin": "PTESC2HM0006",
+   "sub": 0,
+   "res": 0,
+   "fonte": "DIF da categoria A (03/03/2026), enviado pelo Franklin"
+  },
+  "1677": {
+   "min": 100000,
+   "unit": "EUR",
+   "fonte": "Documento único atualizado em 14/05/2026 (mínimo após o período de pré-subscrição)"
+  },
+  "1901": {
+   "min": 100000,
+   "unit": "EUR",
+   "fonte": "Documento único de 22/07/2026 (mínimo após o período de pré-subscrição)"
+  },
+  "1902": {
+   "min": 100000,
+   "unit": "EUR",
+   "fonte": "Documento único de 22/07/2026 (mínimo após o período de pré-subscrição)"
   }
  },
  "_nota_by_fund": "by_fund: valores por NUM_FUN, iguais para todas as categorias do fundo. prazo = período de detenção recomendado no DIF; resgate = dias de pré-aviso ou de pagamento do resgate indicados no DIF. Um valor em funds (por categoria) tem prioridade. rend = política de rendimentos lida no DIF (Distribui ou Acumula); fica vazio quando o DIF não é claro ou as categorias diferem.",
@@ -1514,7 +1556,13 @@
   "2397": {
    "sub": 0.0,
    "res": 0.0
+  },
+  "1892": {
+   "min": 2000,
+   "unit": "EUR",
+   "res": 5
   }
  },
- "_nota_comissoes": "DIF do fundo na CMVM (custos de entrada e de saída), lido a 03/12/2026. Valores máximos. Só entram quando todas as categorias do documento têm o mesmo valor ou quando o ISIN identifica a categoria."
+ "_nota_comissoes": "DIF do fundo na CMVM (custos de entrada e de saída), lido a 03/12/2026. Valores máximos. Só entram quando todas as categorias do documento têm o mesmo valor ou quando o ISIN identifica a categoria.",
+ "_nota_oxy": "Oxy Capital Liquid Opportunities B: mínimo de 2.000 EUR e comissão de resgate até 5% (2 primeiros anos), segundo a folha de condições da gestora enviada pelo Franklin a 03/12/2026."
 }
