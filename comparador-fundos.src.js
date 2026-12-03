@@ -94,12 +94,6 @@
   function dmy(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || ''); return m ? m[3] + '/' + m[2] + '/' + m[1] : ''; }
   function isoOf(ms) { return new Date(ms).toISOString().slice(0, 10); }
   // Rentabilidade acumulada a partir da anualizada: (1 + r)^anos - 1.
-  var YEARS = { r2: 2, r3: 3, r5: 5, r10: 10 };
-  function accum(v, key) {
-    if (v == null || isNaN(v)) return null;
-    var n = YEARS[key];
-    return n ? Math.round((Math.pow(1 + v / 100, n) - 1) * 10000) / 100 : v;
-  }
   function plainPct(v) { return v == null || isNaN(v) ? NA : num(v) + '%'; }
   function tipLabel(label, tip) {
     if (!tip) return label;
@@ -240,6 +234,7 @@
   }
   root.innerHTML = '<div class="lpc-container">'
     + '<div class="lpc-card">'
+    + '<div class="lpc-section-label"><span>Tipo de fundo</span></div>'
     + '<div class="lfc-type-row"><div class="lpc-tabs lpc-mode-toggle" id="lfc-type-tabs" role="tablist">'
     + '<button type="button" class="lpc-tab is-active" data-type="fim">' + TYPE_NAMES.fim + '</button>'
     + '<button type="button" class="lpc-tab" data-type="fii">' + TYPE_NAMES.fii + '</button></div></div>'
@@ -251,11 +246,10 @@
     + '<div class="lpc-empty-state" id="lfc-empty-state"><span class="lpc-empty-state-icon" aria-hidden="true">' + SVG.empty + '</span>'
     + '<p class="lpc-empty-state-text">Escolhe os fundos e clica em <strong>Calcular</strong> para veres os resultados.</p></div>'
     + '<div class="lpc-results" id="lfc-results" style="display:none">'
-    + '<div class="lpc-chart-card" id="lfc-chart-card"><div class="lpc-chart-title-row"><div class="lpc-tabs-title" id="lfc-chart-title">Rentabilidade acumulada</div></div>'
+    + '<div class="lpc-chart-card" id="lfc-chart-card"><div class="lpc-chart-title-row"><div class="lpc-tabs-title" id="lfc-chart-title">Rentabilidade anual</div></div>'
     + '<div class="lpc-chart-modes-row lfc-modes-row"><div class="lpc-tabs lpc-mode-toggle" id="lfc-mode-tabs">'
     + '<button type="button" class="lpc-tab" data-mode="evo">Evolução</button>'
-    + '<button type="button" class="lpc-tab is-active" data-mode="acc">Acumulada</button>'
-    + '<button type="button" class="lpc-tab" data-mode="ann">Anualizada</button></div></div>'
+    + '<button type="button" class="lpc-tab is-active" data-mode="year">Ano a ano</button></div></div>'
     + '<div class="lpc-chart-periods-row lfc-periods-row" id="lfc-periods-row" style="display:none"><div class="lpc-tabs" id="lfc-period-tabs">'
     + '<button type="button" class="lpc-tab" data-period="1y">1 ano</button>'
     + '<button type="button" class="lpc-tab" data-period="3y">3 anos</button>'
@@ -382,9 +376,9 @@
   // Modo do gráfico: a evolução (cotações) é o modo inicial quando todos os fundos escolhidos a têm.
   function chartMode() {
     var ps = pairs(), q = ps.filter(function (p) { return quotes(p.fund); });
-    if (!q.length) return state.chartMode === 'ann' ? 'ann' : 'acc';
+    if (!q.length) return 'year';
     if (state.chartMode) return state.chartMode;
-    return q.length === ps.length ? 'evo' : 'acc';
+    return q.length === ps.length ? 'evo' : 'year';
   }
   function loadSeries(id) {
     if (SERIES[id] !== undefined) return;
@@ -539,17 +533,29 @@
     root.querySelectorAll('#lfc-mode-tabs .lpc-tab').forEach(function (b) { b.classList.toggle('is-active', b.dataset.mode === mode); });
     el('lfc-periods-row').style.display = mode === 'evo' ? '' : 'none';
     if (mode === 'evo') { renderEvolution(ps); return; }
-    var acc = mode === 'acc';
-    var hs = acc ? HORIZONS : HORIZONS.filter(function (h) { return h.key !== 'ytd'; });
+    root.querySelector('.lfc-modes-row').style.display = ps.some(function (p) { return quotes(p.fund); }) ? '' : 'none';
+    // Ano a ano: os anos civis saem das rentabilidades anualizadas da CMVM
+    // (1, 2 e 3 anos), e o ano corrente é o YTD.
+    var ly = lastYear();
+    var years = [ly - 2, ly - 1, ly, ly + 1];
+    function yearly(f, y) {
+      var g = function (k, n) { return f[k] == null ? null : Math.pow(1 + f[k] / 100, n); };
+      var v = null;
+      if (y === ly + 1) return f.ytd == null ? null : f.ytd;
+      if (y === ly) v = g('r1', 1);
+      else if (y === ly - 1) v = g('r2', 2) != null && g('r1', 1) != null ? g('r2', 2) / g('r1', 1) : null;
+      else if (y === ly - 2) v = g('r3', 3) != null && g('r2', 2) != null ? g('r3', 3) / g('r2', 2) : null;
+      return v == null ? null : Math.round((v - 1) * 10000) / 100;
+    }
     var datasets = ps.map(function (p) {
-      return { label: label(p.fund), data: hs.map(function (h) { return acc ? accum(p.fund[h.key], h.key) : p.fund[h.key]; }),
+      return { label: label(p.fund), data: years.map(function (y) { return yearly(p.fund, y); }),
         backgroundColor: SERIES_COLORS[p.slot], borderRadius: 4, maxBarThickness: 28 };
     });
-    el('lfc-chart-title').textContent = acc ? 'Rentabilidade acumulada' : 'Rentabilidade anualizada';
+    el('lfc-chart-title').textContent = 'Rentabilidade anual';
     if (chart) chart.destroy();
     chart = new window.Chart(el('lfc-chart').getContext('2d'), {
       type: 'bar',
-      data: { labels: hs.map(function (h) { return h.years === 0 ? 'YTD ' + span(h) : span(h); }), datasets: datasets },
+      data: { labels: years.map(function (y) { return y === ly + 1 ? y + ' (YTD)' : String(y); }), datasets: datasets },
       options: {
         responsive: true, maintainAspectRatio: false, animation: { duration: 300 },
         plugins: {
@@ -566,11 +572,10 @@
         }
       }
     });
-    var missing = ps.filter(function (p) { return hs.every(function (h) { return p.fund[h.key] == null; }); });
-    el('lfc-chart-note').textContent = missing.length
-      ? 'Sem barras: ' + missing.map(function (p) { return label(p.fund); }).join('; ') + ' (ainda sem rentabilidades publicadas).'
-      : (acc ? 'Retorno total em cada período, líquido de comissões. Os períodos são anos civis completos, até 31/12/' + lastYear() + ', e a rentabilidade acumulada resulta da anualizada publicada pela CMVM.'
-        : 'Retorno médio por ano em cada período (anos civis completos, até 31/12/' + lastYear() + '), líquido de comissões.') + ' Fundos sem barra num período ainda não têm esse histórico.';
+    var missing = ps.filter(function (p) { return years.every(function (y) { return yearly(p.fund, y) == null; }); });
+    el('lfc-chart-note').textContent = 'Rentabilidade de cada ano civil, líquida de comissões. ' + (ly - 2) + ' a ' + ly
+      + ' calculados a partir das rentabilidades anualizadas publicadas pela CMVM. ' + (ly + 1) + ' é a rentabilidade desde o início do ano. Fundos sem barra num ano ainda não tinham esse histórico.'
+      + (missing.length ? ' Sem barras: ' + missing.map(function (p) { return label(p.fund); }).join('; ') + ' (ainda sem rentabilidades publicadas).' : '');
   }
   function renderCompare() {
     var ps = pairs();

@@ -1778,3 +1778,6 @@
 #lf-fc-calc .lpc-table tbody th .lfc-nowrap {
   display: inline-flex; align-items: center; gap: var(--spacing-sm); white-space: nowrap; vertical-align: top;
 }
+/* Feedback do Pedro: seletor de tipo e "Atualizado a" alinhados à esquerda, como o resto. */
+#lf-fc-calc .lfc-type-row { justify-content: flex-start; max-width: 624px; width: 100%; margin-left: auto; margin-right: auto; margin-bottom: var(--spacing-5xl, 32px); }
+#lf-fc-calc .lpc-footer-updated { justify-content: flex-start; }
