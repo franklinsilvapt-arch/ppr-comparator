@@ -65,3 +65,21 @@
 #lf-fc-calc .lpc-table td.lfc-best { background: var(--green-bg, #ECFDF3); }
 /* Título do gráfico com o menu (descarregar, copiar link) à direita */
 #lf-fc-calc .lpc-chart-title-row { display: flex; align-items: center; gap: var(--spacing-xl); }
+
+/* Escolha da categoria do fundo na comparação detalhada */
+#lf-fc-calc .lfc-cat-select {
+  display: block;
+  margin-top: var(--spacing-xs, 4px);
+  width: 100%;
+  max-width: 100%;
+  text-overflow: ellipsis;
+  padding: 2px 4px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--gray-700, #344054);
+  background: #fff;
+  border: 1px solid var(--gray-300, #D0D5DD);
+  border-radius: 6px;
+  cursor: pointer;
+}
