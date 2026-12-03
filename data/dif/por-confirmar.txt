@@ -113,23 +113,13 @@ fim:2026	Oxy Capital - SGOIC, S.A.	OXY CAPITAL PORTUGAL LIQUID OPPORTUNITIES - F
 fim:2055	Santander Asset Management - SGOIC, S.A.	Santander Obrigações 2027 - Fundo de Investimento Mobiliário Aberto de Obrigações - Categoria D
 fim:2092	Bluecrow - Sociedade de Capital de Risco, S.A.	BlueCrow Global Listed Property Fund - Fundo de Investimento Alternativo Mobiliário Aberto Flexível - Categoria A
 fim:2107	Caixa Gestão de Ativos, SGOIC, S.A.	CAIXA INVESTIMENTO VALORES CATÓLICOS - Fundo de Investimento Mobiliário Aberto - Categoria B
-fim:2108	3 Comma Capital SCR, S.A.	3CC Portugal Golden Income Fund, Fundo de Investimento Alternativo Aberto - Categoria A
-fim:2108	3 Comma Capital SCR, S.A.	3CC Portugal Golden Income Fund, Fundo de Investimento Alternativo Aberto - Categoria AS
 fim:2108	3 Comma Capital SCR, S.A.	3CC Portugal Golden Income Fund, Fundo de Investimento Alternativo Aberto - Categoria B
-fim:2108	3 Comma Capital SCR, S.A.	3CC Portugal Golden Income Fund, Fundo de Investimento Alternativo Aberto - Categoria D
-fim:2108	3 Comma Capital SCR, S.A.	3CC Portugal Golden Income Fund, Fundo de Investimento Alternativo Aberto - Categoria DS
 fim:2108	3 Comma Capital SCR, S.A.	3CC Portugal Golden Income Fund, Fundo de Investimento Alternativo Aberto - Categoria Z
 fim:2111	Nevada Investments SGOIC S.A.	Nevada - Fundo de Investimento Alternativo Flexível Aberto - Categoria A
 fim:2245	GNB - Gestão de Ativos, Sociedade Gestora de Organismos de Investimento Coletivo S.A.	GNB Obrigações USD 2027 - Fundo de Investimento Mobiliário Aberto de Obrigações
 fim:2249	3 Comma Capital SCR, S.A.	3CC Atlantic Bond Fund, Fundo de Investimento Alternativo Aberto de Obrigações - Categoria B
-fim:2249	3 Comma Capital SCR, S.A.	3CC Atlantic Bond Fund, Fundo de Investimento Alternativo Aberto de Obrigações - Categoria CD
 fim:2249	3 Comma Capital SCR, S.A.	3CC Atlantic Bond Fund, Fundo de Investimento Alternativo Aberto de Obrigações - Categoria D
-fim:2249	3 Comma Capital SCR, S.A.	3CC Atlantic Bond Fund, Fundo de Investimento Alternativo Aberto de Obrigações - Categoria EA
-fim:2249	3 Comma Capital SCR, S.A.	3CC Atlantic Bond Fund, Fundo de Investimento Alternativo Aberto de Obrigações - Categoria ED
 fim:2249	3 Comma Capital SCR, S.A.	3CC Atlantic Bond Fund, Fundo de Investimento Alternativo Aberto de Obrigações - Categoria Z
-fim:2273	ActiveCap - Capital Partners SCR, S.A.	ActiveCap Corporate Bond, Fundo de Investimento Alternativo Mobiliário Aberto de Obrigações - Categoria A
-fim:2273	ActiveCap - Capital Partners SCR, S.A.	ActiveCap Corporate Bond, Fundo de Investimento Alternativo Mobiliário Aberto de Obrigações - Categoria B
-fim:2273	ActiveCap - Capital Partners SCR, S.A.	ActiveCap Corporate Bond, Fundo de Investimento Alternativo Mobiliário Aberto de Obrigações - Categoria C
 fim:2338	Haitong Global Asset Management, SGOIC S.A.	Haitong Aggressive Fund - Subfundo de Investimento Mobiliário Aberto em Ações - Categoria A
 fim:2338	Haitong Global Asset Management, SGOIC S.A.	Haitong Aggressive Fund - Subfundo de Investimento Mobiliário Aberto em Ações - Categoria B
 fim:2338	Haitong Global Asset Management, SGOIC S.A.	Haitong Aggressive Fund - Subfundo de Investimento Mobiliário Aberto em Ações - Categoria C
