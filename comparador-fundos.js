@@ -19,7 +19,6 @@
   var DIFF_MAX = 0.3; // diferença máxima (p.p.) entre a rentabilidade do último ano civil pelas cotações e a da CMVM
   var SERIES_COLORS = ['#FD8D2B', '#2970FF', '#875BF7'];
   var MAX_SELECT = 3;
-  var PAGE = (window.matchMedia && window.matchMedia('(max-width: 640px)').matches) ? 10 : 20;
   var NA = '<span style="color:#96A0B0">-</span>';
   var SVG = { chevron: '<svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/></svg>', empty: '<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M0 19.2C0 12.4794 0 9.11905 1.30792 6.55211C2.4584 4.29417 4.29417 2.4584 6.55211 1.30792C9.11905 0 12.4794 0 19.2 0H28.8C35.5206 0 38.8809 0 41.4479 1.30792C43.7058 2.4584 45.5416 4.29417 46.6921 6.55211C48 9.11905 48 12.4794 48 19.2V28.8C48 35.5206 48 38.8809 46.6921 41.4479C45.5416 43.7058 43.7058 45.5416 41.4479 46.6921C38.8809 48 35.5206 48 28.8 48H19.2C12.4794 48 9.11905 48 6.55211 46.6921C4.29417 45.5416 2.4584 43.7058 1.30792 41.4479C0 38.8809 0 35.5206 0 28.8V19.2Z" fill="#F2F4F7"/> <path d="M28.2 33H18.9314C18.3256 33 18.0226 33 17.8824 32.8802C17.7607 32.7763 17.6961 32.6203 17.7086 32.4608C17.7231 32.2769 17.9373 32.0627 18.3657 31.6343L26.8686 23.1314C27.2646 22.7354 27.4627 22.5373 27.691 22.4632C27.8918 22.3979 28.1082 22.3979 28.309 22.4632C28.5373 22.5373 28.7354 22.7354 29.1314 23.1314L33 27V28.2M28.2 33C29.8802 33 30.7202 33 31.362 32.673C31.9265 32.3854 32.3854 31.9265 32.673 31.362C33 30.7202 33 29.8802 33 28.2M28.2 33H19.8C18.1198 33 17.2798 33 16.638 32.673C16.0735 32.3854 15.6146 31.9265 15.327 31.362C15 30.7202 15 29.8802 15 28.2V19.8C15 18.1198 15 17.2798 15.327 16.638C15.6146 16.0735 16.0735 15.6146 16.638 15.327C17.2798 15 18.1198 15 19.8 15H28.2C29.8802 15 30.7202 15 31.362 15.327C31.9265 15.6146 32.3854 16.0735 32.673 16.638C33 17.2798 33 18.1198 33 19.8V28.2M22.5 20.5C22.5 21.6046 21.6046 22.5 20.5 22.5C19.3954 22.5 18.5 21.6046 18.5 20.5C18.5 19.3954 19.3954 18.5 20.5 18.5C21.6046 18.5 22.5 19.3954 22.5 20.5Z" stroke="#CED5DF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/> </svg>', check: '<svg width="18" height="18" viewBox="0 0 20 20" fill="none"> <circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="1.5"/> <path d="M6 10.5l2.8 2.8L14.5 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/> </svg>', swipe: '<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M9 4l4 4-4 4M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>' };
   var INFO_SVG = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">'
@@ -63,7 +62,7 @@
 
   var DATA = null, LOAD_ERROR = null, chart = null;
   var state = { type: 'fim', selected: [null, null, null], committed: false,
-    q: '', manager: '', ftype: '', risk: '', sort: 'name', dir: 1, shown: PAGE, open: {}, chartMode: null, period: 'max' };
+    chartMode: null, period: 'max' };
   var sel = { activeSlot: -1, query: '', highlightIdx: 0 };
 
   // ---------- helpers ----------
@@ -263,23 +262,6 @@
     + '<div class="lpc-swipe-pipes" id="lfc-risk-pipes" aria-hidden="true"></div></div>'
     + '<div class="lpc-swipe-hint" aria-hidden="true">' + SVG.swipe + 'Desliza para ver todos os fundos</div>'
     + '<p class="lpc-risk-footnote" id="lfc-risk-note"></p></div>'
-    + '</div>'
-    + '<div class="lpc-card lfc-list-card" id="lfc-list-card" style="display:none"><div class="lfc-list-head"><div class="lpc-section-title" id="lfc-list-title">Todos os fundos</div>'
-    + '<span class="lpc-counter" id="lfc-list-count"></span></div>'
-    + '<div class="lfc-filters">'
-    + '<input type="search" class="lfc-input" id="lfc-q" placeholder="Pesquisar fundo ou gestora" aria-label="Pesquisar fundo ou gestora" autocomplete="off">'
-    + '<select class="lfc-input" id="lfc-manager" aria-label="Sociedade gestora"></select>'
-    + '<select class="lfc-input" id="lfc-ftype" aria-label="Tipo de fundo"></select>'
-    + '<select class="lfc-input" id="lfc-risk" aria-label="Classe de risco"></select>'
-    + '<select class="lfc-input lfc-sort-m" id="lfc-sort-m" aria-label="Ordenar por">'
-    + '<option value="name:1">Ordenar: nome</option><option value="tec:1">Ordenar: menor TEC</option><option value="risk:1">Ordenar: menor risco</option>'
-    + '<option value="ytd:-1">Ordenar: maior rentabilidade YTD</option><option value="r1:-1">Ordenar: maior rentabilidade 1 ano</option>'
-    + '<option value="r3:-1">Ordenar: maior rentabilidade 3 anos</option><option value="r5:-1">Ordenar: maior rentabilidade 5 anos</option>'
-    + '<option value="r10:-1">Ordenar: maior rentabilidade 10 anos</option></select>'
-    + '</div>'
-    + '<p class="lfc-list-note" id="lfc-list-note"></p>'
-    + '<div class="lfc-list-wrap" data-lenis-prevent><table class="lfc-list"><thead><tr id="lfc-list-headrow"></tr></thead><tbody id="lfc-list-body"></tbody></table></div>'
-    + '<div class="lfc-more-row"><button type="button" class="lfc-more" id="lfc-more" style="display:none">Mostrar mais fundos</button></div>'
     + '</div>'
     + '<div class="lpc-footer-updated" id="lfc-updated"><span class="lpc-updated-check" aria-hidden="true">' + SVG.check + '</span>'
     + '<span id="lfc-updated-text">A carregar dados...</span></div>'
@@ -602,106 +584,6 @@
     }).join('');
   }
 
-  // ---------- lista ----------
-  var COLS = [
-    { key: 'name', label: 'Fundo' },
-    { key: 'risk', label: 'Risco', tip: TIP_RISK, numeric: true },
-    { key: 'tec', label: 'TEC', tip: TIP_TEC, numeric: true },
-    { key: 'ytd', label: 'YTD', numeric: true },
-    { key: 'r1', label: '1 ano', numeric: true },
-    { key: 'r3', label: '3 anos', numeric: true },
-    { key: 'r5', label: '5 anos', numeric: true },
-    { key: 'r10', label: '10 anos', numeric: true }
-  ];
-  function fillSelect(id, first, values, labelFn, current) {
-    el(id).innerHTML = '<option value="">' + first + '</option>' + values.map(function (v) {
-      return '<option value="' + esc(v) + '"' + (String(v) === String(current) ? ' selected' : '') + '>' + esc(labelFn ? labelFn(v) : v) + '</option>';
-    }).join('');
-  }
-  function uniq(arr) {
-    var seen = {}, out = [];
-    arr.forEach(function (v) { if (v != null && v !== '' && !seen[v]) { seen[v] = 1; out.push(v); } });
-    return out;
-  }
-  function renderFilters() {
-    var fs = groups().map(function (g) { return g.rep; });
-    fillSelect('lfc-manager', 'Todas as gestoras',
-      uniq(fs.map(function (f) { return f.manager; })).sort(function (a, b) { return a.localeCompare(b, 'pt'); }), shortManager, state.manager);
-    fillSelect('lfc-ftype', 'Todos os tipos',
-      uniq(fs.map(function (f) { return typeLabel(f.type); })).sort(function (a, b) { return a.localeCompare(b, 'pt'); }), null, state.ftype);
-    fillSelect('lfc-risk', 'Todas as classes de risco',
-      uniq(fs.map(function (f) { return f.risk; })).sort(function (a, b) { return a - b; }), function (v) { return 'Risco ' + v + '/7'; }, state.risk);
-    el('lfc-manager').style.display = fs.some(function (f) { return f.manager; }) ? '' : 'none';
-  }
-  function filteredList() {
-    var q = norm(state.q).trim();
-    var out = groups().filter(function (g) {
-      var f = g.rep;
-      if (q && norm(g.name).indexOf(q) === -1 && norm(g.full).indexOf(q) === -1 && norm(f.manager).indexOf(q) === -1) return false;
-      if (state.manager && f.manager !== state.manager) return false;
-      if (state.ftype && typeLabel(f.type) !== state.ftype) return false;
-      if (state.risk && String(f.risk) !== String(state.risk)) return false;
-      return true;
-    });
-    var k = state.sort, d = state.dir;
-    out.sort(function (a, b) {
-      if (k === 'name') return d * a.name.localeCompare(b.name, 'pt');
-      var x = a.rep[k], y = b.rep[k];
-      if (x == null && y == null) return a.name.localeCompare(b.name, 'pt');
-      if (x == null) return 1;   // sem valor fica sempre no fim
-      if (y == null) return -1;
-      return d * (x - y) || a.name.localeCompare(b.name, 'pt');
-    });
-    return out;
-  }
-  function rowHtml(f, g, isSub, ids, full) {
-    var on = ids.indexOf(f.id) !== -1, extra = g.cats.length - 1, open = !!state.open[g.key];
-    var mt = f.closed ? 'fechada a novas subscrições' : (minText(f) ? 'mín. ' + minText(f) : '');
-    var sub = [shortManager(f.manager), typeLabel(f.type), f._cat, mt, f.rend === 'Distribui' ? 'distribui rendimentos' : ''].filter(Boolean).map(esc).join(' · ');
-    var dif = difLink(f, 'DIF');
-    var name = isSub
-      ? '<span class="lfc-fund-name">' + esc(f._cat || label(f)) + '</span>' + (mt ? '<span class="lfc-fund-sub">' + esc(mt) + '</span>' : '')
-      : '<span class="lfc-fund-name" title="' + esc(g.full) + '">' + esc(g.name) + '</span><span class="lfc-fund-sub">' + sub
-        + (dif !== NA ? ' · ' + dif : '') + '</span>'
-        + (extra > 0 ? '<button type="button" class="lfc-cats" data-group="' + esc(g.key) + '" aria-expanded="' + open + '">'
-          + (open ? 'Esconder ' : 'Ver ') + (extra === 1 ? 'outra categoria' : 'outras ' + extra + ' categorias') + '</button>' : '');
-    return '<tr' + (isSub ? ' class="lfc-sub"' : '') + '><td class="lfc-name" data-label="Fundo">' + name + '</td>'
-      + '<td class="is-num" data-label="Risco">' + (f.risk ? f.risk + '/7' : NA) + '</td>'
-      + '<td class="is-num" data-label="TEC">' + plainPct(f.tec) + '</td>'
-      + ['ytd', 'r1', 'r3', 'r5', 'r10'].map(function (k, i) {
-        return '<td class="is-num" data-label="' + ['YTD', '1 ano', '3 anos', '5 anos', '10 anos'][i] + '">' + pct(f[k]) + '</td>';
-      }).join('')
-      + '<td class="lfc-action"><button type="button" class="lfc-add' + (on ? ' is-on' : '') + '" data-id="' + esc(f.id) + '"'
-      + (!on && full ? ' disabled title="Já tens 3 fundos escolhidos"' : '') + '>' + (on ? 'Remover' : 'Comparar') + '</button></td></tr>';
-  }
-  function renderList() {
-    el('lfc-list-title').textContent = 'Todos os ' + TYPE_NAMES[state.type].toLowerCase();
-    el('lfc-list-headrow').innerHTML = COLS.map(function (c) {
-      var active = state.sort === c.key;
-      return '<th class="' + (c.numeric ? 'is-num' : '') + '" aria-sort="' + (active ? (state.dir > 0 ? 'ascending' : 'descending') : 'none') + '">'
-        + '<button type="button" class="lfc-sort' + (active ? ' is-active' : '') + '" data-sort="' + c.key + '">' + c.label
-        + '<span class="lfc-sort-arrow" aria-hidden="true">' + (active ? (state.dir > 0 ? '↑' : '↓') : '') + '</span></button></th>';
-    }).join('') + '<th><span class="lfc-sr">Comparar</span></th>';
-    if (!DATA) {
-      el('lfc-list-body').innerHTML = '<tr><td class="lfc-empty" colspan="' + (COLS.length + 1) + '">'
-        + (LOAD_ERROR ? 'Não foi possível carregar os dados. Tenta novamente mais tarde.' : 'A carregar dados...') + '</td></tr>';
-      el('lfc-more').style.display = 'none'; el('lfc-list-count').textContent = ''; return;
-    }
-    el('lfc-list-note').textContent = 'YTD: desde 1 de janeiro de ' + (lastYear() + 1) + '. 1, 3, 5 e 10 anos: rentabilidade anualizada em anos civis completos, até 31/12/' + lastYear() + '.';
-    var list = filteredList(), ids = selectedIds(), full = ids.length >= MAX_SELECT;
-    el('lfc-list-count').textContent = list.length + (list.length === 1 ? ' fundo' : ' fundos');
-    if (!list.length) {
-      el('lfc-list-body').innerHTML = '<tr><td class="lfc-empty" colspan="' + (COLS.length + 1) + '">Nenhum fundo corresponde aos filtros.</td></tr>';
-    } else {
-      el('lfc-list-body').innerHTML = list.slice(0, state.shown).map(function (g) {
-        var html = rowHtml(g.rep, g, false, ids, full);
-        if (state.open[g.key]) html += g.cats.slice(1).map(function (c) { return rowHtml(c, g, true, ids, full); }).join('');
-        return html;
-      }).join('');
-    }
-    el('lfc-more').style.display = list.length > state.shown ? '' : 'none';
-  }
-
   function renderFooter() {
     var t = el('lfc-updated-text');
     if (!DATA) { t.textContent = LOAD_ERROR ? 'Não foi possível carregar os dados.' : 'A carregar dados...'; return; }
@@ -727,20 +609,15 @@
     var show = state.committed && pairs().length > 0;
     el('lfc-empty-state').style.display = show ? 'none' : '';
     el('lfc-results').style.display = show ? '' : 'none';
-    // a lista completa só aparece depois do primeiro "Calcular" (e mantém-se enquanto o utilizador ajusta a seleção)
-    if (show) state.revealed = true;
-    el('lfc-list-card').style.display = (state.revealed && DATA) ? '' : 'none';
     placeBanner(show);
     if (show) { renderCompare(); renderRisk(); renderChart(); }
-    renderList(); renderFooter();
+    renderFooter();
   }
   function setType(t) {
     if (!TYPE_NAMES[t] || t === state.type) return;
-    state.type = t; state.selected = [null, null, null]; state.committed = false; state.revealed = false; state.chartMode = null; state.period = 'max';
-    state.q = ''; state.manager = ''; state.ftype = ''; state.risk = ''; state.sort = 'name'; state.dir = 1; state.shown = PAGE; state.open = {};
-    el('lfc-q').value = ''; el('lfc-sort-m').value = 'name:1';
+    state.type = t; state.selected = [null, null, null]; state.committed = false; state.chartMode = null; state.period = 'max';
     root.querySelectorAll('#lfc-type-tabs .lpc-tab').forEach(function (b) { b.classList.toggle('is-active', b.dataset.type === t); });
-    renderFilters(); renderAll();
+    renderAll();
   }
 
   // ---------- eventos ----------
@@ -774,32 +651,6 @@
   el('lfc-period-tabs').addEventListener('click', function (e) {
     var b = e.target.closest('.lpc-tab'); if (!b || b.dataset.period === state.period) return;
     state.period = b.dataset.period; renderChart();
-  });
-  el('lfc-q').addEventListener('input', function (e) { state.q = e.target.value; state.shown = PAGE; renderList(); });
-  [['lfc-manager', 'manager'], ['lfc-ftype', 'ftype'], ['lfc-risk', 'risk']].forEach(function (p) {
-    el(p[0]).addEventListener('change', function (e) { state[p[1]] = e.target.value; state.shown = PAGE; renderList(); });
-  });
-  el('lfc-sort-m').addEventListener('change', function (e) {
-    var p = e.target.value.split(':'); state.sort = p[0]; state.dir = parseInt(p[1], 10); state.shown = PAGE; renderList();
-  });
-  el('lfc-more').addEventListener('click', function () { state.shown += PAGE; renderList(); });
-  el('lfc-list-headrow').addEventListener('click', function (e) {
-    if (e.target.closest('.lpc-info-icon')) return;
-    var b = e.target.closest('.lfc-sort'); if (!b) return;
-    var k = b.dataset.sort;
-    if (state.sort === k) state.dir = -state.dir;
-    else { state.sort = k; state.dir = (k === 'name' || k === 'risk' || k === 'tec') ? 1 : -1; }
-    state.shown = PAGE; renderList();
-  });
-  el('lfc-list-body').addEventListener('click', function (e) {
-    var c = e.target.closest('.lfc-cats');
-    if (c) { state.open[c.dataset.group] = !state.open[c.dataset.group]; renderList(); return; }
-    var b = e.target.closest('.lfc-add'); if (!b || b.disabled) return;
-    var id = b.dataset.id, i = state.selected.indexOf(id);
-    if (i !== -1) { clearSlot(i); return; }
-    var free = state.selected.indexOf(null);
-    if (free === -1) return;
-    state.selected[free] = id; state.committed = false; renderAll();
   });
 
   // tooltips (igual ao comparador de PPR)
@@ -852,7 +703,7 @@
     var ids = (p.get('fundos') || '').split(',').filter(function (id) { return id && byId(id) && !byId(id).reserved; }).slice(0, MAX_SELECT);
     if (ids.length) { state.selected = [ids[0] || null, ids[1] || null, ids[2] || null]; state.committed = true; }
   }
-  renderFilters(); renderAll();
+  renderAll();
   var bust = Math.floor(Date.now() / 3600000);
   // 3 tentativas: duas no GitHub Pages e a última numa cópia no jsDelivr (falhas de rede pontuais)
   var MIRROR = 'https://cdn.jsdelivr.net/gh/franklinsilvapt-arch/ppr-comparator@main/';
@@ -881,7 +732,7 @@
       });
       DATA = d; buildGroups();
       root.querySelector('[data-type="fii"]').style.display = (d.types.fii && d.types.fii.funds && d.types.fii.funds.length) ? '' : 'none';
-      applyUrlParams(); renderFilters(); renderAll();
+      applyUrlParams(); renderAll();
     })
     .catch(function (e) { LOAD_ERROR = String(e && e.message || e); renderAll(); });
 })();
