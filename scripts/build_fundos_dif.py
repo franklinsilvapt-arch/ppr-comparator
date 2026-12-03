@@ -97,7 +97,7 @@ for t, block in data["types"].items():
     for f in block["funds"]:
         rec = by_fund.get(str(f["num_fun"]))
         if rec and f["id"] in out:
-            for k in ("prazo", "resgate", "rend", "sub", "res"):
+            for k in ("prazo", "resgate", "rend", "sub", "res", "min", "unit"):
                 if k in rec:
                     out[f["id"]][k] = rec[k]
 for i, rec in manual.items():
