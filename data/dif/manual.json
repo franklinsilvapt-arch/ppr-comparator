@@ -553,6 +553,42 @@
    "min": null,
    "unit": null,
    "fonte": "DIF na CMVM: classe B = PTYSBCHM0020, sem mínimo indicado"
+  },
+  "3201": {
+   "min": 10000,
+   "unit": "EUR",
+   "isin": "PTMNSKHE0012",
+   "fonte": "Página do fundo no site da BlueCrow: https://www.bluecrowcapital.com/pt/fundos-em-subscricao/global-discovery-fund/210/"
+  },
+  "3202": {
+   "min": 1000,
+   "unit": "EUR",
+   "isin": "PTBLWWHM0009",
+   "fonte": "Página do fundo no site da BlueCrow: https://www.bluecrowcapital.com/pt/fundos-em-subscricao/global-listed-property-fund/212/"
+  },
+  "1512": {
+   "min": 10000,
+   "unit": "EUR",
+   "isin": "PTBLW2HM0005",
+   "fonte": "Página do fundo no site da BlueCrow: https://www.bluecrowcapital.com/pt/fundos-em-subscricao/portugal-select-fund/287/"
+  },
+  "1513": {
+   "min": 50000,
+   "unit": "EUR",
+   "isin": "PTBLW3HM0004",
+   "fonte": "Página do fundo no site da BlueCrow: https://www.bluecrowcapital.com/pt/fundos-em-subscricao/portugal-select-fund/287/"
+  },
+  "1514": {
+   "min": 10000,
+   "unit": "EUR",
+   "isin": "PTBLWYHM0015",
+   "fonte": "Página do fundo no site da BlueCrow: https://www.bluecrowcapital.com/pt/fundos-em-subscricao/portugal-short-term-fund/286/"
+  },
+  "1515": {
+   "min": 50000,
+   "unit": "EUR",
+   "isin": "PTBLWZHM0006",
+   "fonte": "Página do fundo no site da BlueCrow: https://www.bluecrowcapital.com/pt/fundos-em-subscricao/portugal-short-term-fund/286/"
   }
  },
  "_nota_by_fund": "by_fund: valores por NUM_FUN, iguais para todas as categorias do fundo. prazo = período de detenção recomendado no DIF; resgate = dias de pré-aviso ou de pagamento do resgate indicados no DIF. Um valor em funds (por categoria) tem prioridade. rend = política de rendimentos lida no DIF (Distribui ou Acumula); fica vazio quando o DIF não é claro ou as categorias diferem.",
