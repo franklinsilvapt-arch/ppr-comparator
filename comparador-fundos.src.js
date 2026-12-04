@@ -305,7 +305,7 @@
     + '<div class="lpc-chart-note" id="lfc-chart-note"></div></div>'
     + '<div class="lpc-card" id="lfc-compare-card"><div class="lpc-section-title" style="margin-bottom: 24px;">Comparação detalhada</div>'
     + '<div class="lpc-table-scroll"><div class="lpc-table-wrap"><table class="lpc-table" id="lfc-compare-table">'
-    + '<thead><tr id="lfc-compare-head"></tr></thead><tbody id="lfc-compare-body"></tbody></table></div>'
+    + '<thead><tr id="lfc-compare-head"></tr><tr id="lfc-compare-cats" class="lfc-cats-row" style="display:none"></tr></thead><tbody id="lfc-compare-body"></tbody></table></div>'
     + '<div class="lpc-swipe-pipes" id="lfc-compare-pipes" aria-hidden="true"></div></div>'
     + '<div class="lpc-swipe-hint" aria-hidden="true">' + SVG.swipe + 'Desliza para ver todos os fundos</div>'
     + '<p class="lpc-risk-footnote" id="lfc-compare-note"></p></div>'
@@ -852,17 +852,25 @@
     var t = shortCat(c._cat) || 'Categoria única', m = minText(c);
     return t + (c.tec != null ? ' · TEC ' + num(c.tec) + '%' : '') + (m ? ' · mín. ' + m : '');
   }
-  function headHtml(ps, cats) {
+  function headHtml(ps) {
+    return '<th></th>' + ps.map(function (p) {
+      return '<th class="lpc-fund-col"><div class="lpc-fund-col-inner"><span class="lpc-fund-pipe" style="background:' + SERIES_COLORS[p.slot] + '"></span>'
+        + '<div class="lpc-fund-col-text"><span class="lpc-fund-manager">' + esc(shortManager(p.fund.manager)) + '</span>'
+        + '<span class="lpc-fund-name" title="' + esc(p.fund.name) + '">' + esc(label(p.fund)) + '</span></div></div></th>';
+    }).join('');
+  }
+  // Linha própria para as listas de categorias, para ficarem alinhadas entre fundos
+  // mesmo quando um nome ocupa duas linhas e outro só uma. Vazia se nenhum fundo tem várias.
+  function catsHtml(ps) {
+    if (!ps.some(function (p) { var g = p.fund._group; return g && g.cats.length > 1; })) return '';
     return '<th></th>' + ps.map(function (p) {
       var g = p.fund._group, pick = '';
-      if (cats && g && g.cats.length > 1) {
+      if (g && g.cats.length > 1) {
         pick = '<select class="lfc-cat-select" data-slot="' + p.slot + '" aria-label="Categoria de ' + esc(g.name) + '">'
           + g.cats.map(function (c) { return '<option value="' + esc(c.id) + '"' + (c.id === p.fund.id ? ' selected' : '') + '>' + esc(catOption(c)) + '</option>'; }).join('')
           + '</select>';
       }
-      return '<th class="lpc-fund-col"><div class="lpc-fund-col-inner"><span class="lpc-fund-pipe" style="background:' + SERIES_COLORS[p.slot] + '"></span>'
-        + '<div class="lpc-fund-col-text"><span class="lpc-fund-manager">' + esc(shortManager(p.fund.manager)) + '</span>'
-        + '<span class="lpc-fund-name" title="' + esc(p.fund.name) + '">' + esc(label(p.fund)) + '</span>' + pick + '</div></div></th>';
+      return '<th class="lpc-fund-col lfc-cat-cell">' + pick + '</th>';
     }).join('');
   }
   // Data de início: data de constituição do documento do fundo (manual.json) ou, na falta
@@ -957,7 +965,10 @@
   }
   function renderCompare() {
     var ps = pairs();
-    el('lfc-compare-head').innerHTML = headHtml(ps, true);
+    el('lfc-compare-head').innerHTML = headHtml(ps);
+    var cats = catsHtml(ps), catsRow = el('lfc-compare-cats');
+    catsRow.innerHTML = cats; catsRow.style.display = cats ? '' : 'none';
+    el('lfc-compare-head').classList.toggle('lfc-with-cats', !!cats);
     var rows = [
       { label: 'Tipo de fundo', f: function (f) { return esc(typeLabel(f.type)) || NA; } },
       { label: 'TEC (custo anual)', tip: TIP_TEC, f: function (f) { return plainPct(f.tec); }, v: function (f) { return f.tec; }, best: 'min' },
@@ -1133,7 +1144,7 @@
     state.chartMode = b.dataset.mode; renderChart();
   });
   // escolher outra categoria do mesmo fundo (por exemplo, a de comissões mais baixas a que tens acesso)
-  el('lfc-compare-head').addEventListener('change', function (e) {
+  el('lfc-compare-cats').addEventListener('change', function (e) {
     var s = e.target.closest('.lfc-cat-select'); if (!s) return;
     state.selected[parseInt(s.dataset.slot, 10)] = s.value; renderAll();
   });

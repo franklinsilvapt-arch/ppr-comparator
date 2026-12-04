@@ -1800,9 +1800,11 @@
 #lf-fc-calc .lpc-chart-title-row { display: flex; align-items: center; gap: var(--spacing-xl); }
 
 /* Escolha da categoria do fundo na comparação detalhada */
+#lf-fc-calc .lpc-table thead tr.lfc-with-cats th { padding-bottom: 4px; }
+#lf-fc-calc .lpc-table thead tr.lfc-cats-row th { padding-top: 0; }
 #lf-fc-calc .lfc-cat-select {
   display: block;
-  margin-top: var(--spacing-xs, 4px);
+  margin: 0;
   width: 100%;
   max-width: 100%;
   text-overflow: ellipsis;
