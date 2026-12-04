@@ -468,34 +468,46 @@
   "1720": {
    "min": 250000,
    "unit": "EUR",
-   "fonte": "Página do fundo no site da Optimize: https://optimize.pt/fundos-investimento/disruption-fund/"
+   "fonte": "Página do fundo no site da Optimize: https://optimize.pt/fundos-investimento/disruption-fund/",
+   "isin": "PTOPZPHM0006",
+   "fonte_isin": "Ficha mensal da Optimize de 28/02/2026 (https://optimize.pt/wp-content/uploads/2025/04/Fact_Sheet_Disruption_pt-20260228.pdf) e anúncio da Euronext Securities Porto (https://www.euronext.com/en/post-trade/es-porto/notices/210925): categoria Institucional"
   },
   "1721": {
    "min": 5000,
    "unit": "EUR",
-   "fonte": "Página do fundo no site da Optimize: https://optimize.pt/fundos-investimento/disruption-fund/"
+   "fonte": "Página do fundo no site da Optimize: https://optimize.pt/fundos-investimento/disruption-fund/",
+   "isin": "PTOPZTHM0002",
+   "fonte_isin": "Ficha mensal da Optimize de 28/02/2026 (https://optimize.pt/wp-content/uploads/2025/04/Fact_Sheet_Disruption_pt-20260228.pdf) e anúncio da Euronext Securities Porto (https://www.euronext.com/en/post-trade/es-porto/notices/210925): categoria Standard"
   },
   "1722": {
    "min": 10000,
    "unit": "EUR",
-   "fonte": "Página do fundo no site da Optimize: https://optimize.pt/lfo/rise-us/"
+   "fonte": "Página do fundo no site da Optimize: https://optimize.pt/lfo/rise-us/",
+   "isin": "PTOPZRHM0012",
+   "fonte_isin": "Anúncio da Euronext Securities Porto (https://www.euronext.com/en/post-trade/es-porto/notices/210925): categoria Discount"
   },
   "1723": {
    "min": 500000,
    "unit": "EUR",
-   "fonte": "Página do fundo no site da Optimize: https://optimize.pt/lfo/rise-us/"
+   "fonte": "Página do fundo no site da Optimize: https://optimize.pt/lfo/rise-us/",
+   "isin": "PTOPZOHM0015",
+   "fonte_isin": "Anúncio da Euronext Securities Porto (https://www.euronext.com/en/post-trade/es-porto/notices/210925): categoria Institucional"
   },
   "1724": {
    "min": 1000,
    "unit": "EUR",
-   "fonte": "Página do fundo no site da Optimize: https://optimize.pt/lfo/rise-us/"
+   "fonte": "Página do fundo no site da Optimize: https://optimize.pt/lfo/rise-us/",
+   "isin": "PTOPZSHM0011",
+   "fonte_isin": "Anúncio da Euronext Securities Porto (https://www.euronext.com/en/post-trade/es-porto/notices/210925): categoria Standard"
   },
   "1725": {
    "min": 1000,
    "unit": "EUR",
    "fonte": "Página do fundo no site da Optimize: https://optimize.pt/fundos-investimento/portugal-golden-opportunities/",
    "sub": 1,
-   "res": 0
+   "res": 0,
+   "isin": "PTOPZFHM0016",
+   "fonte_isin": "DIF na CMVM (lido a 04/12/2026): compartimento Optimize Portugal 80"
   },
   "1837": {
    "min": 100000,
