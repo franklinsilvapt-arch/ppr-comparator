@@ -29,7 +29,9 @@
    "min": 100,
    "unit": "EUR",
    "resgate": "Bimestral, com pré-aviso de 2 meses",
-   "fonte": "DIF"
+   "fonte": "DIF",
+   "res_rhp": 0.25,
+   "fonte_res_rhp": "DIF na CMVM (lido a 04/12/2026), quadro \"Composição dos custos\": Categoria A: 1,75% após 1 ano e 0,25% após 3 anos, que é o prazo recomendado"
   },
   "1557": {
    "closed": true,
@@ -1361,7 +1363,9 @@
   },
   "363": {
    "prazo": "5 anos",
-   "rend": "Acumula"
+   "rend": "Acumula",
+   "res_rhp": 0,
+   "fonte_res_rhp": "Prospeto de 13/05/2026 (https://www.interfundos.pt/Documents/Fundos/Prospeto-AF-PORTFOLIO-IMOBILIARIO.pdf): comissão de resgate de 0% a partir do 5.º ano; prazo recomendado de 5 anos e 1 dia"
   },
   "374": {
    "prazo": "5 anos",
@@ -1455,7 +1459,9 @@
    "sub": 0.0,
    "res": 0.25,
    "inicio": "2000-12-22",
-   "fonte_inicio": "DIF na CMVM (lido a 03/12/2026)"
+   "fonte_inicio": "DIF na CMVM (lido a 03/12/2026)",
+   "res_rhp": 0,
+   "fonte_res_rhp": "DIF na CMVM (lido a 04/12/2026), quadro \"Composição dos custos\": 0,25% até 730 dias e 0% a partir de 731 dias; prazo recomendado de 4 anos"
   },
   "574": {
    "prazo": "5 anos",
@@ -1549,7 +1555,9 @@
   "789": {
    "prazo": "3 anos",
    "inicio": "2005-07-15",
-   "fonte_inicio": "DIF na CMVM (lido a 03/12/2026)"
+   "fonte_inicio": "DIF na CMVM (lido a 03/12/2026)",
+   "res_rhp": 0,
+   "fonte_res_rhp": "DIF na CMVM (lido a 04/12/2026), quadro \"Composição dos custos\": 1,0% só \"se não mantiver o seu investimento até 1095 dias\"; prazo recomendado de 3 anos"
   },
   "805": {
    "rend": "Acumula",
@@ -1633,7 +1641,9 @@
   },
   "1221": {
    "prazo": "5 anos",
-   "rend": "Distribui"
+   "rend": "Distribui",
+   "res_rhp": 0.5,
+   "fonte_res_rhp": "DIF na CMVM (lido a 04/12/2026), quadro \"Composição dos custos\": 0,5% entre 4 anos e um dia e 5 anos, 0% acima de 5 anos; prazo recomendado de 5 anos"
   },
   "1226": {
    "rend": "Acumula",
@@ -1845,7 +1855,9 @@
    "inicio": "2020-08-28",
    "fonte_inicio": "DIF na CMVM (lido a 03/12/2026)",
    "rend": "Acumula",
-   "fonte_rend": "DIF na CMVM (lido a 03/12/2026)"
+   "fonte_rend": "DIF na CMVM (lido a 03/12/2026)",
+   "res_rhp": 0,
+   "fonte_res_rhp": "DIF na CMVM (lido a 04/12/2026), quadro \"Composição dos custos\": 1,0% só \"se não mantiver o seu investimento até 1095 dias\"; prazo recomendado de 3 anos"
   },
   "1638": {
    "prazo": "90 dias",
@@ -1858,11 +1870,15 @@
   },
   "1643": {
    "prazo": "3 anos",
-   "rend": "Acumula"
+   "rend": "Acumula",
+   "res_rhp": 0,
+   "fonte_res_rhp": "DIF na CMVM (lido a 04/12/2026), quadro \"Composição dos custos\": 0,5% até ao 2.º ano e 0% nos anos seguintes; prazo recomendado de 3 anos"
   },
   "1644": {
    "prazo": "3 anos",
-   "rend": "Acumula"
+   "rend": "Acumula",
+   "res_rhp": 0,
+   "fonte_res_rhp": "DIF na CMVM (lido a 04/12/2026), quadro \"Composição dos custos\": 1% no 1.º ano, 0,5% no 2.º e 0% nos anos seguintes; prazo recomendado de 3 anos"
   },
   "1719": {
    "prazo": "3 anos",
@@ -1875,12 +1891,16 @@
   },
   "1731": {
    "prazo": "3 anos",
-   "rend": "Acumula"
+   "rend": "Acumula",
+   "res_rhp": 0,
+   "fonte_res_rhp": "DIF na CMVM (lido a 04/12/2026), quadro \"Composição dos custos\": 0,50% só até 90 dias após a subscrição"
   },
   "1737": {
    "prazo": "5 anos",
    "sub": 0.0,
-   "res": 1.0
+   "res": 1.0,
+   "res_rhp": 0,
+   "fonte_res_rhp": "DIF na CMVM (lido a 04/12/2026), quadro \"Composição dos custos\": 1% só para unidades detidas há menos de 1 ano"
   },
   "1771": {
    "prazo": "5 anos",
@@ -1943,7 +1963,9 @@
    "sub": 0.0,
    "res": 5.0,
    "inicio": "2023-06-01",
-   "fonte_inicio": "DIF na CMVM (lido a 03/12/2026)"
+   "fonte_inicio": "DIF na CMVM (lido a 03/12/2026)",
+   "res_rhp": 0,
+   "fonte_res_rhp": "DIF na CMVM (lido a 04/12/2026), quadro \"Composição dos custos\": 3% até 3 anos e meio e 0% na liquidação, que é o fim do prazo recomendado"
   },
   "1974": {
    "prazo": "2 anos",
@@ -1990,7 +2012,9 @@
    "prazo": "3,25 anos",
    "rend": "Distribui",
    "sub": 2.5,
-   "res": 2.5
+   "res": 2.5,
+   "res_rhp": 2.5,
+   "fonte_res_rhp": "DIF na CMVM (lido a 04/12/2026), quadro \"Composição dos custos\": 2,50% do montante resgatado na coluna do prazo recomendado"
   },
   "2092": {
    "prazo": "3 anos",
@@ -2017,7 +2041,9 @@
   "2131": {
    "prazo": "2 anos",
    "res": 1.5,
-   "sub": 1.5
+   "sub": 1.5,
+   "res_rhp": 1.5,
+   "fonte_res_rhp": "DIF na CMVM (lido a 04/12/2026), quadro \"Composição dos custos\": 1,50% do montante resgatado na coluna do prazo recomendado"
   },
   "2218": {
    "prazo": "5 anos",
@@ -2030,16 +2056,22 @@
   "2238": {
    "prazo": "2 anos",
    "res": 1.5,
-   "sub": 1.5
+   "sub": 1.5,
+   "res_rhp": 1.5,
+   "fonte_res_rhp": "DIF na CMVM (lido a 04/12/2026), quadro \"Composição dos custos\": 1,50% do montante resgatado na coluna do prazo recomendado"
   },
   "2245": {
    "prazo": "2 anos",
    "res": 1.5,
-   "sub": 1.5
+   "sub": 1.5,
+   "res_rhp": 1.5,
+   "fonte_res_rhp": "DIF na CMVM (lido a 04/12/2026), quadro \"Composição dos custos\": 1,50% do montante resgatado na coluna do prazo recomendado"
   },
   "2273": {
    "prazo": "5 anos",
-   "rend": "Acumula"
+   "rend": "Acumula",
+   "res_rhp": 0,
+   "fonte_res_rhp": "DIF na CMVM (lido a 04/12/2026), quadro \"Composição dos custos\": 0% depois de 12 meses após a subscrição; prazo recomendado de 5 anos"
   },
   "2274": {
    "prazo": "3 anos",
@@ -2047,7 +2079,9 @@
   },
   "2294": {
    "prazo": "2 anos",
-   "res": 1.5
+   "res": 1.5,
+   "res_rhp": 1.5,
+   "fonte_res_rhp": "DIF na CMVM (lido a 04/12/2026), quadro \"Composição dos custos\": 1,50% do montante resgatado na coluna do prazo recomendado"
   },
   "2295": {
    "prazo": "2 anos",
@@ -2097,14 +2131,18 @@
    "sub": 5.0,
    "res": 3.5,
    "inicio": "2025-12-23",
-   "fonte_inicio": "DIF na CMVM (lido a 03/12/2026)"
+   "fonte_inicio": "DIF na CMVM (lido a 03/12/2026)",
+   "res_rhp": 0,
+   "fonte_res_rhp": "DIF na CMVM (lido a 04/12/2026), quadro \"Composição dos custos\": 3,50% só em resgates antes do fim do prazo recomendado de 5 anos"
   },
   "2346": {
    "prazo": "5 anos",
    "resgate": "6 dias úteis",
    "rend": "Acumula",
    "sub": 5.0,
-   "res": 3.5
+   "res": 3.5,
+   "res_rhp": 0,
+   "fonte_res_rhp": "DIF na CMVM (lido a 04/12/2026), quadro \"Composição dos custos\": 3,50% só em resgates antes do fim do prazo recomendado de 5 anos"
   },
   "2357": {
    "rend": "Acumula",
@@ -2138,7 +2176,9 @@
    "sub": 0.0,
    "res": 3.0,
    "inicio": "2026-07-22",
-   "fonte_inicio": "Documento único IMGA Obrigações Corporate 2028 (categorias C e R)"
+   "fonte_inicio": "Documento único IMGA Obrigações Corporate 2028 (categorias C e R)",
+   "res_rhp": 0,
+   "fonte_res_rhp": "DIF na CMVM (lido a 04/12/2026), quadro \"Composição dos custos\": 3% até à data de liquidação e 0% na liquidação"
   },
   "2504": {
    "prazo": "3 anos",
@@ -2173,7 +2213,9 @@
    "unit": "EUR",
    "res": 5,
    "rend": "Acumula",
-   "fonte_rend": "DIF na CMVM (lido a 03/12/2026)"
+   "fonte_rend": "DIF na CMVM (lido a 03/12/2026)",
+   "res_rhp": 0,
+   "fonte_res_rhp": "DIF na CMVM (lido a 04/12/2026), quadro \"Composição dos custos\": custos de saída só até 3 anos após a subscrição; prazo recomendado até ao 5.º aniversário"
   },
   "2527": {
    "min": 100000,
@@ -2183,7 +2225,9 @@
   },
   "2249": {
    "inicio": "2025-04-30",
-   "fonte_inicio": "DIF na CMVM (lido a 03/12/2026)"
+   "fonte_inicio": "DIF na CMVM (lido a 03/12/2026)",
+   "res_rhp": 0,
+   "fonte_res_rhp": "DIF na CMVM (lido a 04/12/2026), quadro \"Composição dos custos\": só se aplica a resgates no prazo de 5 anos; prazo recomendado de 5 anos e 1 dia"
   },
   "2026": {
    "rend": "Acumula",
@@ -2196,6 +2240,10 @@
   "2526": {
    "rend": "Acumula",
    "fonte_rend": "DIF na CMVM (lido a 03/12/2026)"
+  },
+  "2108": {
+   "res_rhp": 0,
+   "fonte_res_rhp": "DIF na CMVM (lido a 04/12/2026), quadro \"Composição dos custos\": só se aplica a resgates no prazo de 5 anos e 1 dia, que é o prazo recomendado"
   }
  },
  "_nota_comissoes": "DIF do fundo na CMVM (custos de entrada e de saída), lido a 03/12/2026. Valores máximos. Só entram quando todas as categorias do documento têm o mesmo valor ou quando o ISIN identifica a categoria.",

@@ -1746,7 +1746,7 @@
 /* Linha Acumulada / Anualizada do gráfico (logo a seguir ao título) */
 #lf-fc-calc .lfc-modes-row { margin-top: 0; margin-bottom: var(--spacing-2xl); }
 @media (max-width: 640px) {
-  #lf-fc-calc .lfc-modes-row { flex-direction: row; margin-top: 0; margin-bottom: var(--spacing-2xl); }
+  #lf-fc-calc .lfc-modes-row { margin-top: 0; margin-bottom: var(--spacing-2xl); }
   #lf-fc-calc .lfc-modes-row .lpc-tabs { width: 100%; }
   #lf-fc-calc .lfc-modes-row .lpc-tab { flex: 1 1 0; text-align: center; justify-content: center; }
 }
@@ -1815,4 +1815,16 @@
   border: 1px solid var(--gray-300, #D0D5DD);
   border-radius: 6px;
   cursor: pointer;
+}
+
+/* Frase por cima do gráfico: desde quando se compara e porquê */
+#lf-fc-calc .lfc-chart-since {
+  margin: 0 0 var(--spacing-xl, 16px);
+  padding: var(--spacing-md, 8px) var(--spacing-lg, 12px);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--text-secondary, #3A4454);
+  background: var(--gray-50, #F9FAFB);
+  border-radius: 8px;
+  text-align: left;
 }
