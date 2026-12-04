@@ -105,8 +105,8 @@
 },
 "PTAFIZHE0003": {
 "checked": "2026-12-04",
-"src": "ft",
-"symbol": "29460378"
+"src": "yahoo",
+"symbol": "0P0000OMNA.F"
 },
 "PTARMAME0005": {
 "checked": "2026-12-04",
@@ -117,6 +117,11 @@
 "checked": "2026-12-04",
 "src": "ft",
 "symbol": "1076794045"
+},
+"PTBG2AHM0000": {
+"checked": "2026-12-04",
+"src": "ft",
+"symbol": "729275007"
 },
 "PTBG2CHM0008": {
 "checked": "2026-12-04",
@@ -600,6 +605,35 @@
 "checked": "2026-12-04",
 "src": "ft",
 "symbol": "1104732873"
+},
+"PTOPZFHM0016": {
+"checked": "2026-12-04",
+"src": "none"
+},
+"PTOPZOHM0015": {
+"checked": "2026-12-04",
+"src": "ft",
+"symbol": "681881221"
+},
+"PTOPZPHM0006": {
+"checked": "2026-12-04",
+"src": "yahoo",
+"symbol": "0P0001NA68.F"
+},
+"PTOPZRHM0012": {
+"checked": "2026-12-04",
+"src": "ft",
+"symbol": "681914472"
+},
+"PTOPZSHM0011": {
+"checked": "2026-12-04",
+"src": "ft",
+"symbol": "681886386"
+},
+"PTOPZTHM0002": {
+"checked": "2026-12-04",
+"src": "yahoo",
+"symbol": "0P0001NA69.F"
 },
 "PTOXCVHM0005": {
 "checked": "2026-12-04",
