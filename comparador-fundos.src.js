@@ -301,7 +301,6 @@
     + '<button type="button" class="lpc-tab is-active" data-unit="pct">%</button>'
     + '<button type="button" class="lpc-tab" data-unit="eur">10.000€</button></div></div>'
     + '<div class="lfc-chart-since" id="lfc-chart-since" style="display:none"></div>'
-    + '<div class="lfc-chart-result" id="lfc-chart-result" style="display:none"></div>'
     + '<div class="lpc-chart-canvas-wrap"><canvas id="lfc-chart"></canvas></div>'
     + '<div class="lpc-chart-note" id="lfc-chart-note"></div></div>'
     + '<div class="lpc-card" id="lfc-compare-card"><div class="lpc-section-title" style="margin-bottom: 24px;">Comparação detalhada</div>'
@@ -542,13 +541,21 @@
   }
   var WEEK = 7 * 864e5, PERIOD_WEEKS = { '1y': 52, '3y': 156, '5y': 261 };
   var GREYS = ['#667085', '#98A2B3', '#344054'];
+  // Legenda: nome do fundo e, ao lado, o resultado do período (d._res). O nome encurta
+  // o que for preciso para o texto caber na largura do gráfico.
   function legendCfg() {
     return { position: 'bottom', labels: { boxWidth: 10, boxHeight: 10, font: { family: 'Inter', size: 12 }, color: '#3A4454',
       generateLabels: function (c) {
-        return c.data.datasets.map(function (d, i) {
-          var t = d.label.length > 46 ? d.label.slice(0, 45) + '…' : d.label, col = d.borderColor || d.backgroundColor;
-          return { text: t, fillStyle: col, strokeStyle: col, lineWidth: 0, datasetIndex: i, hidden: !c.isDatasetVisible(i) };
+        var ctx = c.ctx, maxW = Math.max(140, c.width - 24);
+        ctx.save(); ctx.font = '12px Inter, sans-serif';
+        var out = c.data.datasets.map(function (d, i) {
+          var name = d.label.length > 46 ? d.label.slice(0, 45) + '…' : d.label, res = d._res ? '  ' + d._res : '';
+          while (name.length > 12 && ctx.measureText(name + res).width > maxW) name = name.replace(/…$/, '').slice(0, -1) + '…';
+          var col = d.borderColor || d.backgroundColor;
+          return { text: name + res, fillStyle: col, strokeStyle: col, lineWidth: 0, datasetIndex: i, hidden: !c.isDatasetVisible(i) };
         });
+        ctx.restore();
+        return out;
       } } };
   }
   // Unidade em vigor no gráfico desenhado: % ou o valor de 10.000€ investidos no início.
@@ -582,22 +589,16 @@
       ticks: { font: { family: 'Inter', size: 12 }, color: '#697386',
         callback: function (v) { return eur ? fmtInt(Math.round(v)) + '€' : String(v).replace('.', ',') + '%'; } } };
   }
-  // Resultado à vista, por cima do gráfico: o valor final de cada linha ou o acumulado das barras.
-  function setResult(lead, items) {
-    var box = el('lfc-chart-result');
-    if (!items || !items.length) { box.innerHTML = ''; box.style.display = 'none'; return; }
-    box.innerHTML = '<span class="lfc-res-lead">' + esc(lead) + '</span>' + items.map(function (it) {
-      var t = it.v == null ? '-' : curEur ? fmtInt(Math.round(it.v)) + '€' : (it.v > 0 ? '+' : '') + it.v.toFixed(1).replace('.', ',') + '%';
-      return '<span class="lfc-res-item"><i style="background:' + it.color + '"></i>' + esc(it.name) + ' <b>' + t + '</b></span>';
-    }).join('');
-    box.style.display = '';
+  // Resultado à vista, na legenda: o valor final de cada linha ou o acumulado das barras.
+  function resText(v) {
+    return v == null ? '' : curEur ? fmtInt(Math.round(v)) + '€' : (v > 0 ? '+' : '') + v.toFixed(1).replace('.', ',') + '%';
   }
   function lineResult(datasets) {
-    setResult(curEur ? '10.000€ passaram a:' : 'No período:', datasets.map(function (d) {
+    datasets.forEach(function (d) {
       var v = null;
       for (var i = d.data.length - 1; i >= 0 && v == null; i--) { var x = d.data[i]; v = x != null && typeof x === 'object' ? x.y : x; }
-      return { name: d.label, color: d.borderColor, v: v };
-    }));
+      d._res = resText(v);
+    });
   }
   // Valores em cima das barras (Ano a ano com poucos anos). Só aparecem se couberem em todas.
   var BAR_LABELS = { id: 'lfcBarLabels', afterDatasetsDraw: function (c) {
@@ -698,7 +699,7 @@
       datasets.push({ label: etfLabel(b.e), _etf: true, borderColor: GREYS[j % 3], backgroundColor: GREYS[j % 3],
         borderWidth: 1.5, borderDash: [4, 3], pointRadius: 0, pointHoverRadius: 3, tension: 0.15, data: data });
     });
-    curEur = state.unit === 'eur'; applyUnit(datasets);
+    curEur = state.unit === 'eur'; applyUnit(datasets); lineResult(datasets);
     // eixo: com mais de ~14 meses, um rótulo por ano, no início de cada ano
     var yearTicks = n > 60, tickYears = {};
     if (yearTicks) {
@@ -729,7 +730,6 @@
       if (start > early + WEEK) lim = info.filter(function (x) { return x.t0 === start; }).map(function (x) { return x.p; });
     }
     setSince(s, labels[0], lim, 'cotações', true);
-    lineResult(datasets);
     note.textContent = 'Fonte: cotações semanais dos fundos, até ' + labels[n - 1] + '.' + EUR_NOTE() + benchNote(ps, list, late);
   }
 
@@ -763,7 +763,7 @@
         borderWidth: 1.5, borderDash: [4, 3], pointRadius: 2, pointHoverRadius: 4, tension: 0,
         data: xs.map(function (t, i) { return { x: t, y: Math.round((vals[i] / vals[0] - 1) * 10000) / 100 }; }) });
     });
-    curEur = state.unit === 'eur'; applyUnit(datasets);
+    curEur = state.unit === 'eur'; applyUnit(datasets); lineResult(datasets);
     // rótulos do eixo: do mais recente para trás, só os que cabem sem se sobreporem
     var small = window.innerWidth < 640, show = {}, lastT = null;
     var plotW = Math.max(200, el('lfc-chart').parentNode.clientWidth - 70), labW = small ? 62 : 84;
@@ -790,7 +790,6 @@
       }
     });
     setSince(s, period === 'max' && base === s.y0 - 1 ? '31/12/' + base : '', s.lim, limWord(s));
-    lineResult(datasets);
     note.textContent = 'Fonte: CMVM, com ' + (base < s.y0 - 1 ? 'pontos nos fins de ano que a CMVM publica' : 'um ponto no fim de cada ano')
       + (today ? '. ' + (ly + 1) + ' vai até ' + dmy(asof).slice(0, 5) + '.' : ', até 31/12/' + ly + '.')
       + EUR_NOTE() + benchNote(ps, list, late);
@@ -813,6 +812,12 @@
         backgroundColor: SERIES_COLORS[p.slot], borderRadius: 4, maxBarThickness: 28 };
     });
     curEur = false;
+    // na legenda, o acumulado dos anos mostrados (só para os fundos com todas as barras)
+    datasets.forEach(function (d) {
+      var g = 1;
+      d.data.forEach(function (v) { g = g == null || v == null ? null : g * (1 + v / 100); });
+      d._res = years.length > 1 ? resText(g == null ? null : (g - 1) * 100) : '';
+    });
     var showVals = years.length <= 4;
     chart = new window.Chart(el('lfc-chart').getContext('2d'), {
       type: 'bar', plugins: [BAR_LABELS],
@@ -835,17 +840,12 @@
         }
       }
     });
-    // acumulado dos anos mostrados (só para os fundos com todas as barras)
-    setResult('No período:', datasets.map(function (d) {
-      var g = 1;
-      d.data.forEach(function (v) { g = g == null || v == null ? null : g * (1 + v / 100); });
-      return { name: d.label, color: d.backgroundColor, v: g == null ? null : Math.round((g - 1) * 10000) / 100 };
-    }));
     var usedQuotes = ps.some(function (p) { return years.some(function (y) { return yearFromQuotes(p.fund, y); }); });
     if (s.y0 == null) setSince(s);
     else setSince(s, period === 'max' ? '31/12/' + (s.y0 - 1) : '', s.lim, limWord(s));
     note.textContent = 'Fonte: CMVM' + (usedQuotes ? ' e cotações dos fundos' : '') + '.'
-      + (ytd ? ' ' + (ly + 1) + ' vai até ' + dmy(asofIso()).slice(0, 5) + '.' : '');
+      + (ytd ? ' ' + (ly + 1) + ' vai até ' + dmy(asofIso()).slice(0, 5) + '.' : '')
+      + (years.length > 1 ? ' Na legenda, a rentabilidade acumulada destes anos.' : '');
   }
   // Com cats=true, um fundo com várias categorias abertas mostra uma lista para escolher a categoria.
   function catOption(c) {
@@ -946,7 +946,6 @@
     root.querySelector('#lfc-mode-tabs').style.display = s.ps.length ? '' : 'none';
     el('lfc-chart-title').textContent = mode === 'evo' ? 'Evolução da rentabilidade' : 'Rentabilidade anual';
     if (chart) { chart.destroy(); chart = null; }
-    setResult();
     if (!s.ps.length && mode !== 'evo') {
       setPeriods({}, false); setSince({ none: [], short: [], ps: [] });
       el('lfc-chart-note').textContent = 'A CMVM ainda não publica rentabilidades para os fundos escolhidos.';

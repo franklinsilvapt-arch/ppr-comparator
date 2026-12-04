@@ -102,23 +102,3 @@
   #lf-fc-calc .lfc-periods-row { flex-wrap: wrap; }
   #lf-fc-calc .lfc-unit-tabs { margin-left: 0; }
 }
-/* Resultado à vista, por cima do gráfico */
-#lf-fc-calc .lfc-chart-result {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--spacing-sm, 6px) var(--spacing-xl, 16px);
-  margin: 0 0 var(--spacing-xl, 16px);
-  font-size: 14px;
-  line-height: 20px;
-  color: var(--text-secondary, #3A4454);
-  text-align: left;
-}
-#lf-fc-calc .lfc-res-lead { color: var(--text-tertiary, #697386); }
-#lf-fc-calc .lfc-res-item { display: inline-flex; align-items: center; gap: 6px; }
-#lf-fc-calc .lfc-res-item i { width: 10px; height: 10px; border-radius: 2px; flex: 0 0 auto; }
-#lf-fc-calc .lfc-res-item b { font-weight: 600; color: var(--text-primary, #101828); white-space: nowrap; }
-@media (max-width: 640px) {
-  #lf-fc-calc .lfc-res-lead, #lf-fc-calc .lfc-res-item { width: 100%; }
-  #lf-fc-calc .lfc-res-item b { margin-left: auto; padding-left: 8px; }
-}
