@@ -878,7 +878,8 @@
       rows.push({ label: 'Prazo de resgate', tip: TIP_RESGATE, f: function (f) { return f.resgate ? esc(f.resgate) : NA; } });
     }
     rows = rows.concat([
-      { label: 'ISIN', tip: TIP_ISIN, f: function (f) { return f.isin ? esc(f.isin) : NA; } },
+      // um ISIN sem fonte primária (isinCheck) só aparece se as cotações baterem com a CMVM
+      { label: 'ISIN', tip: TIP_ISIN, f: function (f) { return f.isin && !(f.isinCheck && !quotes(f)) ? esc(f.isin) : NA; } },
       { label: 'Data de início', tip: TIP_INICIO, f: startText },
       { label: 'Documento (DIF)', tip: TIP_DIF, f: function (f) { return difLink(f, 'Abrir DIF'); } }
     ]);
@@ -1120,7 +1121,7 @@
       Object.keys(d.types).forEach(function (t) {
         (d.types[t].funds || []).forEach(function (f) {
           var x = extra[f.id] || {};
-          f.isin = x.isin || null; f.min = x.min == null ? null : x.min; f.unit = x.unit || null;
+          f.isin = x.isin || null; f.isinCheck = !!x.isin_check; f.min = x.min == null ? null : x.min; f.unit = x.unit || null;
           f.resgate = x.resgate || null; f.prazo = x.prazo || null; f.rend = x.rend || null; f.sub = x.sub == null ? null : x.sub; f.res = x.res == null ? null : x.res; f.resRhp = x.res_rhp == null ? null : x.res_rhp; f.reserved = !!x.reserved; f.closed = !!x.closed; f.inicio = x.inicio || null;
         });
       });

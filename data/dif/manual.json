@@ -168,7 +168,9 @@
    "min": 250,
    "unit": "EUR",
    "fonte": "DIF",
-   "isin": null
+   "isin": "PTBG2AHM0000",
+   "isin_check": true,
+   "fonte_isin": "O DIF na CMVM traz PTYPJJHM0002, que é o ISIN do BPI Dinâmico Cat. R. O PTBG2AHM0000 só aparece em sites de terceiros, sem fonte primária (04/12/2026). Por isso só é mostrado e usado se as cotações baterem com a rentabilidade da CMVM (isin_check)."
   },
   "1535": {
    "reserved": true,
