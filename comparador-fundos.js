@@ -66,7 +66,7 @@
 
   var DATA = null, LOAD_ERROR = null, chart = null;
   var state = { type: 'fim', selected: [null, null, null], committed: false,
-    chartMode: null, period: 'max', bench: false };
+    chartMode: null, period: 'max', bench: false, unit: 'pct' };
   var sel = { activeSlot: -1, query: '', highlightIdx: 0 };
 
   // ---------- helpers ----------
@@ -285,8 +285,8 @@
     + '<button type="button" class="lpc-chart-menu-item" data-action="share-link" role="menuitem"><span class="lpc-chart-menu-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 10.67V2M8 2L5 5M8 2l3 3M2.67 10.67v1.33a1.33 1.33 0 0 0 1.33 1.33h8a1.33 1.33 0 0 0 1.33-1.33v-1.33" stroke="currentColor" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="lpc-chart-menu-label">Copiar link</span></button>'
     + '</div></div></div>'
     + '<div class="lpc-chart-modes-row lfc-modes-row"><div class="lpc-tabs lpc-mode-toggle" id="lfc-mode-tabs">'
-    + '<button type="button" class="lpc-tab" data-mode="evo">Evolução</button>'
-    + '<button type="button" class="lpc-tab is-active" data-mode="year">Ano a ano</button></div>'
+    + '<button type="button" class="lpc-tab is-active" data-mode="evo">Evolução</button>'
+    + '<button type="button" class="lpc-tab" data-mode="year">Ano a ano</button></div>'
     + '<span class="lpc-mobile-label lpc-benchmark-label-mobile lfc-bench-el">Comparar com ETF de referência<span class="lpc-info-icon" tabindex="0" aria-label="' + esc(TIP_BENCH) + '">' + INFO_SVG + '<span class="lpc-tip-bubble">' + esc(TIP_BENCH) + '</span></span></span>'
     + '<label class="lpc-benchmark-toggle lfc-bench-el" for="lfc-bench-checkbox"><input type="checkbox" id="lfc-bench-checkbox">'
     + '<span class="lpc-benchmark-text">ETF de referência</span>'
@@ -296,8 +296,12 @@
     + '<button type="button" class="lpc-tab" data-period="1y">1 ano</button>'
     + '<button type="button" class="lpc-tab" data-period="3y">3 anos</button>'
     + '<button type="button" class="lpc-tab" data-period="5y">5 anos</button>'
-    + '<button type="button" class="lpc-tab" data-period="max">Máximo</button></div></div>'
+    + '<button type="button" class="lpc-tab" data-period="max">Máximo</button></div>'
+    + '<div class="lpc-tabs lfc-unit-tabs" id="lfc-unit-tabs" role="group" aria-label="Unidade do gráfico">'
+    + '<button type="button" class="lpc-tab is-active" data-unit="pct">%</button>'
+    + '<button type="button" class="lpc-tab" data-unit="eur">10.000€</button></div></div>'
     + '<div class="lfc-chart-since" id="lfc-chart-since" style="display:none"></div>'
+    + '<div class="lfc-chart-result" id="lfc-chart-result" style="display:none"></div>'
     + '<div class="lpc-chart-canvas-wrap"><canvas id="lfc-chart"></canvas></div>'
     + '<div class="lpc-chart-note" id="lfc-chart-note"></div></div>'
     + '<div class="lpc-card" id="lfc-compare-card"><div class="lpc-section-title" style="margin-bottom: 24px;">Comparação detalhada</div>'
@@ -499,7 +503,7 @@
     box.textContent = t; box.style.display = t ? '' : 'none';
   }
   // Botões de período (valem para os dois gráficos). Devolve o período em vigor.
-  function setPeriods(avail) {
+  function setPeriods(avail, evo) {
     var period = avail[state.period] ? state.period : 'max', any = false;
     root.querySelectorAll('#lfc-period-tabs .lpc-tab').forEach(function (b) {
       var k = b.dataset.period, on = k === 'max' || !!avail[k];
@@ -507,17 +511,20 @@
       b.style.display = on ? '' : 'none';
       b.classList.toggle('is-active', k === period);
     });
-    el('lfc-periods-row').style.display = any ? '' : 'none';
+    // a unidade (% ou 10.000€) só existe na Evolução
+    el('lfc-period-tabs').style.display = any ? '' : 'none';
+    el('lfc-unit-tabs').style.display = evo ? '' : 'none';
+    root.querySelectorAll('#lfc-unit-tabs .lpc-tab').forEach(function (b) { b.classList.toggle('is-active', b.dataset.unit === state.unit); });
+    el('lfc-periods-row').style.display = any || evo ? '' : 'none';
     return period;
   }
   var PERIOD_YEARS = { '1y': 1, '3y': 3, '5y': 5 };
-  // Modo do gráfico: a evolução é o modo inicial quando todos os fundos têm cotações.
+  // Modo do gráfico: abre sempre na Evolução, quando há dados para ela.
   function chartMode(s) {
     s = s || span(pairs());
     if (!(s.weekly || s.y0 != null)) return 'year';
     if (!s.ps.length) return 'evo';
-    if (state.chartMode) return state.chartMode;
-    return s.weekly ? 'evo' : 'year';
+    return state.chartMode || 'evo';
   }
   function loadSeries(id) {
     if (SERIES[id] !== undefined) return;
@@ -544,12 +551,91 @@
         });
       } } };
   }
-  function pctTip(ctx) {
-    var v = ctx.parsed.y; var nm = ctx.dataset.label; if (nm.length > 40) nm = nm.slice(0, 39) + '…';
-    return nm + ': ' + (v == null ? '-' : (v > 0 ? '+' : '') + num(v) + '%');
+  // Unidade em vigor no gráfico desenhado: % ou o valor de 10.000€ investidos no início.
+  var curEur = false;
+  function EUR_NOTE() { return curEur ? ' Valores de 10.000€ investidos no início, sem comissões de subscrição e de resgate.' : ''; }
+  function fmtVal(v) {
+    if (v == null) return '-';
+    return curEur ? fmtInt(Math.round(v)) + '€' : (v > 0 ? '+' : '') + num(v) + '%';
   }
-  var Y_AXIS = { grid: { color: '#F2F4F7' }, border: { display: false },
-    ticks: { font: { family: 'Inter', size: 12 }, color: '#697386', callback: function (v) { return String(v).replace('.', ',') + '%'; } } };
+  function applyUnit(datasets) {
+    if (!curEur) return;
+    function e(v) { return v == null ? null : Math.round(100 * (100 + v)); }
+    datasets.forEach(function (d) {
+      d.data = d.data.map(function (v) { return v != null && typeof v === 'object' ? { x: v.x, y: e(v.y) } : e(v); });
+    });
+  }
+  function valTip(ctx) {
+    var nm = ctx.dataset.label; if (nm.length > 40) nm = nm.slice(0, 39) + '…';
+    return nm + ': ' + fmtVal(ctx.parsed.y);
+  }
+  // Rodapé do tooltip: diferença entre os fundos (o ETF de referência não entra).
+  function diffTip(items) {
+    var vals = items.filter(function (i) { return !i.dataset._etf && i.parsed.y != null; }).map(function (i) { return i.parsed.y; });
+    if (vals.length < 2) return '';
+    var d = Math.max.apply(null, vals) - Math.min.apply(null, vals);
+    return (vals.length === 2 ? 'Diferença: ' : 'Do melhor ao pior: ') + (curEur ? fmtInt(Math.round(d)) + '€' : num(Math.round(d * 100) / 100) + ' p.p.');
+  }
+  function yAxis(grace) {
+    var eur = curEur;
+    return { grid: { color: '#F2F4F7' }, border: { display: false }, grace: grace || 0,
+      ticks: { font: { family: 'Inter', size: 12 }, color: '#697386',
+        callback: function (v) { return eur ? fmtInt(Math.round(v)) + '€' : String(v).replace('.', ',') + '%'; } } };
+  }
+  // Resultado à vista, por cima do gráfico: o valor final de cada linha ou o acumulado das barras.
+  function setResult(lead, items) {
+    var box = el('lfc-chart-result');
+    if (!items || !items.length) { box.innerHTML = ''; box.style.display = 'none'; return; }
+    box.innerHTML = '<span class="lfc-res-lead">' + esc(lead) + '</span>' + items.map(function (it) {
+      var t = it.v == null ? '-' : curEur ? fmtInt(Math.round(it.v)) + '€' : (it.v > 0 ? '+' : '') + it.v.toFixed(1).replace('.', ',') + '%';
+      return '<span class="lfc-res-item"><i style="background:' + it.color + '"></i>' + esc(it.name) + ' <b>' + t + '</b></span>';
+    }).join('');
+    box.style.display = '';
+  }
+  function lineResult(datasets) {
+    setResult(curEur ? '10.000€ passaram a:' : 'No período:', datasets.map(function (d) {
+      var v = null;
+      for (var i = d.data.length - 1; i >= 0 && v == null; i--) { var x = d.data[i]; v = x != null && typeof x === 'object' ? x.y : x; }
+      return { name: d.label, color: d.borderColor, v: v };
+    }));
+  }
+  // Valores em cima das barras (Ano a ano com poucos anos). Só aparecem se couberem em todas.
+  var BAR_LABELS = { id: 'lfcBarLabels', afterDatasetsDraw: function (c) {
+    var o = c.options.plugins.lfcBarLabels;
+    if (!o || !o.on) return;
+    var ctx = c.ctx, bars = [];
+    c.data.datasets.forEach(function (ds, i) {
+      if (!c.isDatasetVisible(i)) return;
+      c.getDatasetMeta(i).data.forEach(function (b, j) { if (ds.data[j] != null) bars.push({ b: b, v: ds.data[j], c: ds.backgroundColor }); });
+    });
+    function txt(v, d) { var n = Number(v.toFixed(d)); return (n > 0 ? '+' : '') + n.toFixed(d).replace('.', ',') + '%'; }
+    function shade(hex) {   // cor da barra, mais escura, para o texto se ler
+      var m = /^#([0-9a-f]{6})$/i.exec(hex || '');
+      if (!m) return '#3A4454';
+      var n = parseInt(m[1], 16);
+      return 'rgb(' + [n >> 16, (n >> 8) & 255, n & 255].map(function (c) { return Math.round(c * 0.72); }).join(',') + ')';
+    }
+    ctx.save();
+    ctx.font = '600 11px Inter, sans-serif'; ctx.textAlign = 'center';
+    bars.sort(function (p, q) { return p.b.x - q.b.x; });
+    // cada valor fica junto à sua barra; se chocar com o do lado, sobe um ou dois níveis
+    function place(dec) {
+      var done = [];
+      for (var i = 0; i < bars.length; i++) {
+        var x = bars[i], t = txt(x.v, dec), w = ctx.measureText(t).width, up = x.v >= 0, y = up ? x.b.y - 3 : x.b.y + 3, lvl = 0;
+        var hit = function (yy) { return done.some(function (q) { return q.up === up && Math.abs(q.x - x.b.x) < (q.w + w) / 2 + 3 && Math.abs(q.y - yy) < 12; }); };
+        while (hit(y) && lvl < 2) { y += up ? -12 : 12; lvl++; }
+        if (hit(y)) return null;
+        done.push({ x: x.b.x, y: y, w: w, up: up, t: t, c: shade(x.c) });
+      }
+      return done;
+    }
+    (place(1) || place(0) || []).forEach(function (q) {
+      ctx.textBaseline = q.up ? 'bottom' : 'top'; ctx.fillStyle = q.c;
+      ctx.fillText(q.t, q.x, q.y);
+    });
+    ctx.restore();
+  } };
   // ETFs de referência dos fundos escolhidos. Devolve [{t, e}] ou null enquanto carregam.
   function benchList(ps) {
     if (!benchOn(ps)) return [];
@@ -581,10 +667,10 @@
     var start = Math.max.apply(null, info.map(function (x) { return x.t0; }));
     var end = Math.min.apply(null, info.map(function (x) { return x.t1; }));
     var weeks = Math.round((end - start) / WEEK);
-    if (weeks < 4) { setSince(s); setPeriods({}); note.textContent = 'Os fundos selecionados ainda não têm cotações suficientes num período comum.'; return; }
+    if (weeks < 4) { setSince(s); setPeriods({}, false); note.textContent = 'Os fundos selecionados ainda não têm cotações suficientes num período comum.'; return; }
     var avail = {};
     Object.keys(PERIOD_WEEKS).forEach(function (k) { avail[k] = weeks >= PERIOD_WEEKS[k]; });
-    var period = setPeriods(avail);
+    var period = setPeriods(avail, true);
     var from = period === 'max' ? start : end - PERIOD_WEEKS[period] * WEEK;
     var n = Math.round((end - from) / WEEK) + 1;
     var asof = info.map(function (x) { return x.d.asof || ''; }).sort()[0];
@@ -609,9 +695,10 @@
       }
       if (base == null) { late.push(ETF_SHORT[b.t]); return; }
       if (first > 0) late.push(ETF_SHORT[b.t] + ' (começa a ' + labels[first] + ')');
-      datasets.push({ label: etfLabel(b.e), borderColor: GREYS[j % 3], backgroundColor: GREYS[j % 3],
+      datasets.push({ label: etfLabel(b.e), _etf: true, borderColor: GREYS[j % 3], backgroundColor: GREYS[j % 3],
         borderWidth: 1.5, borderDash: [4, 3], pointRadius: 0, pointHoverRadius: 3, tension: 0.15, data: data });
     });
+    curEur = state.unit === 'eur'; applyUnit(datasets);
     // eixo: com mais de ~14 meses, um rótulo por ano, no início de cada ano
     var yearTicks = n > 60, tickYears = {};
     if (yearTicks) {
@@ -626,13 +713,13 @@
       options: {
         responsive: true, maintainAspectRatio: false, animation: { duration: 300 },
         interaction: { mode: 'index', intersect: false },
-        plugins: { legend: legendCfg(), tooltip: { callbacks: { label: pctTip } } },
+        plugins: { legend: legendCfg(), tooltip: { callbacks: { label: valTip, footer: diffTip } } },
         scales: {
           x: { grid: { display: false }, ticks: yearTicks
             ? { font: { family: 'Inter', size: 12 }, color: '#697386', autoSkip: false, maxRotation: 0,
                 callback: function (v) { return tickYears[v] || ''; } }
             : { font: { family: 'Inter', size: 12 }, color: '#697386', autoSkip: true, maxTicksLimit: window.innerWidth < 640 ? 4 : 7, maxRotation: 0 } },
-          y: Y_AXIS
+          y: yAxis()
         }
       }
     });
@@ -642,7 +729,8 @@
       if (start > early + WEEK) lim = info.filter(function (x) { return x.t0 === start; }).map(function (x) { return x.p; });
     }
     setSince(s, labels[0], lim, 'cotações', true);
-    note.textContent = 'Fonte: cotações semanais dos fundos, até ' + labels[n - 1] + '.' + benchNote(ps, list, late);
+    lineResult(datasets);
+    note.textContent = 'Fonte: cotações semanais dos fundos, até ' + labels[n - 1] + '.' + EUR_NOTE() + benchNote(ps, list, late);
   }
 
   // Evolução com um ponto no fim de cada ano (CMVM): quando algum fundo não tem
@@ -652,7 +740,7 @@
     var ends = yearEnds(s);
     var avail = {};
     Object.keys(PERIOD_YEARS).forEach(function (k) { var b = ly - PERIOD_YEARS[k]; avail[k] = b > ends[0] && ends.indexOf(b) !== -1; });
-    var period = setPeriods(avail);
+    var period = setPeriods(avail, true);
     var base = period === 'max' ? ends[0] : ly - PERIOD_YEARS[period];
     var asof = asofIso(), today = ps.every(function (p) { return p.fund.ytd != null; });
     var xs = ends.filter(function (y) { return y >= base; }).map(function (y) { return Date.parse(y + '-12-31T00:00:00Z'); });
@@ -671,10 +759,11 @@
       var e0 = Date.parse(b.e.start + 'T00:00:00Z');
       var vals = xs.map(function (t) { var idx = Math.floor((t - e0) / WEEK); return idx >= 0 ? b.e.values[Math.min(idx, b.e.values.length - 1)] : null; });
       if (vals[0] == null) { late.push(ETF_SHORT[b.t]); return; }
-      datasets.push({ label: etfLabel(b.e), borderColor: GREYS[j % 3], backgroundColor: GREYS[j % 3],
+      datasets.push({ label: etfLabel(b.e), _etf: true, borderColor: GREYS[j % 3], backgroundColor: GREYS[j % 3],
         borderWidth: 1.5, borderDash: [4, 3], pointRadius: 2, pointHoverRadius: 4, tension: 0,
         data: xs.map(function (t, i) { return { x: t, y: Math.round((vals[i] / vals[0] - 1) * 10000) / 100 }; }) });
     });
+    curEur = state.unit === 'eur'; applyUnit(datasets);
     // rótulos do eixo: do mais recente para trás, só os que cabem sem se sobreporem
     var small = window.innerWidth < 640, show = {}, lastT = null;
     var plotW = Math.max(200, el('lfc-chart').parentNode.clientWidth - 70), labW = small ? 62 : 84;
@@ -690,20 +779,21 @@
         responsive: true, maintainAspectRatio: false, animation: { duration: 300 },
         interaction: { mode: 'index', intersect: false },
         plugins: { legend: legendCfg(), tooltip: { callbacks: {
-          title: function (items) { return dmy(isoOf(items[0].parsed.x)); }, label: pctTip } } },
+          title: function (items) { return dmy(isoOf(items[0].parsed.x)); }, label: valTip, footer: diffTip } } },
         scales: {
           x: { type: 'linear', min: xs[0] - pad, max: xs[xs.length - 1] + pad, grid: { display: false },
             afterBuildTicks: function (axis) { axis.ticks = xs.map(function (t) { return { value: t }; }); },
             ticks: { font: { family: 'Inter', size: 12 }, color: '#697386', maxRotation: 0, autoSkip: false,
               callback: function (v) { return show[v] ? xLabel(v) : ''; } } },
-          y: Y_AXIS
+          y: yAxis()
         }
       }
     });
     setSince(s, period === 'max' && base === s.y0 - 1 ? '31/12/' + base : '', s.lim, limWord(s));
+    lineResult(datasets);
     note.textContent = 'Fonte: CMVM, com ' + (base < s.y0 - 1 ? 'pontos nos fins de ano que a CMVM publica' : 'um ponto no fim de cada ano')
       + (today ? '. ' + (ly + 1) + ' vai até ' + dmy(asof).slice(0, 5) + '.' : ', até 31/12/' + ly + '.')
-      + benchNote(ps, list, late);
+      + EUR_NOTE() + benchNote(ps, list, late);
     return nEnds;
   }
 
@@ -711,7 +801,7 @@
   function renderYears(s) {
     var ps = s.ps, ly = lastYear(), note = el('lfc-chart-note');
     var n = s.y0 == null ? 0 : ly - s.y0 + 1;
-    var period = setPeriods({ '1y': n > 1, '3y': n > 3, '5y': n > 5 });
+    var period = setPeriods({ '1y': n > 1, '3y': n > 3, '5y': n > 5 }, false);
     var from = s.y0 == null ? ly + 1 : (period === 'max' ? s.y0 : ly - PERIOD_YEARS[period] + 1);
     var years = [];
     for (var y = from; y <= ly; y++) years.push(y);
@@ -722,8 +812,10 @@
       return { label: label(p.fund), data: years.map(function (y) { return yearRet(p.fund, y); }),
         backgroundColor: SERIES_COLORS[p.slot], borderRadius: 4, maxBarThickness: 28 };
     });
+    curEur = false;
+    var showVals = years.length <= 4;
     chart = new window.Chart(el('lfc-chart').getContext('2d'), {
-      type: 'bar',
+      type: 'bar', plugins: [BAR_LABELS],
       // no telemóvel, com muitos anos, os rótulos encurtam ('17) para não se sobreporem
       data: { labels: years.map(function (y) {
         var t = window.innerWidth < 640 && years.length > 6 ? "'" + String(y).slice(2) : String(y);
@@ -732,17 +824,23 @@
       options: {
         responsive: true, maintainAspectRatio: false, animation: { duration: 300 },
         plugins: {
-          legend: legendCfg(),
-          tooltip: { callbacks: {
+          legend: legendCfg(), lfcBarLabels: { on: showVals },
+          tooltip: { mode: 'index', intersect: false, callbacks: {
             title: function (items) { var y = years[items[0].dataIndex]; return y === ly + 1 ? y + ' (até hoje)' : String(y); },
-            label: pctTip } }
+            label: valTip, footer: diffTip } }
         },
         scales: {
           x: { grid: { display: false }, ticks: { font: { family: 'Inter', size: 12 }, color: '#697386', maxRotation: 0, autoSkip: false } },
-          y: Y_AXIS
+          y: yAxis(showVals ? '18%' : 0)
         }
       }
     });
+    // acumulado dos anos mostrados (só para os fundos com todas as barras)
+    setResult('No período:', datasets.map(function (d) {
+      var g = 1;
+      d.data.forEach(function (v) { g = g == null || v == null ? null : g * (1 + v / 100); });
+      return { name: d.label, color: d.backgroundColor, v: g == null ? null : Math.round((g - 1) * 10000) / 100 };
+    }));
     var usedQuotes = ps.some(function (p) { return years.some(function (y) { return yearFromQuotes(p.fund, y); }); });
     if (s.y0 == null) setSince(s);
     else setSince(s, period === 'max' ? '31/12/' + (s.y0 - 1) : '', s.lim, limWord(s));
@@ -848,8 +946,9 @@
     root.querySelector('#lfc-mode-tabs').style.display = s.ps.length ? '' : 'none';
     el('lfc-chart-title').textContent = mode === 'evo' ? 'Evolução da rentabilidade' : 'Rentabilidade anual';
     if (chart) { chart.destroy(); chart = null; }
+    setResult();
     if (!s.ps.length && mode !== 'evo') {
-      setPeriods({}); setSince({ none: [], short: [], ps: [] });
+      setPeriods({}, false); setSince({ none: [], short: [], ps: [] });
       el('lfc-chart-note').textContent = 'A CMVM ainda não publica rentabilidades para os fundos escolhidos.';
       return;
     }
@@ -1038,6 +1137,10 @@
   el('lfc-compare-head').addEventListener('change', function (e) {
     var s = e.target.closest('.lfc-cat-select'); if (!s) return;
     state.selected[parseInt(s.dataset.slot, 10)] = s.value; renderAll();
+  });
+  el('lfc-unit-tabs').addEventListener('click', function (e) {
+    var b = e.target.closest('.lpc-tab'); if (!b) return;
+    state.unit = b.dataset.unit; renderChart();
   });
   el('lfc-bench-checkbox').addEventListener('change', function () { state.bench = this.checked; renderChart(); });
   el('lfc-period-tabs').addEventListener('click', function (e) {
