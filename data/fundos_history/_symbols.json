@@ -1,36 +1,36 @@
 {
 "0P0000175I.F|adj": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "yahoo_adj",
 "symbol": "0P0000175I.F"
 },
 "PT3CMEHM0002": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "yahoo",
 "symbol": "0P0001TXLG.F"
 },
 "PT3CMFHM0001": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "yahoo",
 "symbol": "0P0001TXLF.F"
 },
 "PT3CMGHM0000": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "yahoo",
 "symbol": "0P0001UPPJ.F"
 },
 "PT3CMKHM0004": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "yahoo",
 "symbol": "0P0001Y22C.F"
 },
 "PT3CMMHM0002": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "yahoo",
 "symbol": "0P0001Y24U.F"
 },
 "PT3CMNHM0001": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "yahoo",
 "symbol": "0P0001Y24T.F"
 },
@@ -43,17 +43,17 @@
 "src": "none"
 },
 "PT3CMQHM0008": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "yahoo",
 "symbol": "0P00020CFZ.F"
 },
 "PT3CMUHM0002": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "yahoo",
 "symbol": "0P00020DBD.F"
 },
 "PT3CMVHM0001": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "yahoo",
 "symbol": "0P00035GL4.F"
 },
@@ -74,77 +74,77 @@
 "src": "none"
 },
 "PTAFIALM0006": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "29247377"
 },
 "PTAFIBHE0001": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "535705487"
 },
 "PTAFICHE0000": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "35053249"
 },
 "PTAFIFHM0015": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "66322045"
 },
 "PTAFIIHM0012": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "121596673"
 },
 "PTAFIXLE0009": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "535682182"
 },
 "PTAFIZHE0003": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "yahoo",
 "symbol": "0P0000OMNA.F"
 },
 "PTARMAME0005": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "29239397"
 },
 "PTARMKHM0000": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "1076794045"
 },
 "PTBG2AHM0000": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "729275007"
 },
 "PTBG2CHM0008": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "729305271"
 },
 "PTBG2EHM0006": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "729469481"
 },
 "PTBG2FHM0005": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "729445570"
 },
 "PTBG2GHM0004": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "729451155"
 },
 "PTBG2IHM0002": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "792219523"
 },
@@ -154,7 +154,7 @@
 "symbol": "980933804"
 },
 "PTBG2KHM0008|adj": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "yahoo_adj",
 "symbol": "0P0001V899.F"
 },
@@ -164,7 +164,7 @@
 "symbol": "980947957"
 },
 "PTBG2LHM0007|adj": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "yahoo_adj",
 "symbol": "0P0001V89D.F"
 },
@@ -174,7 +174,7 @@
 "symbol": "980961332"
 },
 "PTBG2MHM0006|adj": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "yahoo_adj",
 "symbol": "0P0001V86J.F"
 },
@@ -211,22 +211,22 @@
 "src": "none"
 },
 "PTBZSCHM0003": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "yahoo",
 "symbol": "0P0001LRSJ.F"
 },
 "PTBZSDHM0002": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "yahoo",
 "symbol": "0P0001LRSK.F"
 },
 "PTBZSEHM0001": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "yahoo",
 "symbol": "0P0001LXLX.F"
 },
 "PTBZSFHM0000": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "yahoo",
 "symbol": "0P0001LXLY.F"
 },
@@ -243,17 +243,17 @@
 "src": "none"
 },
 "PTCXGAHM0026": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "yahoo",
 "symbol": "0P00019KUE.F"
 },
 "PTCXGKLM0002": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "535682375"
 },
 "PTCXGLHM0015": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "778779623"
 },
@@ -263,22 +263,22 @@
 "symbol": "882036828"
 },
 "PTCXGSHM0000|adj": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "yahoo_adj",
 "symbol": "0P0001SSG1.F"
 },
 "PTCXGUHM0006": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "535645617"
 },
 "PTCXGVHM0005": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "94279016"
 },
 "PTESC2HM0006": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "1060311545"
 },
@@ -291,7 +291,7 @@
 "src": "none"
 },
 "PTESCYHM0001": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "1066383734"
 },
@@ -300,7 +300,7 @@
 "src": "none"
 },
 "PTFDDDHM0001": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "yahoo",
 "symbol": "0P0005MWRV.F"
 },
@@ -310,7 +310,7 @@
 "symbol": "0P0000P8CL.F"
 },
 "PTGFICHM0004|adj": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "yahoo_adj",
 "symbol": "0P0000P8CL.F"
 },
@@ -320,7 +320,7 @@
 "symbol": "0P0001N269.F"
 },
 "PTGFIRHM0007|adj": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "yahoo_adj",
 "symbol": "0P0001N269.F"
 },
@@ -330,7 +330,7 @@
 "symbol": "0P0001N26A.F"
 },
 "PTGFISHM0006|adj": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "yahoo_adj",
 "symbol": "0P0001N26A.F"
 },
@@ -340,7 +340,7 @@
 "symbol": "0P0001O9K9.F"
 },
 "PTGFITHM0005|adj": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "yahoo_adj",
 "symbol": "0P0001O9K9.F"
 },
@@ -350,32 +350,32 @@
 "symbol": "0P0001T0DJ.F"
 },
 "PTGNFCHM0007|adj": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "yahoo_adj",
 "symbol": "0P0001T0DJ.F"
 },
 "PTGNFDHM0006": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "952368770"
 },
 "PTGNFEHM0005": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "996181974"
 },
 "PTGNFFHM0004": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "yahoo",
 "symbol": "0P0001XF6F"
 },
 "PTGNFGHM0003": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "yahoo",
 "symbol": "0P0002D8S2.F"
 },
 "PTGNFIHM0001": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "1015158009"
 },
@@ -388,37 +388,37 @@
 "src": "none"
 },
 "PTIG1CHM0004": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "657392424"
 },
 "PTIG1DHM0003": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "651741398"
 },
 "PTIG1EHM0002": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "657409371"
 },
 "PTIG1FHM0001": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "657398604"
 },
 "PTIG1HHM0009": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "727910501"
 },
 "PTIG1IHM0008": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "779421536"
 },
 "PTIG1KHM0004": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "yahoo",
 "symbol": "0P0001MDT8.F"
 },
@@ -428,7 +428,7 @@
 "symbol": "793313920"
 },
 "PTIG2BHM0004|adj": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "yahoo_adj",
 "symbol": "0P0001QOUL.F"
 },
@@ -437,27 +437,27 @@
 "src": "none"
 },
 "PTIG2PHM0008": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "yahoo",
 "symbol": "0P0001SF9X.F"
 },
 "PTIG2QHM0007": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "yahoo",
 "symbol": "0P0001SF9W.F"
 },
 "PTIGA1HM0007": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "1054832549"
 },
 "PTIGANHM0006": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "yahoo",
 "symbol": "0P0001KRII"
 },
 "PTIGASHM0001": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "657417539"
 },
@@ -466,7 +466,7 @@
 "src": "none"
 },
 "PTIGAUHM0023": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "657436064"
 },
@@ -476,52 +476,52 @@
 "symbol": "657401974"
 },
 "PTIGAVHM0006|adj": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "yahoo_adj",
 "symbol": "0P0001MDTE.F"
 },
 "PTIGAWHM0013": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "657398602"
 },
 "PTIGAXHM0004": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "661836227"
 },
 "PTIGAYHM0011": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "yahoo",
 "symbol": "0P0001MDT3.F"
 },
 "PTIGAZHM0002": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "657424921"
 },
 "PTIGGEHM0001": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "yahoo",
 "symbol": "0P0001XUX6.F"
 },
 "PTIGGFHM0000": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "yahoo",
 "symbol": "0P0001XUX7.F"
 },
 "PTIGGGHM0009": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "yahoo",
 "symbol": "0P0001YMTM.F"
 },
 "PTIGGHHM0008": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "yahoo",
 "symbol": "0P0001YNNA.F"
 },
 "PTIGGKHM0003": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "1099139732"
 },
@@ -554,12 +554,12 @@
 "src": "none"
 },
 "PTIXAIHM0002": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "1022530730"
 },
 "PTLUCAHM0006": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "1074257303"
 },
@@ -580,12 +580,12 @@
 "src": "none"
 },
 "PTMGFFHM0005": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "769753597"
 },
 "PTMGFGHM0004": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "769756982"
 },
@@ -602,7 +602,7 @@
 "src": "none"
 },
 "PTOPZCHM0019": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "1104732873"
 },
@@ -611,27 +611,27 @@
 "src": "none"
 },
 "PTOPZOHM0015": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "681881221"
 },
 "PTOPZPHM0006": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "yahoo",
 "symbol": "0P0001NA68.F"
 },
 "PTOPZRHM0012": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "681914472"
 },
 "PTOPZSHM0011": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "681886386"
 },
 "PTOPZTHM0002": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "yahoo",
 "symbol": "0P0001NA69.F"
 },
@@ -948,7 +948,7 @@
 "src": "none"
 },
 "PTSFFEHM0001": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "875863518"
 },
@@ -958,22 +958,22 @@
 "symbol": "930583481"
 },
 "PTSFFFHM0000|adj": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "yahoo_adj",
 "symbol": "0P0001XIEP.F"
 },
 "PTSFFGHM0009": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "1035069156"
 },
 "PTSQUBHM0002": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "yahoo",
 "symbol": "0P000085YS.F"
 },
 "PTSQUGHM0007": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "yahoo",
 "symbol": "0P0001KFUE.F"
 },
@@ -990,62 +990,62 @@
 "src": "none"
 },
 "PTSXYCHM0008": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "677398618"
 },
 "PTSXYDHM0007": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "797586998"
 },
 "PTSXYEHM0006": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "767173509"
 },
 "PTSXYFHM0005": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "680511541"
 },
 "PTSXYGHM0004": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "687685163"
 },
 "PTSXYHHM0003": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "yahoo",
 "symbol": "0P0001OIQN"
 },
 "PTSXYIHM0002": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "850608905"
 },
 "PTTODAHM0005": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "yahoo",
 "symbol": "0P0001UT3Q.F"
 },
 "PTVORDHM0002": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "535674959"
 },
 "PTVOREHM0001": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "yahoo",
 "symbol": "0P0000VO3H"
 },
 "PTVORFHM0000": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "yahoo",
 "symbol": "0P0000VOB1"
 },
 "PTVORGHM0009": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "116357570"
 },
@@ -1054,7 +1054,7 @@
 "src": "none"
 },
 "PTYAFDLM0003": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "535708678"
 },
@@ -1064,42 +1064,42 @@
 "symbol": "29239052"
 },
 "PTYAFHLM0009|adj": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "yahoo_adj",
 "symbol": "0P000011I3.F"
 },
 "PTYAFILM0008": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "29239054"
 },
 "PTYAFJLM0007": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "29239057"
 },
 "PTYAFKLM0004": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "535659437"
 },
 "PTYAGALM0005": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "29239292"
 },
 "PTYAIRHM0000": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "yahoo",
 "symbol": "0P000017EA.F"
 },
 "PTYAIXLE0006": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "535682384"
 },
 "PTYAIYLE0005": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "535657254"
 },
@@ -1108,62 +1108,62 @@
 "src": "none"
 },
 "PTYCFBLM0003": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "29307677"
 },
 "PTYCFELM0000": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "29239348"
 },
 "PTYCFLHM0007": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "116364868"
 },
 "PTYCFXHM0003": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "97089417"
 },
 "PTYCXAHM0008": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "948012128"
 },
 "PTYCXBLP0008": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "29239383"
 },
 "PTYCXCLP0007": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "29236694"
 },
 "PTYCXHLP0002": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "535703296"
 },
 "PTYCXKLP0007": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "535658800"
 },
 "PTYCXNLP0004": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "535670629"
 },
 "PTYCXRLP0000": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "535695532"
 },
 "PTYCXSHE0016": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "yahoo",
 "symbol": "0P0000M4B3.F"
 },
@@ -1173,17 +1173,17 @@
 "symbol": "FUNAN.LS"
 },
 "PTYCXTHM0007|adj": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "yahoo_adj",
 "symbol": "FUNAN.LS"
 },
 "PTYCXWHE0010": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "535696963"
 },
 "PTYCYBLM0000": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "535674201"
 },
@@ -1193,82 +1193,82 @@
 "symbol": "0P000016C6.F"
 },
 "PTYDAGHM0008|adj": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "yahoo_adj",
 "symbol": "0P000016C6.F"
 },
 "PTYESOLM0001": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "29236697"
 },
 "PTYESPLM0000": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "29236586"
 },
 "PTYESRLM0008": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "28294383"
 },
 "PTYESYLM0009": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "535682371"
 },
 "PTYETAHM0010": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "551538515"
 },
 "PTYETBHM0019": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "551499648"
 },
 "PTYETCHM0026": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "551518621"
 },
 "PTYETYLM0008": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "535685171"
 },
 "PTYEVBLM0001": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "535715675"
 },
 "PTYEVHHM0001": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "535711678"
 },
 "PTYEVOHM0002": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "535665991"
 },
 "PTYIVKLE0006": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "535715059"
 },
 "PTYMCBLM0004": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "29239329"
 },
 "PTYMCULM0001": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "29239343"
 },
 "PTYMEBLE0010": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "29351040"
 },
@@ -1281,127 +1281,127 @@
 "src": "none"
 },
 "PTYMGALM0001": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "29239353"
 },
 "PTYMGBLM0000": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "29239357"
 },
 "PTYMGFLM0006": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "yahoo",
 "symbol": "0P00001395.F"
 },
 "PTYMGHLM0004": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "535695558"
 },
 "PTYMGMLM0007": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "535668410"
 },
 "PTYMGNLM0006": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "29307495"
 },
 "PTYMGPLM0004": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "29341996"
 },
 "PTYMGQLM0003": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "29341997"
 },
 "PTYMGRLM0002": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "535699705"
 },
 "PTYPIBLM0005": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "29239075"
 },
 "PTYPIFLM0019": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "29239078"
 },
 "PTYPIGLM0000": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "29239080"
 },
 "PTYPILLM0003": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "535693140"
 },
 "PTYPINLM0001": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "29239103"
 },
 "PTYPIVLM0001": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "29239082"
 },
 "PTYPJIHM0011": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "90483057"
 },
 "PTYPJJHM0002": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "90483058"
 },
 "PTYPJKHM0009": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "535650223"
 },
 "PTYSABHE0014": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "535681327"
 },
 "PTYSACHE0013": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "73792219"
 },
 "PTYSADLM0008": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "29239340"
 },
 "PTYSAIHE0017": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "110178709"
 },
 "PTYSAJHE0016": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "110178711"
 },
 "PTYSAJLM0002": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "29239333"
 },
 "PTYSAKHE0013": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "110178710"
 },
@@ -1411,32 +1411,32 @@
 "symbol": "117211256"
 },
 "PTYSARHE0016": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "73792218"
 },
 "PTYSASHE0015": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "73792220"
 },
 "PTYSAYHE0017": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "73792222"
 },
 "PTYSAZHE0016": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "73792221"
 },
 "PTYSBBLM0009": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "29239342"
 },
 "PTYSBCHM0020": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "ft",
 "symbol": "661159180"
 },
@@ -1446,7 +1446,7 @@
 "symbol": "123420260"
 },
 "PTYSBZHM0007|adj": {
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "src": "yahoo_adj",
 "symbol": "0P0001FFPQ.F"
 }
