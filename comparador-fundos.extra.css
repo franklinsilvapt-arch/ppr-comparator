@@ -104,3 +104,9 @@
   #lf-fc-calc .lfc-periods-row { flex-wrap: wrap; }
   #lf-fc-calc .lfc-unit-tabs { margin-left: 0; }
 }
+
+/* Atalho para o comparador de PPR: na lista da pesquisa e no estado vazio.
+   O link segue o estilo do link do DIF (azul e sublinhado). */
+#lf-fc-calc a.lfc-ppr-option { text-decoration: none; color: var(--text-secondary); }
+#lf-fc-calc .lfc-ppr-option .lfc-option-meta { color: var(--text-blue); }
+#lf-fc-calc .lfc-ppr-link { color: var(--text-blue); text-decoration: underline; white-space: nowrap; }
