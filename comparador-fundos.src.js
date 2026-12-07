@@ -16,6 +16,8 @@
   var METRICS_URL = window.LF_FUNDOS_METRICS_URL || DATA_URL.replace(/fundos\.json(\?.*)?$/, 'fundos-metrics.json');
   var SERIES_URL = window.LF_FUNDOS_SERIES_URL || DATA_URL.replace(/fundos\.json(\?.*)?$/, 'fundos_series/');
   var ETFS_URL = window.LF_FUNDOS_ETFS_URL || DATA_URL.replace(/fundos\.json(\?.*)?$/, 'fundos-etfs.json');
+  // Os PPR têm comparador próprio. A pesquisa e o estado vazio levam para lá quem os procura aqui.
+  var PPR_URL = window.LF_PPR_URL || '/comparador-ppr';
   var METRICS = {}, SERIES = {}, ETFS = null;   // ETFS: null por carregar, 'loading', {} carregado
   var DIFF_MAX = 0.3; // diferença máxima (p.p.) entre a rentabilidade do último ano civil pelas cotações e a da CMVM
   var SERIES_COLORS = ['#FD8D2B', '#2970FF', '#875BF7'];
@@ -274,7 +276,8 @@
     + '<div class="lpc-calculate-row"><button type="button" class="lpc-calculate-btn" id="lfc-calculate-btn" disabled>Comparar</button></div>'
     + '</div>'
     + '<div class="lpc-empty-state" id="lfc-empty-state"><span class="lpc-empty-state-icon" aria-hidden="true">' + SVG.empty + '</span>'
-    + '<p class="lpc-empty-state-text">Escolhe os fundos e clica em <strong>Comparar</strong> para veres os resultados.</p></div>'
+    + '<p class="lpc-empty-state-text">Escolhe os fundos e clica em <strong>Comparar</strong> para veres os resultados.</p>'
+    + '<p class="lpc-empty-state-text lfc-empty-ppr">Procuras um PPR? Estão no <a class="lfc-ppr-link" href="' + esc(PPR_URL) + '">comparador de PPR</a>.</p></div>'
     + '<div class="lpc-results" id="lfc-results" style="display:none">'
     + '<div class="lpc-chart-card" id="lfc-chart-card"><div class="lpc-chart-title-row"><div class="lpc-tabs-title" id="lfc-chart-title">Rentabilidade anual</div>'
     + '<div class="lpc-chart-menu"><button type="button" class="lpc-chart-menu-btn" id="lfc-chart-menu-btn" aria-label="Opções do gráfico" aria-haspopup="true" aria-expanded="false">'
@@ -322,6 +325,17 @@
 
   // ---------- selector (igual ao comparador de PPR) ----------
   var dropdownEl = null;
+  // Quem escreve "PPR" ou "reforma" procura um PPR, que não está nesta lista.
+  function wantsPpr(query) {
+    var q = norm(query);
+    return q.indexOf('ppr') !== -1 || q.indexOf('reforma') !== -1;
+  }
+  // Linha da lista que leva ao comparador de PPR (não conta para as setas nem para o Enter).
+  function pprOptionHtml() {
+    return '<a class="lpc-option lfc-ppr-option" href="' + esc(PPR_URL) + '">'
+      + '<span class="lfc-option-name">Procuras um PPR?</span>'
+      + '<span class="lfc-option-meta">Estão no comparador de PPR →</span></a>';
+  }
   function filterFunds(query) {
     var q = norm(query).trim();
     var already = selectedIds();
@@ -353,21 +367,27 @@
     }
     var matches = filterFunds(sel.query);
     if (sel.highlightIdx >= matches.length) sel.highlightIdx = 0;
+    var ppr = wantsPpr(sel.query);
     if (!matches.length) {
-      dd.innerHTML = '<div class="lpc-option-empty">Nenhum fundo encontrado</div>';
+      // sem resultados: quem escreveu "PPR" vê só o atalho; os outros veem o aviso e o atalho por baixo
+      dd.innerHTML = (ppr ? '' : '<div class="lpc-option-empty">Nenhum fundo encontrado</div>')
+        + (ppr || norm(sel.query).trim() ? pprOptionHtml() : '');
     } else {
       var lastGroup = null;
-      dd.innerHTML = matches.map(function (f, i) {
+      dd.innerHTML = (ppr ? pprOptionHtml() : '') + matches.map(function (f, i) {
         var head = '';
         if (f.group !== lastGroup) { lastGroup = f.group; head = '<div class="lfc-option-group">' + esc(f.group) + '</div>'; }
         return head + '<div class="lpc-option ' + (i === sel.highlightIdx ? 'is-highlighted' : '') + '" data-id="' + esc(f.id) + '">'
           + '<span class="lfc-option-name">' + esc(f.name) + '</span>'
           + (f.manager ? '<span class="lfc-option-meta">' + esc(f.manager) + '</span>' : '') + '</div>';
       }).join('');
-      dd.querySelectorAll('.lpc-option').forEach(function (opt) {
+      dd.querySelectorAll('.lpc-option[data-id]').forEach(function (opt) {
         opt.addEventListener('mousedown', function (e) { e.preventDefault(); selectFund(idx, opt.dataset.id); });
       });
     }
+    // o link do PPR abre no clique; o mousedown só impede o campo de perder o foco e fechar a lista antes
+    var pprOpt = dd.querySelector('.lfc-ppr-option');
+    if (pprOpt) pprOpt.addEventListener('mousedown', function (e) { e.preventDefault(); });
     dd.classList.add('is-open');
   }
   function renderSelector() {
@@ -427,6 +447,7 @@
       if (e.key === 'ArrowDown') { e.preventDefault(); sel.highlightIdx = Math.min(matches.length - 1, sel.highlightIdx + 1); renderDropdown(); }
       else if (e.key === 'ArrowUp') { e.preventDefault(); sel.highlightIdx = Math.max(0, sel.highlightIdx - 1); renderDropdown(); }
       else if (e.key === 'Enter' && matches[sel.highlightIdx]) { e.preventDefault(); selectFund(idx, matches[sel.highlightIdx].id); input.blur(); }
+      else if (e.key === 'Enter' && !matches.length && wantsPpr(sel.query)) { e.preventDefault(); window.location.href = PPR_URL; }
       else if (e.key === 'Escape') { sel.activeSlot = -1; renderDropdown(); input.blur(); }
     });
     slot.querySelector('.lpc-slot-clear').addEventListener('click', function (e) { e.preventDefault(); clearSlot(idx); });
