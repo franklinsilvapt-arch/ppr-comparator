@@ -304,17 +304,26 @@
     return out;
   }
 
+  /* Os dados (data/latest.json) são tratados como não confiáveis: os campos numéricos só passam se forem números
+     e os textos são escapados onde entram no HTML (escapeHtml). */
+  function numOrNull(v) { return (typeof v === 'number' && isFinite(v)) ? v : null; }
+  function numDeep(o) {
+    if (typeof o === 'number') return isFinite(o) ? o : null;
+    if (Array.isArray(o)) return o.map(numDeep);
+    if (o && typeof o === 'object') { var r = {}; Object.keys(o).forEach(function (k) { r[k] = numDeep(o[k]); }); return r; }
+    return null;
+  }
   function normalizeBackendFund(f) {
     return {
       id: f.id,
       name: toDisplayName(f.name),
       manager: toDisplayName(f.manager),
-      isin: f.isin, tec: f.tec,
-      minSubs: f.min_subs,
-      riskClass: f.risk_class,
+      isin: f.isin, tec: numOrNull(f.tec),
+      minSubs: numOrNull(f.min_subs),
+      riskClass: numOrNull(f.risk_class),
       benchmarkTicker: f.benchmark_ticker || null,
-      returns: f.returns || {},
-      risk: f.risk || {},
+      returns: numDeep(f.returns) || {},
+      risk: numDeep(f.risk) || {},
       dataOrigin: f.data_origin || 'historical',
       _backendSeries: f.series || null,
       _lastDate: f.last_price_date || null
@@ -557,7 +566,7 @@
     } else {
       dd.innerHTML = matches.map(function (f, i) {
         return '<div class="lpc-option ' + (i === selectorState.highlightIdx ? 'is-highlighted' : '')
-          + '" data-id="' + f.id + '">' + f.name + '</div>';
+          + '" data-id="' + escapeHtml(f.id) + '">' + escapeHtml(f.name) + '</div>';
       }).join('');
       dd.querySelectorAll('.lpc-option').forEach(function (opt) {
         opt.addEventListener('mousedown', function (e) {
@@ -994,7 +1003,7 @@
       cell.innerHTML =
         '<div class="lpc-return-name">'
         + '<span class="lpc-swatch" style="background:' + SERIES_COLORS[p.slot] + '"></span>'
-        + '<span class="lpc-return-name-text">' + f.name + '</span>'
+        + '<span class="lpc-return-name-text">' + escapeHtml(f.name) + '</span>'
         + '</div>'
         + valueHtml
         + vsHtml;
@@ -1068,7 +1077,7 @@
 
     if (!warnings.length) { el.innerHTML = ''; return; }
     el.innerHTML = warnings.map(function (w) {
-      return '<div class="lpc-warning">' + WARN_SVG + '<span>' + w + '</span></div>';
+      return '<div class="lpc-warning">' + WARN_SVG + '<span>' + escapeHtml(w) + '</span></div>';
     }).join('');
   }
 
@@ -1085,8 +1094,8 @@
         + '<div class="lpc-fund-col-inner">'
         + '<span class="lpc-fund-pipe" style="background:' + color + '"></span>'
         + '<div class="lpc-fund-col-text">'
-        + '<span class="lpc-fund-manager">' + (p.fund.manager || '') + '</span>'
-        + '<span class="lpc-fund-name">' + p.fund.name + '</span>'
+        + '<span class="lpc-fund-manager">' + escapeHtml(p.fund.manager || '') + '</span>'
+        + '<span class="lpc-fund-name">' + escapeHtml(p.fund.name) + '</span>'
         + '</div>'
         + '</div>'
         + '</th>';
@@ -1095,14 +1104,14 @@
     var rows = [
       { label: 'ISIN',
         tip: 'International Securities Identification Number: código único de 12 caracteres que identifica o fundo a nível internacional. Útil para procurar o PPR em corretoras ou plataformas de informação financeira.',
-        render: function (f) { return f.isin || NA; } },
+        render: function (f) { return f.isin ? escapeHtml(f.isin) : NA; } },
       { label: 'Data de início',
         tip: 'Data da primeira cotação disponível para este PPR. Pode ser posterior à data de constituição oficial se a fonte de dados não tem histórico mais antigo.',
         render: function (f) {
           var s = f._backendSeries && f._backendSeries.since;
           if (!s || !s.labels || !s.labels.length) return NA;
           var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s.labels[0]);
-          return m ? (m[3] + '/' + m[2] + '/' + m[1]) : s.labels[0];
+          return m ? (m[3] + '/' + m[2] + '/' + m[1]) : escapeHtml(s.labels[0]);
         } },
       { label: 'TEC (custo anual)',       tip: 'Taxa de encargos correntes. Percentagem anual cobrada pela gestora sobre o valor do fundo.',
         render: function (f) { return fmt(f.tec, '%'); } },
@@ -1266,8 +1275,8 @@
         + '<div class="lpc-fund-col-inner">'
         + '<span class="lpc-fund-pipe" style="background:' + color + '"></span>'
         + '<div class="lpc-fund-col-text">'
-        + '<span class="lpc-fund-manager">' + (p.fund.manager || '') + '</span>'
-        + '<span class="lpc-fund-name">' + p.fund.name + '</span>'
+        + '<span class="lpc-fund-manager">' + escapeHtml(p.fund.manager || '') + '</span>'
+        + '<span class="lpc-fund-name">' + escapeHtml(p.fund.name) + '</span>'
         + '</div>'
         + '</div>'
         + '</th>';

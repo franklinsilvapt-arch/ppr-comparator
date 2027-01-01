@@ -157,6 +157,8 @@
   }
   function isInst(f) { return f.min != null && f.unit !== 'UP' && f.min >= 50000; }
   function riskPill(rc) {
+    /* dados não confiáveis: a classe de risco só passa se for um número de 1 a 7 */
+    rc = (typeof rc === 'number' && rc >= 1 && rc <= 7) ? rc : 0;
     if (!rc) return NA;
     var bars = '';
     for (var i = 1; i <= 7; i++) bars += '<span class="lpc-risk-bar h' + i + (i <= rc ? ' is-filled' : '') + '"></span>';

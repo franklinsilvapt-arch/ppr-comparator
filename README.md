@@ -21,6 +21,15 @@ data/latest.json  →  servido via GitHub Pages / Vercel
 Embed Webflow faz fetch do JSON
 ```
 
+## Código fixo a um commit (desde 1 de janeiro de 2027)
+
+Os embeds do Webflow (comparador de PPR e comparador de fundos) carregam o CSS e o JS do jsDelivr com `@<commit>`, não do `main`. Um push para o `main` não muda o código que corre no site.
+
+- Pôr código novo no ar: merge, copiar o hash completo do commit (40 caracteres), trocar o hash nos embeds das páginas e publicar o Webflow.
+- Os dados (`data/latest.json`, `data/fundos*.json`) continuam a vir do GitHub Pages (`main`) e a atualizar sozinhos.
+- Os dados são tratados como não confiáveis: textos escapados onde entram no HTML e campos numéricos só aceites se forem números. Um JSON adulterado pode mostrar valores errados, mas não injeta código.
+- O `comparador-fundos.js` é gerado: alterar o `comparador-fundos.src.js` e correr `python scripts/build_fundos.py`.
+
 ## Setup local
 
 ```bash
